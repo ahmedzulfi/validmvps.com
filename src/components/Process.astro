@@ -1,15 +1,7 @@
 ---
-/**
- * Process Section - ValidMVPs
- * 4-step interactive workflow for technical MVP development.
- */
-
 interface ProcessStep {
-  index: string;
   title: string;
-  description: string;
-  image: string;
-  features: string[];
+  label: string;
 }
 
 interface Props {
@@ -19,398 +11,262 @@ interface Props {
 }
 
 const defaultSteps = [
-  {
-    index: "01",
-    title: "Discovery & Blueprinting",
-    description: "We work directly with founders to identify the smallest viable version of their product. We define core features, user personas, and technical architecture.",
-    image: "/process/discovery.jfif",
-    features: ["Feature Scoping", "User Flow Mapping", "Tech Stack Selection", "Architecture Design"]
-  },
-  {
-    index: "02",
-    title: "Rapid Execution Phase",
-    description: "Our technical partners move into higher-gear development, building functional software with clean UI and scalable backend logic in record time.",
-    image: "https://images.pexels.com/photos/1181244/pexels-photo-1181244.jpeg?auto=compress&cs=tinysrgb&w=800",
-    features: ["MERN/PostgreSQL Build", "AI Feature Integration", "API Development", "Auth & State Mgmt"]
-  },
-  {
-    index: "03",
-    title: "Production Stabilization",
-    description: "We bridge the gap from prototype to production. This includes setting up automated deployment pipelines, cloud infrastructure, and rigorous testing.",
-    image: "/process/test.png",
-    features: ["Cloud Deployment", "Test Automation", "CI/CD Setup", "Performance Tuning"]
-  },
-  {
-    index: "04",
-    title: "Launch & Iterate",
-    description: "Your investor-ready product goes live. We support the initial launch and help you iterate based on real-world user feedback and traction.",
-    image: "/process/launch.png",
-    features: ["Public Launch", "User Onboarding", "Feedback Collection", "Growth Support"]
-  }
+  { title: "Discovery & Blueprinting", label: "Feature scoping & architecture" },
+  { title: "Rapid Execution Phase", label: "MERN build, AI integration, APIs" },
+  { title: "Production & Launch", label: "Deploy, test, iterate & grow" },
 ];
 
 const {
   title = "How We Build",
   description = "From idea to launch in weeks. Our streamlined workflow ensures constant visibility and rapid delivery of working software.",
-  stepsData = defaultSteps
+  stepsData = defaultSteps,
 } = Astro.props;
+
+const stepIcons = ["/images/framer/step-1.svg", "/images/framer/step-2.svg", "/images/framer/step-3.svg"];
+const cardTops = ["48%", "26%", "6%"];
 ---
 
-<section id="process-section" class="w-full bg-[var(--color-white-solid,white)] overflow-hidden justify-center items-center flex py-20 md:py-[120px]">
-  <div class="w-full max-w-[1440px] px-6 md:px-[0px] overflow-hidden flex-col justify-start items-center gap-12 md:gap-20 inline-flex">
-    
-    <!-- Section Header -->
-    <div class="reveal-on-scroll w-full flex-col justify-start items-start gap-5 flex">
-      <div class="self-stretch flex-col justify-start items-end gap-4 flex">
-        <div class="self-stretch justify-center items-center gap-2 inline-flex">
-          <div class="w-1 h-1 relative bg-[var(--color-spring-green-8)] rounded-[30px]"></div>
-          <div class="flex-1 flex-col justify-start items-start inline-flex">
-            <div class="self-stretch text-[var(--color-spring-green-8)] text-base font-['Inter'] font-normal leading-[27.20px]">Our Execution</div>
-          </div>
-        </div>
-      </div>
-      
-      <div class="self-stretch relative flex flex-col md:flex-row justify-between items-start md:items-end flex-wrap gap-5">
-        <h2 class="m-0 text-[var(--color-spring-green-8)] text-4xl md:text-[48px] font-['Bricolage_Grotesque'] font-medium leading-tight md:leading-[57.60px]">{title}</h2>
-        <div class="max-w-[571px] text-[var(--color-grey-36)] text-base md:text-lg font-['Inter'] font-normal leading-relaxed md:leading-[30.60px]">
-          {description}
-        </div>
-      </div>
+<section id="process-section" class="site-section bg-black">
+  <div class="site-container process-layout">
+    <div class="process-copy">
+      <h2>{title}</h2>
+      <p>{description}</p>
+      <a href="/services/" class="btn-solid w-fit">Explore our services</a>
     </div>
 
-    <!-- Steps List -->
-    <div class="process-steps-container self-stretch flex-col justify-start items-center gap-6 flex">
-      {stepsData.map((step, idx) => (
-        <div 
-          class={`process-step-item reveal-on-scroll stagger-${idx + 1}`} 
-          data-index={idx}
-          data-expanded={idx === 0 ? "true" : "false"}
-        >
-          <div class="step-header">
-            <div class="step-title-group">
-              <div class="step-number-circle">
-                <span class="step-number">{step.index}</span>
-              </div>
-              <h3 class="step-title">{step.title}</h3>
-            </div>
-            <div class="step-toggle-btn">
-               <div class="toggle-icon"></div>
-            </div>
-          </div>
+    <div class="process-viz" data-process-viz>
+      <div class="process-tabs" role="tablist" aria-label="Delivery steps">
+        {stepsData.map((_, i) => (
+          <button
+            type="button"
+            class:list={["process-tab", i === 0 && "is-active"]}
+            role="tab"
+            aria-selected={i === 0 ? "true" : "false"}
+            data-process-tab={i}
+          >
+            Step {i + 1}
+          </button>
+        ))}
+      </div>
 
-          <!-- Expanded Content -->
-          <div class="step-content">
-            <div class="content-inner">
-              <div class="image-wrapper">
-                <img src={step.image} alt={step.title} />
-              </div>
-              <div class="text-wrapper">
-                <p class="step-description">{step.description}</p>
-                <div class="features-group">
-                  <h4 class="features-label">What You Need</h4>
-                  <div class="features-list">
-                    {step.features?.map(feature => (
-                      <div class="feature-tag">{feature}</div>
-                    ))}
-                  </div>
-                </div>
-                <div class="cta-wrapper">
-                  <a href="/contact/" class="btn-primary">Get Started</a>
-                </div>
-              </div>
-            </div>
+      <div class="process-stage">
+        <div class="process-slope" aria-hidden="true">
+          <div class="process-fills">
+            {stepsData.map((_, i) => (
+              <span class:list={[i === 0 && "is-active"]} data-slope={i}></span>
+            ))}
           </div>
+          <img src="/images/framer/source/slope.svg" alt="" />
         </div>
-      ))}
+
+        {stepsData.map((step, i) => (
+          <article
+            class:list={["process-card", i === 0 && "is-active"]}
+            data-process-card={i}
+            style={`left:${i * 34.5}%; top:${cardTops[i]}`}
+          >
+            <img src={stepIcons[i]} alt="" width="22" height="22" />
+            <p>{step.label}</p>
+          </article>
+        ))}
+      </div>
     </div>
   </div>
 </section>
 
-<style>
-  /* Base Item Styling */
-  .process-step-item {
-    align-self: stretch;
-    background: #FFF;
-    border: 1px solid var(--color-grey-78);
-    border-radius: 40px;
-    overflow: hidden;
-    transition: all 0.5s var(--ease-out);
+<style is:global>
+  #process-section .process-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  #process-section .process-copy h2 {
+    margin: 0;
+    font-size: clamp(28px, 3.6vw, 48px);
+    font-weight: 600 !important;
+    letter-spacing: -0.03em;
+    color: #f3ffc9 !important;
+    max-width: 16ch;
+    line-height: 1.15;
+  }
+
+  #process-section .process-copy p {
+    margin: 18px 0 24px;
+    color: #e0e3e0;
+    line-height: 1.65;
+    max-width: 42ch;
+  }
+
+  #process-section .process-tabs {
+    display: flex;
+    width: fit-content;
+    padding: 4px;
+    background: #161a18;
+    border-radius: 100px;
+    gap: 0;
+    margin: 0 0 18px auto;
+  }
+
+  #process-section .process-tab {
+    padding: 8px 18px;
+    border: 0;
+    background: #000000;
+    color: #bbc1a7;
+    border-radius: 100px;
+    font-size: 13px;
     cursor: pointer;
   }
 
-  .process-step-item[data-expanded="true"] {
-    background: var(--color-spring-green-8) !important;
-    border-color: transparent !important;
-    cursor: default;
+  #process-section .process-tab.is-active {
+    background: #000000;
+    color: #f3ffc9;
   }
 
-  /* Header Interaction */
-  .step-header {
-    padding: 22px 50px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    transition: padding 0.5s var(--ease-out);
+  #process-section .process-stage {
+    position: relative;
+    min-height: 360px;
   }
 
-  .process-step-item[data-expanded="true"] .step-header {
-    padding-bottom: 24px;
-    padding-top: 40px;
-  }
-
-  .step-title-group {
+  #process-section .process-card {
+    position: absolute;
+    width: 31%;
+    z-index: 2;
     display: flex;
     align-items: center;
-    gap: 24px;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 6px 6px 0 0;
+    background: #161a18;
+    opacity: 0.4;
+    min-height: 56px;
+    cursor: pointer;
   }
 
-  .step-number-circle {
-    width: 60px;
-    height: 60px;
-    border-radius: 100px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.5s var(--ease-out);
-  }
-
-  .process-step-item[data-expanded="true"] .step-number-circle {
-    border-color: #ffffff00;
-  }
-
-  .step-number {
-    font-family: 'Inter';
-    color: var(--color-spring-green-8);
-    font-size: 16px;
-    transition: color 0.5s var(--ease-out);
-  }
-
-  .process-step-item[data-expanded="true"] .step-number {
-    color: #FFF;
-  }
-
-  .step-title {
-    margin: 0;
-    font-family: 'Bricolage Grotesque';
-    font-size: 36px;
-    font-weight: 500;
-    color: var(--color-spring-green-8);
-    transition: color 0.5s var(--ease-out);
-  }
-
-  .process-step-item[data-expanded="true"] .step-title {
-    color: #FFF;
-  }
-
-  /* Toggle Icon */
-  .step-toggle-btn {
-    width: 64px;
-    height: 64px;
-    border-radius: 100px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.5s var(--ease-out);
-  }
-
-  .process-step-item[data-expanded="true"] .step-toggle-btn {
-    transform: rotate(45deg);
-  }
-.process-step-item[data-expanded="true"] .toggle-icon{
-  background: #fff;
-}
-  .toggle-icon {
-    width: 19px;
-    height: 19px;
-    background: #0D1B15;
-    clip-path: polygon(45% 0%, 55% 0%, 55% 45%, 100% 45%, 100% 55%, 55% 55%, 55% 100%, 45% 100%, 45% 55%, 0% 55%, 0% 45%, 45% 45%);
-  }
-
-  /* Content Expansion */
-  .step-content {
-    max-height: 0;
-    opacity: 0;
-    visibility: hidden;
-    overflow: hidden;
-    transition: all 0.6s var(--ease-out);
-  }
-
-  .process-step-item[data-expanded="true"] .step-content {
-    max-height: 600px;
+  #process-section .process-card.is-active {
     opacity: 1;
-    visibility: visible;
-    padding-bottom: 80px;
+    background: #f3ffc9;
   }
 
-  .content-inner {
-    padding: 0 70px;
-    display: flex;
-    gap: 60px;
-    align-items: flex-start;
+  #process-section .process-card.is-active img {
+    filter: brightness(0);
   }
 
-  .image-wrapper {
-    width: 380px;
-    height: 280px;
-    border-radius: 32px;
+  #process-section .process-card p {
+    margin: 0;
+    font-size: 13px;
+    color: #e0e3e0;
+    line-height: 1.3;
+  }
+
+  #process-section .process-card.is-active p {
+    color: #000000;
+  }
+
+  #process-section .process-slope {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 72%;
     overflow: hidden;
-    flex-shrink: 0;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
   }
 
-  .image-wrapper img {
+  #process-section .process-fills {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    -webkit-mask-image: url("/images/framer/source/slope-mask.svg");
+    mask-image: url("/images/framer/source/slope-mask.svg");
+    -webkit-mask-size: cover;
+    mask-size: cover;
+    -webkit-mask-position: left bottom;
+    mask-position: left bottom;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+
+  #process-section .process-fills span {
+    background: #161a18;
+  }
+
+  #process-section .process-fills span.is-active {
+    background: #f3ffc9;
+  }
+
+  #process-section .process-slope img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: left bottom;
+    opacity: 0.18;
+    pointer-events: none;
   }
 
-  .text-wrapper {
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
-  }
-
-  .step-description {
-    margin: 0;
-    color: #F5F4F7;
-    font-family: 'Inter';
-    font-size: 20px;
-    line-height: 1.6;
-    max-width: 600px;
-  }
-
-  .features-group {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .features-label {
-    margin: 0;
-    color: var(--color-grey-78);
-    font-family: 'Inter';
-    font-size: 14px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-  }
-
-  .features-list {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-
-  .feature-tag {
-    padding: 8px 20px;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 32px;
-    color: white;
-    font-family: 'Inter';
-    font-size: 14px;
-  }
-
-  .btn-primary {
-    padding: 14px 32px;
-    background: var(--color-chartreuse-green-72);
-    border-radius: 100px;
-    color: var(--color-spring-green-8);
-    font-family: 'Inter';
-    font-weight: 600;
-    text-decoration: none;
-    display: inline-block;
-    transition: transform 0.2s;
-  }
-
-  .btn-primary:hover {
-    transform: scale(1.02);
-  }
-
-  /* Mobile Adjustments */
-  @media (max-width: 768px) {
-    .step-header {
-      padding: 16px 20px;
+  @media (max-width: 979px) {
+    #process-section .process-stage {
+      min-height: 420px;
     }
-    .process-step-item[data-expanded="true"] .step-header {
-      padding-bottom: 16px;
-      padding-top: 24px;
-    }
-    .step-title-group {
-      gap: 12px;
-    }
-    .content-inner {
-      padding: 0 20px;
-      flex-direction: column;
-      gap: 24px;
-    }
-    .image-wrapper {
+    #process-section .process-card {
       width: 100%;
-      height: 200px;
-      border-radius: 20px;
+      position: relative;
+      left: 0 !important;
+      top: 0 !important;
+      margin-bottom: 8px;
+      opacity: 1;
     }
-    .step-title {
-      font-size: 15px !important;
+    #process-section .process-slope {
+      position: relative;
+      height: 160px;
+      margin-top: 8px;
     }
-    .step-number-circle {
-      width: 36px;
-      height: 36px; 
+    #process-section .process-tabs {
+      margin: 0 auto 18px;
     }
-    .step-toggle-btn {
-      width: 40px;
-      height: 40px;
+  }
+
+  @media (min-width: 980px) {
+    #process-section .process-layout {
+      grid-template-columns: 0.72fr 1.28fr;
+      gap: 56px;
     }
-    .toggle-icon {
-      width: 10px;
-      height: 10px;
-    }
-    .process-step-item[data-expanded="true"] .step-content {
-      max-height: 1000px; /* Safer for mobile stacking */
-      padding-bottom: 40px;
-    }
-    .step-description {
-      font-size: 14px;
-    }
-    .text-wrapper {
-      gap: 20px;
-    }
-    .features-list {
-      gap: 8px;
-    }
-    .feature-tag {
-      padding: 6px 14px;
-      font-size: 11px;
+    #process-section .process-stage {
+      min-height: 380px;
     }
   }
 </style>
 
 <script>
-  function initProcessAccordion() {
-    const items = document.querySelectorAll('.process-step-item');
-    
-    items.forEach(item => {
-      const header = item.querySelector('.step-header');
-      if (!header) return;
+  function initProcessTabs() {
+    const root = document.querySelector("[data-process-viz]") as HTMLElement | null;
+    if (!root || root.dataset.bound === "true") return;
+    root.dataset.bound = "true";
+    const tabs = [...root.querySelectorAll("[data-process-tab]")] as HTMLButtonElement[];
+    const cards = [...root.querySelectorAll("[data-process-card]")] as HTMLElement[];
+    const slopes = [...root.querySelectorAll("[data-slope]")] as HTMLElement[];
 
-      header.addEventListener('click', () => {
-        const isCurrentExpanded = item.getAttribute('data-expanded') === 'true';
-        
-        // Collapse all others
-        items.forEach(other => {
-          if (other !== item) {
-            other.setAttribute('data-expanded', 'false');
-          }
-        });
-
-        // Toggle current
-        item.setAttribute('data-expanded', isCurrentExpanded ? 'false' : 'true');
+    const activate = (index: number) => {
+      tabs.forEach((tab, i) => {
+        const on = i === index;
+        tab.classList.toggle("is-active", on);
+        tab.setAttribute("aria-selected", on ? "true" : "false");
       });
+      cards.forEach((card, i) => card.classList.toggle("is-active", i === index));
+      slopes.forEach((seg, i) => seg.classList.toggle("is-active", i === index));
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => activate(Number(tab.dataset.processTab)));
+    });
+    cards.forEach((card, i) => {
+      card.addEventListener("click", () => activate(i));
     });
   }
-
-  // Initial load
-  initProcessAccordion();
-
-  // Watch for Astro page transitions if using ViewTransitions
-  document.addEventListener('astro:after-swap', initProcessAccordion);
+  initProcessTabs();
+  document.addEventListener("astro:after-swap", initProcessTabs);
 </script>

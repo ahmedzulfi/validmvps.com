@@ -1,0 +1,153 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import BlogDetailsHero from "../../components/BlogDetailsHero.astro";
+import BlogProse from "../../components/BlogProse.astro";
+import RelatedPosts from "../../components/RelatedPosts.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import Footer from "../../components/Footer.astro";
+
+const post = {
+  id: "import-figma-design-into-lovable",
+  data: {
+    title: "How to Import a Figma Design into Lovable and Ship It as Real Code",
+    excerpt: "Turn your Figma file into a production React app using Lovable. Cover the Figma-to-Lovable workflow, design token mapping, component fidelity, and what to fix by hand.",
+    publishDate: "2026-05-18",
+    image: "/images/blog/team-collaboration.jpg",
+    author: {
+      name: "Ahmed Zulfiqar",
+      image: "/images/avatar-ahmed.jpg",
+    },
+  },
+};
+---
+
+<Layout
+  title="Import a Figma Design into Lovable as Real Code | ValidMVPs"
+  description="Turn a Figma file into a production React app with Lovable: the import workflow, design token mapping, component fidelity, and what to fix by hand."
+  ogType="article"
+  datePublished={post.data.publishDate}
+  dateModified={post.data.publishDate}
+>
+  <script type="application/ld+json" slot="head" set:html={`{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "How to Import a Figma Design into Lovable and Ship It as Real Code",
+  "image": "https://www.validmvps.studio/images/blog/team-collaboration.jpg",
+  "author": { "@type": "Person", "@id": "https://www.validmvps.studio/about-founder/#person", "name": "Ahmed Zulfiqar", "url": "https://www.validmvps.studio/author/ahmed-zulfiqar/" },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://www.validmvps.studio/#organization",
+    "name": "ValidMVPs",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.validmvps.studio/images/LOGO.png"
+    }
+  },
+  "datePublished": "2026-05-18",
+  "dateModified": "2026-05-18",
+  "description": "Turn your Figma file into a production React app using Lovable. Cover the Figma-to-Lovable workflow, design token mapping, component fidelity, and what to fix by hand."
+}`} />
+
+  <div class="flex flex-col min-h-screen bg-black text-[#E0E3E0]">
+    <Navbar />
+
+    <BlogDetailsHero
+      title={post.data.title}
+      excerpt={post.data.excerpt}
+      authorName={post.data.author.name}
+      authorImage={post.data.author.image}
+      publishDate={new Date(post.data.publishDate).toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      })}
+      featuredImage={post.data.image}
+    />
+
+    <BlogProse>
+      <div slot="summary" class="bg-[var(--color-spring-green-8)]/5 border-l-4 border-[var(--color-spring-green-8)] p-8 rounded-r-2xl mb-12">
+        <h2 class="text-xl font-bold mb-2">Executive Summary</h2>
+        <p class="text-lg leading-relaxed opacity-80 italic">
+          Lovable can ingest a Figma file or frame and generate a React + Tailwind implementation that matches your design tokens. The output is real code you can edit, not a static export. Best results come from clean, auto-layout-based Figma files with named components and a defined color/spacing system.
+        </p>
+      </div>
+
+      <div class="flex flex-col items-center gap-10 md:gap-20 w-full mx-auto text-[#BBC1A7]">
+        <div class="w-full">
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-8">
+            Why Figma → Lovable Instead of Figma → Dev Mode?
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            Figma's Dev Mode gives you CSS snippets; Lovable gives you a working app. By importing your Figma into Lovable, you skip the "developer copies CSS into a fresh React component" step and land directly on a live, editable prototype that the AI agent can keep iterating.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            Step 1   Prepare Your Figma File
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            Use auto-layout on every frame. Name your components, color styles, and text styles. Flatten unnecessary groups. Avoid raster images where SVG works   Lovable will inline SVGs as React components but rasters become &lt;img&gt; tags. A clean Figma file produces dramatically cleaner code.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            Step 2   Connect Figma to Lovable
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            In a Lovable project, paste your Figma file URL when prompted. You'll be asked to authorize the Figma integration once. Then select the specific frame or page you want to convert. Lovable reads layers, styles, and auto-layout to produce the component tree.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            Step 3   Map Design Tokens
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            Lovable extracts colors and typography into src/styles.css as CSS variables and references them via Tailwind utility classes. Review the generated tokens before you build the rest of the app   once components reference these tokens, renaming them later is more work.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            Step 4   Iterate on the Output
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            The first render gets you 80% of the way. Use the agent to clean up the remaining 20%: "Make this card responsive on mobile", "Replace this static text with a prop", "Extract this section into a reusable Hero component". The agent edits the generated code in place.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            Step 5   Wire Up Real Data
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            Figma gives you static layouts. To make it a real app, add Lovable Cloud, define your tables, and ask the agent to "Replace the placeholder products with a query to the products table." This is where Figma-to-Lovable beats every other design-to-code tool   you get a continuous editing loop.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            Common Figma Import Issues
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            Absolute positioning everywhere → fix by re-creating frames with auto-layout. Inconsistent spacing → define spacing tokens in Figma first. Custom fonts not loading → add the font to your Lovable project via @fontsource or a Google Fonts link in index.html. Icon sets exploding into hundreds of paths → use an icon library like lucide-react instead.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            When to Skip the Figma Import
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            If your design is just a moodboard or a few annotated screenshots, you'll often get better output by describing it to the Lovable agent directly and iterating from a blank slate. Figma import shines when you have a real, structured design system.
+          </p>
+
+          <div class="my-16 p-10 bg-[#2F3126] rounded-[40px] text-[#BBC1A7]">
+            <h3 class="font-normal font-medium text-4xl mb-6">Ready to Ship?</h3>
+            <p class="text-xl mb-8 opacity-80">
+              Want a design-to-production sprint? We turn Figma files into shipped Lovable apps in two weeks.
+            </p>
+            <a href="/contact/" class="inline-block px-8 py-4 bg-[#0D1B15] text-[#D1FC71] rounded-full font-bold hover:scale-105 transition-transform">
+              Book a Call
+            </a>
+          </div>
+        </div>
+      </div>
+    </BlogProse>
+
+    <RelatedPosts currentSlug={post.id} />
+
+    <CtaBand />
+    <Footer />
+  </div>
+</Layout>

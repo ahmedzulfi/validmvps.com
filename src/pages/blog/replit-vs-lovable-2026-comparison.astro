@@ -4,8 +4,7 @@ import Navbar from "../../components/Navbar.astro";
 import BlogDetailsHero from "../../components/BlogDetailsHero.astro";
 import BlogProse from "../../components/BlogProse.astro";
 import RelatedPosts from "../../components/RelatedPosts.astro";
-import Contact from "../../components/Contact.astro";
-import FAQ from "../../components/FAQ.astro";
+import CtaBand from "../../components/CtaBand.astro";
 import Footer from "../../components/Footer.astro";
 
 const post = {
@@ -15,17 +14,17 @@ const post = {
     excerpt:
       "Choosing between Replit and Lovable? Learn the 2026 standards for AI-native development and get your MVP to market 10x faster with the right stack.",
     publishDate: "2026-04-24",
-    image: "https://images.pexels.com/photos/1181671/pexels-photo-1181671.jpeg",
+    image: "/images/avatar-ahmed.jpg",
     author: {
       name: "Ahmed Zulfiqar",
-      image: "https://images.pexels.com/photos/1181671/pexels-photo-1181671.jpeg",
+      image: "/images/avatar-ahmed.jpg",
     },
   },
 };
 ---
 
 <Layout
-  title={`${post.data.title} | ValidMVPs`}
+  title="Replit vs Lovable: Which Wins in 2026? | ValidMVPs"
   description={post.data.excerpt}
   ogType="article"
 >
@@ -34,26 +33,24 @@ const post = {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
       "headline": "Replit vs. Lovable: Which AI Coding Tool Wins in 2026?",
-      "image": "https://images.pexels.com/photos/1181671/pexels-photo-1181671.jpeg",
-      "author": {
-        "@type": "Person",
-        "name": "Ahmed Zulfiqar"
-      },
+      "image": "https://www.validmvps.studio/images/avatar-ahmed.jpg",
+      "author": { "@type": "Person", "@id": "https://www.validmvps.studio/about-founder/#person", "name": "Ahmed Zulfiqar", "url": "https://www.validmvps.studio/author/ahmed-zulfiqar/" },
       "publisher": {
         "@type": "Organization",
+        "@id": "https://www.validmvps.studio/#organization",
         "name": "ValidMVPs",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://validmvps.vercel.app/images/LOGO.png"
+          "url": "https://www.validmvps.studio/images/LOGO.png"
         }
       },
       "datePublished": "2026-04-24",
       "dateModified": "2026-04-24",
-      "description": "A deep-dive comparison of Replit and Lovable for AI-native startup development in 2026."
+      "description": "Choosing between Replit and Lovable? Learn the 2026 standards for AI-native development and get your MVP to market 10x faster with the right stack."
     }
   </script>
 
-  <div class="flex flex-col min-h-screen bg-[#F6F7FF]">
+  <div class="flex flex-col min-h-screen bg-black text-[#E0E3E0]">
     <Navbar />
 
     <BlogDetailsHero
@@ -70,7 +67,7 @@ const post = {
     />
 
     <BlogProse>
-      <div class="flex flex-col items-center gap-10 md:gap-20 w-full mx-auto text-[#0D1B15]">
+      <div class="flex flex-col items-center gap-10 md:gap-20 w-full mx-auto text-[#BBC1A7]">
         <div class="w-full">
           <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
             <strong
@@ -80,7 +77,7 @@ const post = {
           </p>
 
           <h2
-            class="font-['Bricolage_Grotesque'] font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-8"
+            class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-8"
           >
             What is the Fundamental Difference Between Replit and Lovable?
           </h2>
@@ -89,7 +86,7 @@ const post = {
           </p>
 
           <h2
-            class="font-['Bricolage_Grotesque'] font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12"
+            class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12"
           >
             How Do the AI Workflows Compare for Founders?
           </h2>
@@ -98,7 +95,7 @@ const post = {
           </p>
 
           <h2
-            class="font-['Bricolage_Grotesque'] font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12"
+            class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12"
           >
             Which Platform Offers Better Tech Stack Flexibility?
           </h2>
@@ -107,16 +104,16 @@ const post = {
           </p>
 
           <h2
-            class="font-['Bricolage_Grotesque'] font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12"
+            class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12"
           >
             What are the Deployment Realities for Each Tool?
           </h2>
           <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
-            Replit offers "All-in-One" hosting. Your IDE and your production server are the same platform, which simplifies things for early-stage MVPs. Lovable is designed for "Exportability." Most professional teams use Lovable to generate the UI, then export the code to GitHub to be managed and scaled in a more traditional CI/CD pipeline—often moving it into a <a href="/replit-to-production/" class="underline">Replit-to-Production workflow</a>.
+            Replit offers "All-in-One" hosting. Your IDE and your production server are the same platform, which simplifies things for early-stage MVPs. Lovable is designed for "Exportability." Most professional teams use Lovable to generate the UI, then export the code to GitHub to be managed and scaled in a more traditional CI/CD pipelineoften moving it into a <a href="/replit-to-production/" class="underline">Replit-to-Production workflow</a>.
           </p>
 
           <h2
-            class="font-['Bricolage_Grotesque'] font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12"
+            class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12"
           >
             Is Replit or Lovable More Cost-Effective for Startups?
           </h2>
@@ -125,7 +122,7 @@ const post = {
           </p>
 
           <h2
-            class="font-['Bricolage_Grotesque'] font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12"
+            class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12"
           >
             How to Choose the Right Tool for Your MVP?
           </h2>
@@ -134,7 +131,7 @@ const post = {
           </p>
 
           <h2
-            class="font-['Bricolage_Grotesque'] font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12"
+            class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12"
           >
             Conclusion: The Hybrid Approach is the 2026 Meta
           </h2>
@@ -147,8 +144,7 @@ const post = {
 
     <RelatedPosts currentSlug={post.id} />
 
-    <Contact />
-    <FAQ />
+    <CtaBand />
     <Footer />
   </div>
 </Layout>

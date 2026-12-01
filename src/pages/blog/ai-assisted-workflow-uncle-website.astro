@@ -4,8 +4,7 @@ import Navbar from "../../components/Navbar.astro";
 import BlogDetailsHero from "../../components/BlogDetailsHero.astro";
 import BlogProse from "../../components/BlogProse.astro";
 import RelatedPosts from "../../components/RelatedPosts.astro";
-import Contact from "../../components/Contact.astro";
-import FAQ from "../../components/FAQ.astro";
+import CtaBand from "../../components/CtaBand.astro";
 import Footer from "../../components/Footer.astro";
 
 const post = {
@@ -15,18 +14,18 @@ const post = {
     excerpt:
       "See the 4-step AI workflow used to build a production-grade website in hours with 90% less overhead. Transform voice notes into high-end code.",
     publishDate: "2026-04-22",
-    image: "https://images.pexels.com/photos/3182812/pexels-photo-3182812.jpeg", 
+    image: "/images/blog/team-collaboration.jpg", 
     author: {
       name: "Ahmed Zulfiqar",
       image:
-        "https://images.pexels.com/photos/1181671/pexels-photo-1181671.jpeg",
+        "/images/avatar-ahmed.jpg",
     },
   },
 };
 ---
 
 <Layout
-  title={`${post.data.title} | ValidMVPs`}
+  title="AI Website Workflow: 90% Less Overhead | ValidMVPs"
   description={post.data.excerpt}
   ogType="article"
 >
@@ -35,22 +34,20 @@ const post = {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
       "headline": "AI Website Workflow Case Study: 90% Less Overhead",
-      "image": "https://images.pexels.com/photos/3182812/pexels-photo-3182812.jpeg",
-      "author": {
-        "@type": "Person",
-        "name": "Ahmed Zulfiqar"
-      },
+      "image": "https://www.validmvps.studio/images/blog/team-collaboration.jpg",
+      "author": { "@type": "Person", "@id": "https://www.validmvps.studio/about-founder/#person", "name": "Ahmed Zulfiqar", "url": "https://www.validmvps.studio/author/ahmed-zulfiqar/" },
       "publisher": {
         "@type": "Organization",
+        "@id": "https://www.validmvps.studio/#organization",
         "name": "ValidMVPs",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://validmvps.vercel.app/images/LOGO.png"
+          "url": "https://www.validmvps.studio/images/LOGO.png"
         }
       },
       "datePublished": "2026-04-22",
       "dateModified": "2026-04-22",
-      "description": "A technical case study on using an AI-assisted workflow to build professional websites rapidly."
+      "description": "See the 4-step AI workflow used to build a production-grade website in hours with 90% less overhead. Transform voice notes into high-end code."
     }
   </script>
   <meta property="og:type" content="article" slot="head" />
@@ -62,7 +59,7 @@ const post = {
   <meta property="article:tag" content="Rapid Development" slot="head" />
   <meta property="article:tag" content="Astro" slot="head" />
 
-  <div class="flex flex-col min-h-screen bg-[#F6F7FF]">
+  <div class="flex flex-col min-h-screen bg-black text-[#E0E3E0]">
     <Navbar />
 
     <BlogDetailsHero
@@ -80,7 +77,7 @@ const post = {
 
     <BlogProse>
       <div
-        class="flex flex-col items-center gap-10 md:gap-20 w-full mx-auto text-[#0D1B15]"
+        class="flex flex-col items-center gap-10 md:gap-20 w-full mx-auto text-[#BBC1A7]"
       >
         <div class="w-full">
           <p
@@ -105,7 +102,7 @@ const post = {
           </p>
 
           <h2
-            class="font-['Bricolage_Grotesque'] font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-8"
+            class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-8"
           >
             Why did the 'Uncle Challenge' prove the AI Workflow?
           </h2>
@@ -122,7 +119,7 @@ const post = {
 
         <div class="w-full flex flex-col gap-8">
           <div class="space-y-6">
-            <h3 class="font-['Bricolage_Grotesque'] text-3xl font-medium">
+            <h3 class="font-normal text-3xl font-medium">
               Why Most AI Sites Fail
             </h3>
             <p class="text-lg opacity-80">
@@ -138,19 +135,19 @@ const post = {
             </h3>
             <ul class="space-y-4 font-inter text-lg">
               <li>
-                • <a href="https://www.framer.com" target="_blank" rel="noopener" class="text-[#0D1B15] font-bold underline">Framer:</a> For high-fidelity energy and templates.
+                 <a href="https://www.framer.com" target="_blank" rel="noopener" class="text-[#BBC1A7] font-bold underline">Framer:</a> For high-fidelity energy and templates.
               </li>
               <li>
-                • <a href="https://claude.ai" target="_blank" rel="noopener" class="text-[#0D1B15] font-bold underline">Claude:</a> For component refinement and logic.
+                 <a href="https://claude.ai" target="_blank" rel="noopener" class="text-[#BBC1A7] font-bold underline">Claude:</a> For component refinement and logic.
               </li>
-              <li>• <a href="https://astro.build" target="_blank" rel="noopener" class="text-[#0D1B15] font-bold underline">Astro:</a> For the final performant build.</li>
+              <li> <a href="https://astro.build" target="_blank" rel="noopener" class="text-[#BBC1A7] font-bold underline">Astro:</a> For the final performant build.</li>
             </ul>
           </div>
         </div>
 
         <div class="w-full">
           <h2
-            class="font-['Bricolage_Grotesque'] font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-8"
+            class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-8"
           >
             Is AI a Replacement or a Leverage Point?
           </h2>
@@ -164,12 +161,12 @@ const post = {
           <div class="space-y-12">
             <div class="flex gap-8">
               <div
-                class="w-16 h-16 bg-[#D1FC71] rounded-full shrink-0 flex items-center justify-center font-bold text-2xl"
+                class="w-16 h-16 bg-[#2F3126] rounded-full shrink-0 flex items-center justify-center font-bold text-2xl"
               >
                 01
               </div>
               <div>
-                <h4 class="text-2xl font-bold mb-2">The Deep Brief</h3>
+                <h3 class="text-2xl font-bold mb-2">The Deep Brief</h3>
                 <p class="text-lg opacity-70">
                   Spend 20 minutes answering the hard questions: Who is the
                   customer? What is the one action they should take? What energy
@@ -180,12 +177,12 @@ const post = {
             </div>
             <div class="flex gap-8">
               <div
-                class="w-16 h-16 bg-[#D1FC71] rounded-full shrink-0 flex items-center justify-center font-bold text-2xl"
+                class="w-16 h-16 bg-[#2F3126] rounded-full shrink-0 flex items-center justify-center font-bold text-2xl"
               >
                 02
               </div>
               <div>
-                <h4 class="text-2xl font-bold mb-2">Energy-First Templating</h3>
+                <h3 class="text-2xl font-bold mb-2">Energy-First Templating</h3>
                 <p class="text-lg opacity-70">
                   Don't find a template that matches your content. Find one that
                   matches your <strong>rhythm</strong>. Export the code into
@@ -195,12 +192,12 @@ const post = {
             </div>
             <div class="flex gap-8">
               <div
-                class="w-16 h-16 bg-[#D1FC71] rounded-full shrink-0 flex items-center justify-center font-bold text-2xl"
+                class="w-16 h-16 bg-[#2F3126] rounded-full shrink-0 flex items-center justify-center font-bold text-2xl"
               >
                 03
               </div>
               <div>
-                <h4 class="text-2xl font-bold mb-2">Claude Refinement</h3>
+                <h3 class="text-2xl font-bold mb-2">Claude Refinement</h3>
                 <p class="text-lg opacity-70">
                   Talk to the code. Describe adjustments in plain language
                   spacing, column layout, font hierarchy. Claude acts as your
@@ -211,12 +208,12 @@ const post = {
             </div>
             <div class="flex gap-8">
               <div
-                class="w-16 h-16 bg-[#D1FC71] rounded-full shrink-0 flex items-center justify-center font-bold text-2xl"
+                class="w-16 h-16 bg-[#2F3126] rounded-full shrink-0 flex items-center justify-center font-bold text-2xl"
               >
                 04
               </div>
               <div>
-                <h4 class="text-2xl font-bold mb-2">Human Tuning</h3>
+                <h3 class="text-2xl font-bold mb-2">Human Tuning</h3>
                 <p class="text-lg opacity-70">
                   Write the copy yourself first, let AI polish it, then
                   re-humanize it. Use real photos wherever possible authenticity
@@ -229,7 +226,7 @@ const post = {
 
         <div class="w-full">
           <h2
-            class="font-['Bricolage_Grotesque'] font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-8"
+            class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-8"
           >
             How to Optimize AI Output for Production?
           </h2>
@@ -240,7 +237,7 @@ const post = {
           </p>
 
           <h2
-            class="font-['Bricolage_Grotesque'] font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-8"
+            class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-8"
           >
             What are the Real-World Cost Savings?
           </h2>
@@ -251,7 +248,7 @@ const post = {
           </p>
 
           <h2
-            class="font-['Bricolage_Grotesque'] font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-8"
+            class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-8"
           >
             Who is this AI Workflow For?
           </h2>
@@ -264,7 +261,7 @@ const post = {
 
         <div class="w-full">
           <h2
-            class="font-['Bricolage_Grotesque'] font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12"
+            class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12"
           >
             Does the Result Look Expensive?
           </h2>
@@ -280,7 +277,7 @@ const post = {
             class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] font-inter mb-12"
           >
             If you're ready to stop 'tinkering' with prompts and start building
-            with a professional workflow, let's <a href="/replit-to-production/" class="text-[#0D1B15] font-bold underline">architect your next big thing</a>.
+            with a professional workflow, let's <a href="/replit-to-production/" class="text-[#BBC1A7] font-bold underline">architect your next big thing</a>.
           </p>
         </div>
       </div>
@@ -288,8 +285,7 @@ const post = {
 
     <RelatedPosts currentSlug={post.id} />
 
-    <Contact />
-    <FAQ />
+    <CtaBand />
     <Footer />
   </div>
 </Layout>

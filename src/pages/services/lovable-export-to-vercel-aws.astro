@@ -1,0 +1,489 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import Footer from "../../components/Footer.astro";
+
+const services = [
+  {
+    title: "Lovable to Vercel (Zero-Config)",
+    desc: "Your Lovable app deployed to Vercel in minutes. Zero configuration, automatic SSL, preview deploys, and edge performance. The fastest path from prototype to production."
+  },
+  {
+    title: "Lovable to AWS (Enterprise)",
+    desc: "S3 + CloudFront + Route 53 for compliance-heavy apps. Data residency in me-south-1 (Bahrain) for Qatar/GCC requirements. Full AWS ecosystem access."
+  },
+  {
+    title: "Lovable to Cloudflare Pages",
+    desc: "Unlimited bandwidth, global edge network with MENA PoPs, and automatic SPA routing. Best for high-traffic apps that need performance at scale."
+  },
+  {
+    title: "Lovable to Netlify",
+    desc: "Quick deployment with instant rollbacks, form handling, and serverless functions. Great for prototypes and side projects with generous free tier."
+  },
+  {
+    title: "Production Hardening",
+    desc: "Environment variables, authentication configuration, monitoring, error tracking, performance optimization, and security audit. Not just deployed — production-ready."
+  },
+  {
+    title: "Custom Domain & SSL",
+    desc: "Custom domain configuration with automatic SSL certificate provisioning. www redirects, CDN setup, and DNS configuration handled for you."
+  }
+];
+
+const platforms = [
+  {
+    title: "Vercel",
+    desc: "Best for most Lovable apps. Zero-config deployment, automatic SPA routing, edge functions, and generous free tier. The default choice for production Lovable apps."
+  },
+  {
+    title: "AWS (S3 + CloudFront)",
+    desc: "Best for fintech and compliance-heavy apps. Data residency in Bahrain region, full AWS ecosystem, and enterprise-grade security. ~$10-12/mo for typical traffic."
+  },
+  {
+    title: "Cloudflare Pages",
+    desc: "Best for high-traffic apps. Unlimited bandwidth on free tier, MENA edge locations, and automatic SPA routing. Performance without cost scaling."
+  },
+  {
+    title: "Netlify",
+    desc: "Best for quick prototypes. Instant deploys, form handling, and serverless functions. Free tier includes 100GB bandwidth."
+  },
+  {
+    title: "Railway",
+    desc: "Best for apps needing backend servers. Full Node.js support, cron jobs, and background workers alongside your Lovable frontend."
+  },
+  {
+    title: "DigitalOcean",
+    desc: "Best for predictable pricing. Fixed monthly costs with simple scaling. Good for teams already in the DigitalOcean ecosystem."
+  }
+];
+
+const approach = [
+  {
+    title: "Code Export & Review",
+    desc: "We export your Lovable project from GitHub, audit the codebase for production readiness, and identify any issues that need fixing before deployment."
+  },
+  {
+    title: "Environment Configuration",
+    desc: "Set up all environment variables — Supabase keys, API endpoints, analytics tokens — with proper security separation between client and server-side secrets."
+  },
+  {
+    title: "Platform Setup & Deploy",
+    desc: "Configure your hosting platform (Vercel/AWS/Cloudflare), set up CI/CD pipelines, and deploy with automatic builds on every GitHub push."
+  },
+  {
+    title: "Production Hardening",
+    desc: "SPA routing fix, error tracking (Sentry), analytics (PostHog), uptime monitoring, performance optimization, and security headers."
+  },
+  {
+    title: "Domain & SSL",
+    desc: "Custom domain configuration, automatic SSL provisioning, www/non-www redirects, and DNS verification across all registrars."
+  },
+  {
+    title: "Handoff & Documentation",
+    desc: "Full documentation of your deployment, environment variables, and maintenance procedures. You own everything — we just get it running."
+  }
+];
+
+const faqs = [
+  {
+    q: "Can I deploy a Lovable app for free?",
+    a: "Yes. Lovable apps are static React SPAs. You can deploy on Vercel (free tier: 100GB bandwidth), Netlify (free tier: 100GB bandwidth), or Cloudflare Pages (free tier: unlimited bandwidth) at zero hosting cost. Supabase also has a free tier for the backend."
+  },
+  {
+    q: "How do I deploy Lovable to Vercel?",
+    a: "Export your Lovable project to GitHub (Publish → GitHub → Sync), then import the repo into Vercel. Vercel auto-detects Vite and configures everything. Add your Supabase environment variables in Settings, and you're live in under 5 minutes."
+  },
+  {
+    q: "Can I deploy Lovable to AWS?",
+    a: "Yes. Build the app with npm run build, upload the dist/ folder to an S3 bucket configured for static website hosting, and add CloudFront for CDN and SSL. Use the me-south-1 region (Bahrain) for best Qatar/GCC performance. Total cost: ~$10-12/month."
+  },
+  {
+    q: "Do I own the code from Lovable?",
+    a: "Yes. Lovable generates standard React/TypeScript code that you own completely. Export to GitHub, download as ZIP, deploy anywhere. There is zero vendor lock-in."
+  },
+  {
+    q: "What's the difference between Lovable Cloud and Vercel?",
+    a: "Lovable Cloud hosts your prototype within the Lovable platform — good for development, not for production. Vercel is a production-grade hosting platform with better performance, custom domains, team features, and CI/CD. For serious products, deploy to Vercel or AWS."
+  },
+  {
+    q: "How long does deployment take?",
+    a: "Vercel deployment: 5-10 minutes. AWS deployment: 2-4 hours (first time, includes S3/CloudFront setup). Cloudflare/Netlify: 5-15 minutes. Production hardening (monitoring, analytics, security): 1-2 additional days."
+  },
+  {
+    q: "What about SPA routing issues after deploy?",
+    a: "Lovable apps are single-page applications that need a catch-all redirect rule. Vercel handles this automatically. For Netlify/Cloudflare, we add a _redirects file. For AWS, we configure CloudFront custom error responses. We handle all of this."
+  }
+];
+
+const servicesSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Lovable Export to Vercel & AWS | Production Deployment Service",
+  "description": "Deploy your Lovable app to Vercel, AWS, Netlify, or Cloudflare in minutes. Zero-config deployment with production hardening, custom domains, and monitoring.",
+  "provider": {
+    "@type": "Organization",
+    "name": "ValidMVPs Development Studio",
+    "url": "https://www.validmvps.studio"
+  },
+  "serviceType": "Lovable Deployment",
+  "areaServed": "Worldwide"
+});
+
+const faqSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map(item => ({
+    "@type": "Question",
+    "name": item.q,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": item.a
+    }
+  }))
+});
+---
+
+<Layout
+  title="Lovable Export to Vercel & AWS | Production Deployment Service | ValidMVPs"
+  description="Deploy your Lovable app to Vercel, AWS, Netlify, or Cloudflare. Zero-config deployment with production hardening, custom domains, and monitoring. From prototype to production in hours."
+>
+  <script type="application/ld+json" slot="head" set:html={servicesSchema} />
+  <script type="application/ld+json" slot="head" set:html={faqSchema} />
+
+  <div class="flex flex-col min-h-screen bg-[#F6F7FF]">
+    <Navbar />
+    <div id="main-content" class="sr-only">Main Content Starts Here</div>
+
+    <!-- Hero -->
+    <section class="w-full bg-[#0D1B15] text-white pt-32 md:pt-[180px] pb-16 md:pb-24 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-[0.03] pointer-events-none premium-noise"></div>
+      <div class="w-full max-w-[1540px] px-6 md:px-[50px] mx-auto flex flex-col items-center text-center relative z-10">
+        <div class="flex items-center gap-2 mb-6 reveal-on-scroll">
+          <div class="w-2 h-2 bg-[#D1FC71] rounded-full"></div>
+          <span class="font-jost text-[#D1FC71] text-sm uppercase tracking-widest font-medium">Lovable to Production</span>
+        </div>
+        
+        <h1 class="m-0 font-bricolage text-5xl md:text-[80px] lg:text-[96px] font-semibold leading-none mb-8 tracking-tight max-w-[1100px] reveal-on-scroll stagger-1">
+          Lovable Export to Vercel & AWS
+        </h1>
+        
+        <p class="m-0 font-inter text-lg md:text-xl text-white/80 leading-relaxed max-w-[850px] mb-12 reveal-on-scroll stagger-2">
+          You built it in Lovable. Now deploy it to the world. We handle the full pipeline: GitHub export → Vercel/AWS/Cloudflare deployment → custom domain → monitoring → production-ready.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4 reveal-on-scroll stagger-3">
+          <a href="#quote-form" class="btn-premium-morph btn-green-bg px-8 py-4 bg-[#D1FC71] text-[#0D1B15] rounded-[60px] font-inter text-base font-bold text-center no-underline transition-all hover:scale-[0.98]">
+            Deploy My Lovable App
+          </a>
+          <a href="/blog/export-lovable-to-github-production/" class="px-8 py-4 border border-white/20 text-white rounded-[60px] font-inter text-base font-medium text-center no-underline transition-all hover:bg-white/5">
+            Read the Deployment Guide
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Bar -->
+    <section class="w-full bg-white py-8 border-b border-black/5">
+      <div class="w-full max-w-[1540px] px-6 md:px-[50px] mx-auto flex flex-wrap justify-center gap-8 md:gap-16 reveal-on-scroll">
+        <div class="text-center">
+          <span class="font-bricolage text-3xl font-bold text-[#0D1B15] block">$1,499</span>
+          <span class="font-inter text-xs text-black/50 uppercase tracking-wider">Export From</span>
+        </div>
+        <div class="text-center">
+          <span class="font-bricolage text-3xl font-bold text-[#0D1B15] block">48h–1wk</span>
+          <span class="font-inter text-xs text-black/50 uppercase tracking-wider">Typical Turnaround</span>
+        </div>
+        <div class="text-center">
+          <span class="font-bricolage text-3xl font-bold text-[#0D1B15] block">14</span>
+          <span class="font-inter text-xs text-black/50 uppercase tracking-wider">Products Shipped</span>
+        </div>
+        <div class="text-center">
+          <span class="font-bricolage text-3xl font-bold text-[#0D1B15] block">100%</span>
+          <span class="font-inter text-xs text-black/50 uppercase tracking-wider">Client Code Ownership</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section class="w-full bg-white py-16 md:py-28">
+      <div class="w-full max-w-[1540px] px-6 md:px-[50px] mx-auto flex flex-col gap-16">
+        <div class="w-full max-w-[800px] flex flex-col gap-4 reveal-on-scroll">
+          <div class="flex items-center gap-2">
+            <div class="w-1.5 h-1.5 bg-[#0D1B15] rounded-full"></div>
+            <span class="font-jost text-[#0D1B15] text-sm uppercase tracking-wider font-semibold">Deployment Services</span>
+          </div>
+          <h2 class="m-0 font-bricolage text-4xl md:text-5xl lg:text-[56px] font-medium text-[#0D1B15] tracking-tight">
+            From Lovable Prototype to Production — We Handle Everything
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+          {services.map((sol, idx) => (
+            <div class={`p-8 bg-[#F6F7FF] rounded-[24px] border border-black/5 hover-lift reveal-on-scroll stagger-${(idx % 3) + 1}`}>
+              <h4 class="m-0 font-bricolage text-xl font-medium text-[#0D1B15] mb-3">{sol.title}</h4>
+              <p class="m-0 font-inter text-sm text-black/60 leading-relaxed">{sol.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Platform Comparison -->
+    <section class="w-full bg-[#F6F7FF] py-16 md:py-28">
+      <div class="w-full max-w-[1540px] px-6 md:px-[50px] mx-auto flex flex-col gap-16">
+        <div class="w-full max-w-[700px] flex flex-col gap-4 reveal-on-scroll">
+          <div class="flex items-center gap-2">
+            <div class="w-1.5 h-1.5 bg-[#0D1B15] rounded-full"></div>
+            <span class="font-jost text-[#0D1B15] text-sm uppercase tracking-wider font-semibold">Platforms</span>
+          </div>
+          <h2 class="m-0 font-bricolage text-4xl md:text-5xl lg:text-[56px] font-medium text-[#0D1B15] tracking-tight">
+            Where Should You Deploy Your Lovable App?
+          </h2>
+          <p class="m-0 font-inter text-base text-black/60 leading-relaxed">
+            Every platform has tradeoffs. We help you pick the right one based on your traffic, compliance needs, and budget — then deploy it for you.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+          {platforms.map((plat, idx) => (
+            <div class={`p-8 bg-white rounded-[24px] border border-black/5 hover-lift reveal-on-scroll stagger-${(idx % 3) + 1}`}>
+              <h4 class="m-0 font-bricolage text-xl font-medium text-[#0D1B15] mb-3">{plat.title}</h4>
+              <p class="m-0 font-inter text-sm text-black/60 leading-relaxed">{plat.desc}</p>
+            </div>
+          ))}
+        </div>
+
+        <!-- Quick Comparison Table -->
+        <div class="w-full overflow-x-auto reveal-on-scroll">
+          <table class="w-full border-collapse bg-white rounded-[24px] overflow-hidden border border-black/5">
+            <thead>
+              <tr class="bg-[#0D1B15]">
+                <th class="px-6 py-4 text-left font-jost text-sm font-semibold text-white uppercase tracking-wider">Platform</th>
+                <th class="px-6 py-4 text-left font-jost text-sm font-semibold text-white uppercase tracking-wider">Setup Time</th>
+                <th class="px-6 py-4 text-left font-jost text-sm font-semibold text-white uppercase tracking-wider">Free Tier</th>
+                <th class="px-6 py-4 text-left font-jost text-sm font-semibold text-white uppercase tracking-wider">Best For</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-black/5">
+                <td class="px-6 py-4 font-inter text-sm font-medium text-[#0D1B15]">Vercel</td>
+                <td class="px-6 py-4 font-inter text-sm text-black/60">5 minutes</td>
+                <td class="px-6 py-4 font-inter text-sm text-black/60">100GB bandwidth</td>
+                <td class="px-6 py-4 font-inter text-sm text-black/60">Most MVPs (Recommended)</td>
+              </tr>
+              <tr class="border-b border-black/5">
+                <td class="px-6 py-4 font-inter text-sm font-medium text-[#0D1B15]">AWS</td>
+                <td class="px-6 py-4 font-inter text-sm text-black/60">2-4 hours</td>
+                <td class="px-6 py-4 font-inter text-sm text-black/60">Pay-as-you-go</td>
+                <td class="px-6 py-4 font-inter text-sm text-black/60">Compliance-heavy apps</td>
+              </tr>
+              <tr class="border-b border-black/5">
+                <td class="px-6 py-4 font-inter text-sm font-medium text-[#0D1B15]">Cloudflare</td>
+                <td class="px-6 py-4 font-inter text-sm text-black/60">5 minutes</td>
+                <td class="px-6 py-4 font-inter text-sm text-black/60">Unlimited bandwidth</td>
+                <td class="px-6 py-4 font-inter text-sm text-black/60">High-traffic apps</td>
+              </tr>
+              <tr class="border-b border-black/5">
+                <td class="px-6 py-4 font-inter text-sm font-medium text-[#0D1B15]">Netlify</td>
+                <td class="px-6 py-4 font-inter text-sm text-black/60">5 minutes</td>
+                <td class="px-6 py-4 font-inter text-sm text-black/60">100GB bandwidth</td>
+                <td class="px-6 py-4 font-inter text-sm text-black/60">Quick prototypes</td>
+              </tr>
+              <tr>
+                <td class="px-6 py-4 font-inter text-sm font-medium text-[#0D1B15]">Railway</td>
+                <td class="px-6 py-4 font-inter text-sm text-black/60">10 minutes</td>
+                <td class="px-6 py-4 font-inter text-sm text-black/60">$5/mo credit</td>
+                <td class="px-6 py-4 font-inter text-sm text-black/60">Apps needing backend servers</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process Flow -->
+    <section class="w-full bg-[#0D1B15] text-white py-16 md:py-28 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-[0.03] pointer-events-none premium-noise"></div>
+      <div class="w-full max-w-[1540px] px-6 md:px-[50px] mx-auto flex flex-col gap-16 relative z-10">
+        
+        <div class="w-full flex flex-col gap-4 reveal-on-scroll">
+          <span class="font-jost text-xs uppercase tracking-widest text-[#D1FC71] font-bold">Our Process</span>
+          <h2 class="m-0 font-bricolage text-4xl md:text-5xl lg:text-[56px] font-medium tracking-tight">
+            How We Deploy Your Lovable App
+          </h2>
+          <p class="m-0 font-inter text-base text-white/70 max-w-[650px]">
+            From Lovable prototype to production-grade deployment. Every step handled, every detail covered.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {approach.map((ap, idx) => (
+            <div class={`p-8 bg-white/5 border border-white/10 rounded-[24px] reveal-on-scroll stagger-${(idx % 3) + 1}`}>
+              <span class="font-bricolage text-3xl font-bold text-[#D1FC71]">0{idx + 1}</span>
+              <h4 class="m-0 font-bricolage text-xl font-medium mt-4 mb-2">{ap.title}</h4>
+              <p class="m-0 font-inter text-sm text-white/60 leading-relaxed">{ap.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQs -->
+    <section class="w-full bg-[#F6F7FF] py-16 md:py-28">
+      <div class="w-full max-w-[1540px] px-6 md:px-[50px] mx-auto flex flex-col gap-16">
+        <div class="w-full max-w-[700px] flex flex-col gap-4 reveal-on-scroll">
+          <div class="flex items-center gap-2">
+            <div class="w-1.5 h-1.5 bg-[#0D1B15] rounded-full"></div>
+            <span class="font-jost text-[#0D1B15] text-sm uppercase tracking-wider font-semibold">FAQ</span>
+          </div>
+          <h2 class="m-0 font-bricolage text-4xl md:text-5xl lg:text-[56px] font-medium text-[#0D1B15] tracking-tight">
+            Lovable Deployment Questions
+          </h2>
+        </div>
+
+        <div class="w-full max-w-[1000px] mx-auto flex flex-col gap-4">
+          {faqs.map((faq, idx) => (
+            <details class="group bg-white border border-black/5 rounded-[16px] p-6 hover-lift transition-all reveal-on-scroll">
+              <summary class="flex justify-between items-center font-bricolage text-lg md:text-xl font-medium text-[#0D1B15] list-none cursor-pointer outline-none select-none">
+                <span>{faq.q}</span>
+                <span class="w-8 h-8 rounded-full bg-[#D1FC71] text-[#0D1B15] flex items-center justify-center transition-transform group-open:rotate-180">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+                </span>
+              </summary>
+              <p class="m-0 font-inter text-base text-black/70 leading-relaxed mt-4 pt-4 border-t border-black/5">
+                {faq.a}
+              </p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="quote-form" class="w-full bg-[#0D1B15] text-white py-16 md:py-28 relative overflow-hidden scroll-mt-20">
+      <div class="absolute inset-0 opacity-[0.03] pointer-events-none premium-noise"></div>
+      <div class="w-full max-w-[1540px] px-6 md:px-[50px] mx-auto relative z-10">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
+          
+          <div class="lg:col-span-5 flex flex-col justify-between gap-12 reveal-on-scroll">
+            <div class="flex flex-col gap-6">
+              <div class="flex items-center gap-2">
+                <div class="w-1.5 h-1.5 bg-[#D1FC71] rounded-full"></div>
+                <span class="font-jost text-[#D1FC71] text-xs uppercase tracking-wider font-semibold">Deploy Today</span>
+              </div>
+              <h2 class="m-0 font-bricolage text-4xl md:text-5xl lg:text-[56px] font-semibold leading-tight tracking-tight">
+                Get Your Lovable App Live in Hours
+              </h2>
+              <p class="m-0 font-inter text-base text-white/70 leading-relaxed">
+                Send us your Lovable project link. We'll deploy it to Vercel, AWS, or Cloudflare with custom domain, SSL, monitoring, and full production hardening.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-6">
+              <h4 class="m-0 font-bricolage text-lg font-medium text-[#D1FC71]">What's Included:</h4>
+              <ul class="m-0 p-0 list-none flex flex-col gap-4 text-sm text-white/75 font-inter">
+                <li>
+                  <strong>Vercel/AWS/Cloudflare deployment</strong> — Platform of your choice, fully configured
+                </li>
+                <li>
+                  <strong>Custom domain + SSL</strong> — Your domain, auto-renewing certificates
+                </li>
+                <li>
+                  <strong>Production hardening</strong> — Monitoring, error tracking, analytics, security headers
+                </li>
+                <li>
+                  <strong>30-day support</strong> — We fix any deployment issues for free
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-white text-black p-8 md:p-12 rounded-[32px] shadow-lg reveal-on-scroll stagger-1">
+            <h3 class="m-0 font-bricolage text-2xl md:text-3xl font-medium text-[#0D1B15] mb-8">
+              Deploy My Lovable App
+            </h3>
+
+            <form class="flex flex-col gap-6" onsubmit="event.preventDefault(); alert('Thank you! We will deploy your app within 24 hours.');">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="flex flex-col gap-2">
+                  <label for="name" class="font-inter text-xs font-semibold uppercase tracking-wider text-black/50">Name*</label>
+                  <input type="text" id="name" placeholder="Your Name" required class="w-full px-5 py-4 bg-[#F6F7FF] border border-black/5 rounded-[16px] font-inter text-sm text-black placeholder-black/30 focus:outline-none focus:ring-2 focus:ring-[#D1FC71] focus:border-transparent transition-all" />
+                </div>
+                <div class="flex flex-col gap-2">
+                  <label for="email" class="font-inter text-xs font-semibold uppercase tracking-wider text-black/50">Email*</label>
+                  <input type="email" id="email" placeholder="yourname@gmail.com" required class="w-full px-5 py-4 bg-[#F6F7FF] border border-black/5 rounded-[16px] font-inter text-sm text-black placeholder-black/30 focus:outline-none focus:ring-2 focus:ring-[#D1FC71] focus:border-transparent transition-all" />
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-2">
+                <label for="lovableUrl" class="font-inter text-xs font-semibold uppercase tracking-wider text-black/50">Lovable Project URL*</label>
+                <input type="url" id="lovableUrl" placeholder="https://lovable.dev/projects/..." required class="w-full px-5 py-4 bg-[#F6F7FF] border border-black/5 rounded-[16px] font-inter text-sm text-black placeholder-black/30 focus:outline-none focus:ring-2 focus:ring-[#D1FC71] focus:border-transparent transition-all" />
+              </div>
+
+              <div class="flex flex-col gap-2">
+                <label for="platform" class="font-inter text-xs font-semibold uppercase tracking-wider text-black/50">Deploy To*</label>
+                <select id="platform" required class="w-full px-5 py-4 bg-[#F6F7FF] border border-black/5 rounded-[16px] font-inter text-sm text-black focus:outline-none focus:ring-2 focus:ring-[#D1FC71] focus:border-transparent transition-all appearance-none cursor-pointer">
+                  <option value="vercel" selected>Vercel (Recommended)</option>
+                  <option value="aws">AWS (S3 + CloudFront)</option>
+                  <option value="cloudflare">Cloudflare Pages</option>
+                  <option value="netlify">Netlify</option>
+                  <option value="other">Other / Not Sure</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-2">
+                <label for="domain" class="font-inter text-xs font-semibold uppercase tracking-wider text-black/50">Custom Domain (if you have one)</label>
+                <input type="text" id="domain" placeholder="myapp.com" class="w-full px-5 py-4 bg-[#F6F7FF] border border-black/5 rounded-[16px] font-inter text-sm text-black placeholder-black/30 focus:outline-none focus:ring-2 focus:ring-[#D1FC71] focus:border-transparent transition-all" />
+              </div>
+
+              <button type="submit" class="w-full py-4 bg-[#0D1B15] text-[#D1FC71] rounded-[60px] font-inter text-base font-bold text-center border-none transition-all hover:bg-black cursor-pointer hover:scale-[0.98] mt-2">
+                Deploy My App Now
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <Footer />
+  </div>
+</Layout>
+
+<style>
+  .reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s cubic-bezier(0.2, 0, 0, 1);
+  }
+  .reveal-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .stagger-1 { transition-delay: 0.1s; }
+  .stagger-2 { transition-delay: 0.2s; }
+  .stagger-3 { transition-delay: 0.3s; }
+  .hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  }
+</style>
+
+<script>
+  function initScrollReveal() {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+  }
+  initScrollReveal();
+  document.addEventListener('astro:after-swap', initScrollReveal);
+</script>

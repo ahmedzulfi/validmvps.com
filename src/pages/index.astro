@@ -3,72 +3,77 @@ import Navbar from "../components/Navbar.astro";
 import Layout from "../layouts/Layout.astro";
 import Hero from "../components/Hero.astro";
 import About from "../components/About.astro";
+import IndustryMarkets from "../components/IndustryMarkets.astro";
+import WhyChoose from "../components/WhyChoose.astro";
 import Services from "../components/Services.astro";
+import ContentAngles from "../components/ContentAngles.astro";
+import GccMarkets from "../components/GccMarkets.astro";
 import Process from "../components/Process.astro";
-
 import Team from "../components/Team.astro";
-import Gallery from "../components/Gallery.astro";
-import Testimonials from "../components/Testimonials.astro";
+import SelectedWork from "../components/SelectedWork.astro";
+import HowWeWork from "../components/HowWeWork.astro";
+import HomepagePricing from "../components/HomepagePricing.astro";
+import CtaBand from "../components/CtaBand.astro";
 import FAQ from "../components/FAQ.astro";
-import Contact from "../components/Contact.astro";
 import Footer from "../components/Footer.astro";
+import { faqs } from "../data/faqs";
+
+const faqSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map((f) => ({
+    "@type": "Question",
+    "name": f.q,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": f.a,
+    },
+  })),
+});
 ---
 
-<Layout title="ValidMVPs - Turn Your Idea Into an Investor-Ready Product">
-  <script type="application/ld+json" slot="head">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What is ValidMVPs?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "ValidMVPs is a fast-execution development service designed for founders and startups. We focus on building functional, investor-ready MVPs that validate business ideas early and scale reliably."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How fast can you build an MVP?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Our approach prioritizes speed and clarity. Depending on complexity, we can deliver a functional, usable product with essential features like authentication, dashboards, and APIs in as little as 4-8 weeks."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can you help move my prototype from Replit to production?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes! We specialize in bridging the gap for founders using no-code or 'vibe coding' tools. We take rough prototypes and convert them into structured, scalable applications with proper architecture and deployment pipelines."
-          }
-        }
-      ]
-    }
-  </script>
+<Layout
+  title="MVP Development Company | Lovable & Replit Export to Production | ValidMVPs"
+  description="ValidMVPs is an MVP development company turning ideas, Lovable, and Replit prototypes into investor-ready SaaS in 4–8 weeks. 100% code ownership. Remote-first, working with founders in Doha and Riyadh."
+>
+  <script type="application/ld+json" slot="head" set:html={faqSchema} />
   <main class="min-h-screen">
     <Navbar />
 
     <div id="main-content" class="sr-only">Main Content Starts Here</div>
 
-    <Hero />
+    <Hero
+      title="MVP development company: production-ready in 4–8 weeks."
+      description="Fixed-price MVP builds from $3,999, plus Lovable and Replit exports from $1,499. Every line of code is yours."
+      ctaText="See pricing"
+      ctaHref="/pricing/"
+    />
 
     <About />
 
+    <IndustryMarkets />
+
+    <WhyChoose />
+
     <Services />
+
+    <SelectedWork />
 
     <Process />
 
+    <HomepagePricing />
+
+    <ContentAngles />
+
+    <HowWeWork />
+
     <Team />
 
-    <Gallery />
-
-    <Testimonials />
+    <GccMarkets />
 
     <FAQ />
 
-    <Contact />
+    <CtaBand />
 
     <Footer />
   </main>

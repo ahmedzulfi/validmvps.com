@@ -1,0 +1,153 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import BlogDetailsHero from "../../components/BlogDetailsHero.astro";
+import BlogProse from "../../components/BlogProse.astro";
+import RelatedPosts from "../../components/RelatedPosts.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import Footer from "../../components/Footer.astro";
+
+const post = {
+  id: "import-nextjs-project-into-lovable",
+  data: {
+    title: "Importing a Next.js Project into Lovable: What Works, What Breaks",
+    excerpt: "Next.js to Lovable is not a 1:1 import. Learn which Next.js features map to Lovable's TanStack Start template, which need rewrites, and how to plan the migration safely.",
+    publishDate: "2026-05-19",
+    image: "/images/blog/developer-coding.jpg",
+    author: {
+      name: "Ahmed Zulfiqar",
+      image: "/images/avatar-ahmed.jpg",
+    },
+  },
+};
+---
+
+<Layout
+  title="Next.js to Lovable: What Works, What Breaks | ValidMVPs"
+  description="Next.js to Lovable is not a 1:1 import. Which features map to Lovable's TanStack Start template, which need rewrites, and how to migrate safely."
+  ogType="article"
+  datePublished={post.data.publishDate}
+  dateModified={post.data.publishDate}
+>
+  <script type="application/ld+json" slot="head" set:html={`{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Importing a Next.js Project into Lovable: What Works, What Breaks",
+  "image": "https://www.validmvps.studio/images/blog/developer-coding.jpg",
+  "author": { "@type": "Person", "@id": "https://www.validmvps.studio/about-founder/#person", "name": "Ahmed Zulfiqar", "url": "https://www.validmvps.studio/author/ahmed-zulfiqar/" },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://www.validmvps.studio/#organization",
+    "name": "ValidMVPs",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.validmvps.studio/images/LOGO.png"
+    }
+  },
+  "datePublished": "2026-05-19",
+  "dateModified": "2026-05-19",
+  "description": "Next.js to Lovable is not a 1:1 import. Learn which Next.js features map to Lovable's TanStack Start template, which need rewrites, and how to plan the migration safely."
+}`} />
+
+  <div class="flex flex-col min-h-screen bg-black text-[#E0E3E0]">
+    <Navbar />
+
+    <BlogDetailsHero
+      title={post.data.title}
+      excerpt={post.data.excerpt}
+      authorName={post.data.author.name}
+      authorImage={post.data.author.image}
+      publishDate={new Date(post.data.publishDate).toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      })}
+      featuredImage={post.data.image}
+    />
+
+    <BlogProse>
+      <div slot="summary" class="bg-[var(--color-spring-green-8)]/5 border-l-4 border-[var(--color-spring-green-8)] p-8 rounded-r-2xl mb-12">
+        <h2 class="text-xl font-bold mb-2">Executive Summary</h2>
+        <p class="text-lg leading-relaxed opacity-80 italic">
+          Lovable's 2026 template is TanStack Start (Vite + React 19 + file-based routing) running on Cloudflare Workers. Next.js apps don't import directly, but most patterns translate cleanly: pages/app routes become src/routes/ files, API routes become server functions or server routes, and middleware becomes route-level middleware.
+        </p>
+      </div>
+
+      <div class="flex flex-col items-center gap-10 md:gap-20 w-full mx-auto text-[#BBC1A7]">
+        <div class="w-full">
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-8">
+            The Honest Truth: There's No "Click Import"
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            Lovable does not currently support a direct Next.js import. Next.js's App Router conventions, server components, and Vercel-specific deployment assumptions don't map onto the TanStack Start runtime. What you can do is structured migration   port your code into a fresh Lovable project, route by route.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            Step 1   Scope the Migration
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            Audit your Next.js app: how many pages, how many API routes, how much server-component-only code, which third-party packages assume Node.js, and which depend on Vercel's Edge Runtime. Apps under ~50 routes with mostly client components migrate in days. App Router apps with heavy server-component nesting take weeks.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            Step 2   Create a Fresh Lovable Project
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            Start a new Lovable project (TanStack Start template). Don't try to drop your old next.config.js into it. Instead, copy components, hooks, and utilities incrementally as you wire up routes. The agent can help refactor "use client" components into standard React components.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            Step 3   Convert Routes
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            pages/index.tsx → src/routes/index.tsx. pages/blog/[slug].tsx → src/routes/blog.$slug.tsx. app/dashboard/page.tsx → src/routes/dashboard.tsx with createFileRoute. Replace next/link with @tanstack/react-router's Link and next/navigation hooks with useNavigate, useLocation.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            Step 4   Convert API Routes and Server Actions
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            Next.js API routes become TanStack Start server routes under src/routes/api/. Server actions become createServerFn definitions in *.functions.ts files. Auth-protected routes get the requireSupabaseAuth middleware. Database access moves from your existing ORM to Lovable Cloud (Postgres + Supabase client).
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            Step 5   Migrate next/image and next/font
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            Replace next/image with standard &lt;img&gt; tags + explicit width/height + loading="lazy". For fonts, use a &lt;link&gt; in your root layout or @fontsource packages. Lovable's build pipeline handles image optimization differently from Next.js   large hero images should be pre-resized.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            What You Can't Bring Over
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            Vercel-specific features (ISR with on-demand revalidation, Edge Config, Vercel KV), Next.js Middleware as a single edge function, and any Node-only packages that don't support Cloudflare Workers. Plan replacements before you start: Lovable Cloud for KV-style storage, server functions for revalidation, and pure-JS alternatives for Node-only libs.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            When Migration Pays Off
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            If you're paying for Vercel Pro purely to host an MVP, moving to Lovable usually cuts cost and adds AI-assisted iteration. If your app depends on Next.js-specific features for revenue (ISR-driven SEO at scale, complex middleware chains), the migration cost may exceed the upside. Run the numbers before committing.
+          </p>
+
+          <div class="my-16 p-10 bg-[#2F3126] rounded-[40px] text-[#BBC1A7]">
+            <h3 class="font-normal font-medium text-4xl mb-6">Ready to Ship?</h3>
+            <p class="text-xl mb-8 opacity-80">
+              Considering a Next.js → Lovable migration? We do scoping audits with a clear go/no-go recommendation.
+            </p>
+            <a href="/contact/" class="inline-block px-8 py-4 bg-[#0D1B15] text-[#D1FC71] rounded-full font-bold hover:scale-105 transition-transform">
+              Book a Call
+            </a>
+          </div>
+        </div>
+      </div>
+    </BlogProse>
+
+    <RelatedPosts currentSlug={post.id} />
+
+    <CtaBand />
+    <Footer />
+  </div>
+</Layout>

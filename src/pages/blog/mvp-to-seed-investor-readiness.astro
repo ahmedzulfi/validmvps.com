@@ -4,8 +4,7 @@ import Navbar from "../../components/Navbar.astro";
 import BlogDetailsHero from "../../components/BlogDetailsHero.astro";
 import BlogProse from "../../components/BlogProse.astro";
 import RelatedPosts from "../../components/RelatedPosts.astro";
-import Contact from "../../components/Contact.astro";
-import FAQ from "../../components/FAQ.astro";
+import CtaBand from "../../components/CtaBand.astro";
 import Footer from "../../components/Footer.astro";
 
 const post = {
@@ -16,11 +15,11 @@ const post = {
     excerpt:
       "Great technical execution gets you a check. Learn the 2026 standards for investor-ready MVPs and get 50% faster due diligence with ValidMVPs.",
     publishDate: "2026-04-22",
-    image: "https://images.pexels.com/photos/1181406/pexels-photo-1181406.jpeg",
+    image: "/images/blog/office-work.webp",
     author: {
       name: "Ahmed Zulfiqar",
       image:
-        "https://images.pexels.com/photos/1181671/pexels-photo-1181671.jpeg",
+        "/images/avatar-ahmed.jpg",
     },
   },
 };
@@ -36,22 +35,20 @@ const post = {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
       "headline": "MVP to Seed: Investor-Ready Technical Execution",
-      "image": "https://images.pexels.com/photos/1181406/pexels-photo-1181406.jpeg",
-      "author": {
-        "@type": "Person",
-        "name": "Ahmed Zulfiqar"
-      },
+      "image": "https://www.validmvps.studio/images/blog/office-work.webp",
+      "author": { "@type": "Person", "@id": "https://www.validmvps.studio/about-founder/#person", "name": "Ahmed Zulfiqar", "url": "https://www.validmvps.studio/author/ahmed-zulfiqar/" },
       "publisher": {
         "@type": "Organization",
+        "@id": "https://www.validmvps.studio/#organization",
         "name": "ValidMVPs",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://validmvps.vercel.app/images/LOGO.png"
+          "url": "https://www.validmvps.studio/images/LOGO.png"
         }
       },
       "datePublished": "2026-04-22",
       "dateModified": "2026-04-22",
-      "description": "A checklist of technical expectations and metrics that seed-stage investors look for in startup MVPs in 2026."
+      "description": "Great technical execution gets you a check. Learn the 2026 standards for investor-ready MVPs and get 50% faster due diligence with ValidMVPs."
     }
   </script>
   <meta property="og:type" content="article" slot="head" />
@@ -63,7 +60,7 @@ const post = {
   <meta property="article:tag" content="Fundraising" slot="head" />
   <meta property="article:tag" content="Tech Due Diligence" slot="head" />
 
-  <div class="flex flex-col min-h-screen bg-[#F6F7FF]">
+  <div class="flex flex-col min-h-screen bg-black text-[#E0E3E0]">
     <Navbar />
 
     <BlogDetailsHero
@@ -81,7 +78,7 @@ const post = {
 
     <BlogProse>
       <div
-        class="flex flex-col items-center gap-10 md:gap-20 w-full mx-auto text-[#0D1B15]"
+        class="flex flex-col items-center gap-10 md:gap-20 w-full mx-auto text-[#BBC1A7]"
       >
         <div class="w-full">
           <p
@@ -105,7 +102,7 @@ const post = {
           </p>
 
           <h2
-            class="font-['Bricolage_Grotesque'] font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-8"
+            class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-8"
           >
             What is in the 'Tech Due Diligence' Checklist?
           </h2>
@@ -120,11 +117,11 @@ const post = {
 
         <div class="w-full space-y-6">
           <div
-            class="p-6 bg-white border border-black/5 rounded-2xl flex gap-6 items-center"
+            class="p-6 bg-[#161a18] border border-[#BBC1A7]/15 rounded-2xl flex gap-6 items-center"
           >
             <span class="text-4xl font-bold text-[#D1FC71]">01</span>
             <div>
-              <h4 class="font-bold text-xl">Data Security & Compliance</h3>
+              <h3 class="font-bold text-xl">Data Security & Compliance</h3>
               <p class="opacity-70">
                 Are you handling user PII correctly? In 2026, even seed-stage
                 companies listed on <a href="https://www.crunchbase.com" target="_blank" rel="noopener" class="underline">Crunchbase</a> or <a href="https://www.ycombinator.com" target="_blank" rel="noopener" class="underline">Y Combinator</a> are expected to have SOC2 readiness in mind.
@@ -132,11 +129,11 @@ const post = {
             </div>
           </div>
           <div
-            class="p-6 bg-white border border-black/5 rounded-2xl flex gap-6 items-center"
+            class="p-6 bg-[#161a18] border border-[#BBC1A7]/15 rounded-2xl flex gap-6 items-center"
           >
             <span class="text-4xl font-bold text-[#D1FC71]">02</span>
             <div>
-              <h4 class="font-bold text-xl">Scalable Infrastructure</h3>
+              <h3 class="font-bold text-xl">Scalable Infrastructure</h3>
               <p class="opacity-70">
                 If you got 10x more users tomorrow, what would break? Investors
                 look for MERN or similar robust stacks that aren't built on
@@ -145,11 +142,11 @@ const post = {
             </div>
           </div>
           <div
-            class="p-6 bg-white border border-black/5 rounded-2xl flex gap-6 items-center"
+            class="p-6 bg-[#161a18] border border-[#BBC1A7]/15 rounded-2xl flex gap-6 items-center"
           >
             <span class="text-4xl font-bold text-[#D1FC71]">03</span>
             <div>
-              <h4 class="font-bold text-xl">Proprietary IP</h3>
+              <h3 class="font-bold text-xl">Proprietary IP</h3>
               <p class="opacity-70">
                 What part of your code is actually 'yours'? They want to see
                 custom business logic or data pipelines, not just API wrappers.
@@ -157,11 +154,11 @@ const post = {
             </div>
           </div>
           <div
-            class="p-6 bg-white border border-black/5 rounded-2xl flex gap-6 items-center"
+            class="p-6 bg-[#161a18] border border-[#BBC1A7]/15 rounded-2xl flex gap-6 items-center"
           >
             <span class="text-4xl font-bold text-[#D1FC71]">04</span>
             <div>
-              <h4 class="font-bold text-xl">Technical Debt Awareness</h3>
+              <h3 class="font-bold text-xl">Technical Debt Awareness</h3>
               <p class="opacity-70">
                 Acknowledge your debt. Investors respect a CTO who knows where
                 they've cut corners for speed and has a plan to fix it.
@@ -169,11 +166,11 @@ const post = {
             </div>
           </div>
           <div
-            class="p-6 bg-white border border-black/5 rounded-2xl flex gap-6 items-center"
+            class="p-6 bg-[#161a18] border border-[#BBC1A7]/15 rounded-2xl flex gap-6 items-center"
           >
             <span class="text-4xl font-bold text-[#D1FC71]">05</span>
             <div>
-              <h4 class="font-bold text-xl">Instrumentation & Observability</h3>
+              <h3 class="font-bold text-xl">Instrumentation & Observability</h3>
               <p class="opacity-70">
                 Can you prove your retention metrics with hard data? Integrated
                 analytics are non-negotiable.
@@ -184,7 +181,7 @@ const post = {
 
         <div class="w-full">
           <h2
-            class="font-['Bricolage_Grotesque'] font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-8"
+            class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-8"
           >
             Why Build for 'Investor Readiness' from Day 1?
           </h2>
@@ -199,7 +196,7 @@ const post = {
           </p>
 
           <h2
-            class="font-['Bricolage_Grotesque'] font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12"
+            class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12"
           >
             How to Prepare for a Technical Audit?
           </h2>
@@ -208,7 +205,7 @@ const post = {
           </p>
 
           <h2
-            class="font-['Bricolage_Grotesque'] font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12"
+            class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12"
           >
             What are the Red Flags for Seed Investors?
           </h2>
@@ -217,7 +214,7 @@ const post = {
           </p>
 
           <h2
-            class="font-['Bricolage_Grotesque'] font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12"
+            class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12"
           >
             How to Document Your Proprietary IP?
           </h2>
@@ -226,7 +223,7 @@ const post = {
           </p>
 
           <h2
-            class="font-['Bricolage_Grotesque'] font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12"
+            class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12"
           >
             What Metrics Do Technical VCs Track?
           </h2>
@@ -235,7 +232,7 @@ const post = {
           </p>
 
           <h2
-            class="font-['Bricolage_Grotesque'] font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12"
+            class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12"
           >
             How to Build for the Exit?
           </h2>
@@ -252,8 +249,7 @@ const post = {
 
     <RelatedPosts currentSlug={post.id} />
 
-    <Contact />
-    <FAQ />
+    <CtaBand />
     <Footer />
   </div>
 </Layout>

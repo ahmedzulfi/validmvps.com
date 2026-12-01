@@ -1,0 +1,18 @@
+---
+import CaseStudyLayout from "../../components/CaseStudyLayout.astro";
+import { caseStudies, getCaseStudy } from "../../data/work";
+
+export function getStaticPaths() {
+  return caseStudies.map((study) => ({
+    params: { slug: study.slug },
+  }));
+}
+
+const { slug } = Astro.params;
+const study = getCaseStudy(slug!);
+if (!study) {
+  return Astro.redirect("/work/");
+}
+---
+
+<CaseStudyLayout study={study} />

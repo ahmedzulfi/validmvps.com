@@ -1,0 +1,65 @@
+---
+/**
+ * Official sources and a not-legal-advice note for regulatory content.
+ * Update `checked` whenever the sources are re-verified.
+ */
+interface Source {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  sources: Source[];
+  checked?: string;
+}
+
+const { sources, checked = "November 2026" } = Astro.props;
+---
+
+<aside class="regulatory-sources" aria-labelledby="regulatory-sources-heading">
+  <h2 id="regulatory-sources-heading">Sources and limits</h2>
+  <ul>
+    {sources.map((s) => (
+      <li>
+        <a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>
+      </li>
+    ))}
+  </ul>
+  <p>
+    Sources last checked {checked}. Rules and programmes change, so check the official source before
+    relying on any detail. This article is general information from a software studio, not legal advice.
+  </p>
+</aside>
+
+<style>
+  .regulatory-sources {
+    margin-top: 48px;
+    padding: 24px 28px;
+    border: 1px solid rgba(187, 193, 167, 0.2);
+    border-radius: 20px;
+    background: #161a18;
+  }
+  .regulatory-sources h2 {
+    margin: 0 0 12px;
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: #f3ffc9;
+  }
+  .regulatory-sources ul {
+    margin: 0 0 12px;
+    padding-left: 20px;
+  }
+  .regulatory-sources li {
+    margin: 6px 0;
+  }
+  .regulatory-sources a {
+    color: #e0e3e0;
+    text-decoration: underline;
+  }
+  .regulatory-sources p {
+    margin: 0;
+    font-size: 14px;
+    color: #bbc1a7;
+  }
+</style>

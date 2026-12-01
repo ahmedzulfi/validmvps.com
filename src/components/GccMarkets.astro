@@ -1,0 +1,310 @@
+---
+const markets = [
+  {
+    tab: "Step 1",
+    label: "Qatar hub",
+    href: "/qatar/",
+    cta: "Open Qatar hub",
+  },
+  {
+    tab: "Step 2",
+    label: "Saudi hub",
+    href: "/saudi-arabia/",
+    cta: "Open Saudi hub",
+  },
+  {
+    tab: "Step 3",
+    label: "RTL & compliance",
+    href: "/contact/?from=gcc",
+    cta: "Book a GCC call",
+  },
+];
+
+const stepIcons = ["/images/framer/step-1.svg", "/images/framer/step-2.svg", "/images/framer/step-3.svg"];
+const cardTops = ["48%", "26%", "6%"];
+const dashHeights = ["72px", "148px", "228px"];
+---
+
+<section id="gcc-markets" class="site-section bg-black">
+  <div class="site-container gcc-layout">
+    <div class="gcc-copy">
+      <h2>Built for Doha and Riyadh founders</h2>
+      <p>
+        ValidMVPs ships MVPs, Lovable exports, and Replit-to-production migrations for Qatar and Saudi Arabia — with PDPL, QSTP, SAMA, ZATCA, and Arabic RTL in the scope, not bolted on later.
+      </p>
+      <a href={markets[0].href} class="btn-solid w-fit" data-gcc-cta>{markets[0].cta}</a>
+    </div>
+
+    <div class="gcc-viz" data-gcc-viz>
+      <div class="gcc-tabs" role="tablist" aria-label="GCC markets">
+        {markets.map((market, i) => (
+          <button
+            type="button"
+            class:list={["gcc-tab", i === 0 && "is-active"]}
+            role="tab"
+            aria-selected={i === 0 ? "true" : "false"}
+            data-gcc-tab={i}
+            data-gcc-href={market.href}
+            data-gcc-cta={market.cta}
+          >
+            {market.tab}
+          </button>
+        ))}
+      </div>
+
+      <div class="gcc-stage">
+        {markets.map((market, i) => (
+          <article
+            class:list={["gcc-card", i === 0 && "is-active"]}
+            data-gcc-card={i}
+            style={`left:${i * 34.5}%; top:${cardTops[i]}`}
+          >
+            <img src={stepIcons[i]} alt="" width="22" height="22" />
+            <p>{market.label}</p>
+            <span class="gcc-dash" style={`height:${dashHeights[i]}`} aria-hidden="true"></span>
+          </article>
+        ))}
+
+        <div class="gcc-slope" aria-hidden="true">
+          <div class="gcc-fills">
+            {markets.map((_, i) => (
+              <span class:list={[i === 0 && "is-active"]} data-gcc-slope={i}></span>
+            ))}
+          </div>
+          <img src="/images/framer/source/slope.svg" alt="" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  #gcc-markets .gcc-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  #gcc-markets .gcc-copy h2 {
+    margin: 0;
+    font-size: clamp(28px, 3.6vw, 48px);
+    font-weight: 600 !important;
+    letter-spacing: -0.03em;
+    color: #f3ffc9 !important;
+    max-width: 14ch;
+    line-height: 1.15;
+  }
+
+  #gcc-markets .gcc-copy p {
+    margin: 18px 0 24px;
+    color: #e0e3e0;
+    line-height: 1.65;
+    max-width: 46ch;
+  }
+
+  #gcc-markets .gcc-tabs {
+    display: flex;
+    width: fit-content;
+    padding: 4px;
+    background: #161a18;
+    border-radius: 100px;
+    gap: 0;
+    margin: 0 0 18px auto;
+  }
+
+  #gcc-markets .gcc-tab {
+    padding: 8px 18px;
+    border: 0;
+    background: #000000;
+    color: #bbc1a7;
+    border-radius: 100px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  #gcc-markets .gcc-tab.is-active {
+    background: #2f3126;
+    color: #f3ffc9;
+  }
+
+  #gcc-markets .gcc-stage {
+    position: relative;
+    min-height: 360px;
+    overflow: hidden;
+  }
+
+  #gcc-markets .gcc-card {
+    position: absolute;
+    width: 31%;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1px solid rgba(187, 193, 167, 0.18);
+    border-radius: 20px;
+    background: #161a18;
+    opacity: 0.4;
+    min-height: 56px;
+    cursor: pointer;
+  }
+
+  #gcc-markets .gcc-card.is-active {
+    opacity: 1;
+    background: #f3ffc9;
+    border-color: #f3ffc9;
+  }
+
+  #gcc-markets .gcc-card.is-active img {
+    filter: brightness(0);
+  }
+
+  #gcc-markets .gcc-card img {
+    width: 22px;
+    height: 22px;
+    display: block;
+    flex-shrink: 0;
+  }
+
+  #gcc-markets .gcc-card p {
+    margin: 0;
+    font-size: 13px;
+    color: #e0e3e0;
+    line-height: 1.3;
+  }
+
+  #gcc-markets .gcc-card.is-active p {
+    color: #000000;
+  }
+
+  #gcc-markets .gcc-dash {
+    position: absolute;
+    right: 22px;
+    top: calc(100% + 2px);
+    width: 0;
+    border-left: 1px dashed rgba(224, 227, 224, 0.38);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  #gcc-markets .gcc-card.is-active .gcc-dash {
+    border-left-color: rgba(243, 255, 201, 0.85);
+  }
+
+  #gcc-markets .gcc-slope {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 72%;
+    overflow: hidden;
+  }
+
+  #gcc-markets .gcc-fills {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    -webkit-mask-image: url("/images/framer/source/slope-mask.svg");
+    mask-image: url("/images/framer/source/slope-mask.svg");
+    -webkit-mask-size: cover;
+    mask-size: cover;
+    -webkit-mask-position: left bottom;
+    mask-position: left bottom;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+
+  #gcc-markets .gcc-fills span {
+    background: #161a18;
+  }
+
+  #gcc-markets .gcc-fills span.is-active {
+    background: #f3ffc9;
+  }
+
+  #gcc-markets .gcc-slope img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left bottom;
+    opacity: 0.18;
+    pointer-events: none;
+  }
+
+  @media (max-width: 979px) {
+    #gcc-markets .gcc-stage {
+      min-height: 0;
+      overflow: visible;
+    }
+    #gcc-markets .gcc-card {
+      width: 100%;
+      position: relative;
+      left: 0 !important;
+      top: 0 !important;
+      margin-bottom: 8px;
+      opacity: 1;
+    }
+    #gcc-markets .gcc-dash {
+      display: none;
+    }
+    #gcc-markets .gcc-slope {
+      position: relative;
+      height: 160px;
+      margin-top: 12px;
+    }
+    #gcc-markets .gcc-tabs {
+      margin: 0 auto 18px;
+    }
+  }
+
+  @media (min-width: 980px) {
+    #gcc-markets .gcc-layout {
+      grid-template-columns: 0.72fr 1.28fr;
+      gap: 56px;
+    }
+    #gcc-markets .gcc-stage {
+      min-height: 380px;
+    }
+  }
+</style>
+
+<script>
+  function initGccMarkets() {
+    const root = document.querySelector("[data-gcc-viz]") as HTMLElement | null;
+    if (!root || root.dataset.bound === "true") return;
+    root.dataset.bound = "true";
+    const tabs = [...root.querySelectorAll("[data-gcc-tab]")] as HTMLButtonElement[];
+    const cards = [...root.querySelectorAll("[data-gcc-card]")] as HTMLElement[];
+    const slopes = [...root.querySelectorAll("[data-gcc-slope]")] as HTMLElement[];
+    const cta = document.querySelector("[data-gcc-cta]") as HTMLAnchorElement | null;
+
+    const activate = (index: number) => {
+      tabs.forEach((tab, i) => {
+        const on = i === index;
+        tab.classList.toggle("is-active", on);
+        tab.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      cards.forEach((card, i) => card.classList.toggle("is-active", i === index));
+      slopes.forEach((seg, i) => seg.classList.toggle("is-active", i === index));
+      const active = tabs[index];
+      if (cta && active) {
+        cta.href = active.dataset.gccHref || "/qatar/";
+        cta.textContent = active.dataset.gccCta || "Open Qatar hub";
+      }
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => activate(Number(tab.dataset.gccTab)));
+    });
+    cards.forEach((card, i) => {
+      card.addEventListener("click", () => activate(i));
+    });
+  }
+  initGccMarkets();
+  document.addEventListener("astro:after-swap", initGccMarkets);
+</script>

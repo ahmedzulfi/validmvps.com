@@ -1,0 +1,7 @@
+{
+  "schema_version": "1.0",
+  "name": "ValidMVPs",
+  "description": "ValidMVPs is a fast-execution software development studio. We build functional, scalable, and investor-ready MVPs for startup founders in 4-8 weeks, specializing in AI integrations and migrating prototypes to production.",
+  "capabilities": ["search", "contact", "mvp-development", "ai-integration", "prototype-migration"],
+  "contact": "ahmedzulfiqar.dev@gmail.com"
+}

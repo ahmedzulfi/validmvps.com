@@ -4,13 +4,13 @@ import Navbar from '../components/Navbar.astro';
 import Hero from '../components/Hero.astro';
 import Services from '../components/Services.astro';
 import Process from '../components/Process.astro';
-import Testimonials from '../components/Testimonials.astro';
-import Contact from '../components/Contact.astro';
+import CtaBand from "../components/CtaBand.astro";
 import Footer from '../components/Footer.astro';
+import ServiceLinks from '../components/ServiceLinks.astro';
 
 // Niche-specific data for Replit-to-GCP
 const heroTitle = "We turn Replit prototypes into production-ready software.";
-const heroDesc = "Stop wrestling with LangChain timeouts and Replit-only limitations. We migrate your app to Google Cloud in 48 hours.";
+const heroDesc = "Stop wrestling with timeouts and Replit-only limitations. We migrate your app to cloud infrastructure you own, from a fixed $1,499.";
 
 const replitServices = [
   {
@@ -18,24 +18,24 @@ const replitServices = [
     title: "Extract & Clean",
     description: "We pull your Replit project and strip out the prototype-only limitations, cleaning the codebase for enterprise standards.",
     bullets: ["Code Refactoring", "Dependency Management", "Secret Hardening", "Environment Setup"],
-    image: "/Gemini_Generated_Image_jt8usfjt8usfjt8u.png",
-    path: "/contact"
+    image: "/hero-main.webp",
+    path: "/contact/"
   },
   {
     index: "02",
     title: "Harden & Secure",
     description: "Moving from local SQLite to Cloud SQL. Setting up IAM roles, secrets management, and SSL certificates.",
     bullets: ["Cloud SQL Migration", "IAM Access Control", "SSL/TLS Provisioning", "DB Optimization"],
-    image: "/assets/images/coding-ai.png",
-    path: "/contact"
+    image: "/assets/images/coding-ai.webp",
+    path: "/contact/"
   },
   {
     index: "03",
     title: "Deploy & Scale",
     description: "Dockerization and deployment to Google Cloud Run with automated CI/CD pipelines. Zero downtime.",
     bullets: ["Dockerization", "Cloud Run Orchestration", "GitHub Actions CI/CD", "Auto-scaling"],
-    image: "/assets/images/team-collab.png",
-    path: "/contact"
+    image: "/assets/images/team-collab.webp",
+    path: "/contact/"
   }
 ];
 
@@ -44,27 +44,27 @@ const replitProcessSteps = [
     index: "01",
     title: "Audit & Extraction",
     description: "We clone your Replit environment and perform a deep-dive audit into your code structure, environment variables, and hidden prototype bottlenecks.",
-    image: "/assets/images/team-collab.png",
+    image: "/assets/images/team-collab.webp",
     features: ["Security Audit", "Dependency Clean-up", "Code Modernization"]
   },
   {
     index: "02",
     title: "Production Hardening",
     description: "We swap SQLite for Cloud SQL, implement Docker multi-stage builds, and configure Google Secret Manager to protect your production keys.",
-    image: "/assets/images/coding-ai.png",
+    image: "/assets/images/coding-ai.webp",
     features: ["GCP Infrastructure", "Secret Manager", "Cloud Run Setup"]
   },
   {
     index: "03",
     title: "Automated Deployment",
     description: "We establish a zero-downtime CI/CD pipeline using GitHub Actions, ensuring every commit is automatically tested and deployed to the cloud.",
-    image: "/assets/images/engineer-portrait.png",
+    image: "/assets/images/engineer-portrait.webp",
     features: ["GitHub Actions", "Unit Testing", "Artifact Registry"]
   }
 ];
 ---
 
-<Layout title="Replit to Production | ValidMVPs">
+<Layout title="Replit to Production | ValidMVPs" description={heroDesc}>
   <main class="min-h-screen bg-white">
     <Navbar />
     
@@ -96,17 +96,17 @@ const replitProcessSteps = [
               </span>
             </h2>
             <p class="text-black/60 text-xl font-['Inter'] leading-relaxed max-w-[550px]">
-              Replit is the best place to start, but Google Cloud is the best place to scale. We handle the technical debt so you can focus on user growth.
+              Replit is the best place to start, but owned cloud is the best place to scale. We handle the technical debt so you can focus on user growth. Founders in <a href="/qatar/replit-to-production/" class="underline text-[#0D1B15]">Qatar</a> and <a href="/saudi-arabia/replit-to-production/" class="underline text-[#0D1B15]">Saudi Arabia</a> get the same migration with PDPL and SAMA-aware hosting. Built in Lovable instead? See our <a href="/services/lovable-export/" class="underline text-[#0D1B15]">Lovable export service</a>.
             </p>
             
             <div class="grid grid-cols-2 gap-8 mt-4">
               <div>
-                <div class="text-[#0D1B15] text-3xl font-bold mb-1">48h</div>
-                <div class="text-black/30 text-sm uppercase tracking-wider">Migration Time</div>
+                <div class="text-[#0D1B15] text-3xl font-bold mb-1">48h–1wk</div>
+                <div class="text-black/30 text-sm uppercase tracking-wider">Typical Migration</div>
               </div>
               <div>
                 <div class="text-[#0D1B15] text-3xl font-bold mb-1">100%</div>
-                <div class="text-black/30 text-sm uppercase tracking-wider">GCP Optimized</div>
+                <div class="text-black/30 text-sm uppercase tracking-wider">Code Ownership</div>
               </div>
             </div>
           </div>
@@ -175,9 +175,9 @@ const replitProcessSteps = [
                <div class="absolute inset-0 bg-gradient-to-br from-[#D1FC71]/10 to-transparent"></div>
                <div class="flex flex-col justify-center items-center h-full">
                   <div class="text-[clamp(100px,15vw,180px)] font-['Bricolage_Grotesque'] font-bold text-white tracking-tighter leading-none select-none">
-                    0<span class="text-[#D1FC71]">→</span>1k
+                    100<span class=\"text-[#D1FC71]\">%</span>
                   </div>
-                  <div class="text-xl md:text-2xl text-white/40 font-['Inter'] uppercase tracking-[0.5em] mt-4">Growth Scaled</div>
+                  <div class="text-xl md:text-2xl text-white/40 font-['Inter'] uppercase tracking-[0.5em] mt-4">Code you own</div>
                </div>
             </div>
           </div>
@@ -186,17 +186,22 @@ const replitProcessSteps = [
         <div class="lg:col-span-5 flex flex-col gap-8 reveal-on-scroll stagger-1">
           <div class="flex items-center gap-3">
             <div class="w-2 h-2 bg-[#D1FC71] rounded-full"></div>
-            <span class="text-white/40 font-mono text-sm uppercase tracking-widest">Case Study: Viral AI Agent</span>
+            <span class="text-white/40 font-mono text-sm uppercase tracking-widest">Typical rescue</span>
           </div>
           <h2 class="text-white text-4xl md:text-[64px] font-['Bricolage_Grotesque'] leading-[0.95] tracking-tighter m-0">
             Prototypes <br/> Built to Scale.
           </h2>
           <p class="text-white/60 text-xl font-['Inter'] leading-relaxed">
-            We took a viral Replit Agent MVP that was crashing every 10 minutes under load and migrated it to a hardened Google Cloud Run environment. 
+            Most Replit rescues start the same way: an app that works in the editor but breaks with real users. We move it to cloud infrastructure you own and fix the failure points first. 
           </p>
           <div class="flex flex-col gap-4 border-l-2 border-[#D1FC71] pl-8 py-2">
-             <div class="text-white font-bold text-lg">"The team at ValidMVPs didn't just move our code; they hardened our entire business model."</div>
-             <div class="text-white/40 text-sm font-medium">— SaaS Founder, 1.2k Daily Active Users</div>
+             <div class="text-white font-bold text-lg">Signs your Replit app needs this</div>
+             <ul class="text-white/60 text-base m-0 pl-5 flex flex-col gap-2">
+               <li>API keys or secrets live in the code or the Replit environment</li>
+               <li>The app slows down or crashes once real users arrive</li>
+               <li>Deploys only work from inside Replit</li>
+               <li>You can't hand the codebase to an investor or another developer</li>
+             </ul>
           </div>
           <a href="/contact/" class="btn-premium-morph px-10 py-5 bg-[#D1FC71] text-[#0D1B15] rounded-full no-underline transition-all hover:scale-[0.98] flex items-center justify-center gap-4 w-fit">
             <span class="font-bold text-lg text-[#0D1B15]!">Start Your Sprint</span>
@@ -206,18 +211,18 @@ const replitProcessSteps = [
       </div>
     </section>
 
-    <!-- Testimonials (Light Gray) -->
-    <Testimonials />
-
-    <Contact />
+    <ServiceLinks heading="Related resources" items={[
+      { href: "/services/lovable-export/", title: "Lovable export to production", desc: "Move a Lovable prototype to code you own, from $1,499." },
+      { href: "/guide/", title: "Independent deployment guide", desc: "Free guide to owning and deploying AI-built apps." },
+      { href: "/vibecoder/", title: "Vibecoder newsletter", desc: "Engineering notes for founders building with AI tools." }
+    ]} />
+    <CtaBand />
     
     <Footer />
   </main>
 </Layout>
 
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
-  
   .premium-glow {
     text-shadow: 0 0 30px rgba(209, 252, 113, 0.3);
   }

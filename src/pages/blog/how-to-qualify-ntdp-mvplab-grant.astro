@@ -1,0 +1,198 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import BlogDetailsHero from "../../components/BlogDetailsHero.astro";
+import BlogProse from "../../components/BlogProse.astro";
+import RelatedPosts from "../../components/RelatedPosts.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import Footer from "../../components/Footer.astro";
+
+const post = {
+  id: "how-to-qualify-ntdp-mvplab-grant",
+  data: {
+    title: "NTDP MVPLab: How to Qualify and Apply (2026 Guide)",
+    excerpt:
+      "What Saudi Arabia's NTDP MVPLab offers, who is eligible, how selection works, and how to prepare an application that survives the committee review.",
+    publishDate: "2026-06-04",
+    updatedDate: "2026-10-31",
+    image: "/images/blog/team-meeting.webp",
+    author: {
+      name: "Ahmed Zulfiqar",
+      image: "/images/avatar-ahmed.jpg",
+    },
+  },
+};
+
+const arabicUrl = "https://www.validmvps.studio/ar/blog/mvplab-guide/";
+const englishUrl = "https://www.validmvps.studio/blog/how-to-qualify-ntdp-mvplab-grant/";
+
+const faqs = [
+  {
+    q: "What is NTDP MVPLab?",
+    a: "MVPLab is a product of Saudi Arabia's National Technology Development Program (NTDP). It supports tech entrepreneurs with a grant of up to SAR 150,000, a 4-month intensive incubation with co-working space, workshops and mentorship, and a Demo Day in front of investors.",
+  },
+  {
+    q: "Who is eligible for MVPLab?",
+    a: "NTDP lists five criteria: the project representative is at least 18, the team has a founder and a co-founder, the idea is innovative and serves the technology sector, the registration form is complete, and all required documents are submitted.",
+  },
+  {
+    q: "Do I need an MVP before applying to MVPLab?",
+    a: "Not necessarily. NTDP says the program targets entrepreneurs with a prototype, an MVP business model, or a conceptual model of their product, and describes beneficiaries as those who have completed the MVP stage or have a feasibility study.",
+  },
+  {
+    q: "How much funding does MVPLab give?",
+    a: "A financial grant of up to SAR 150,000, alongside non-cash support: workspace, consultations, workshops and Demo Day.",
+  },
+  {
+    q: "How are MVPLab projects selected?",
+    a: "A committee evaluates the business model and the technical and financial proposals. An executive committee then selects participants based on the evaluation results. Accepted applicants are contacted to complete legal documentation before incubation begins.",
+  },
+];
+
+const faqSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+});
+
+const articleSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: post.data.title,
+  image: "https://www.validmvps.studio/images/blog/team-meeting.webp",
+  author: {
+    "@type": "Person",
+    "@id": "https://www.validmvps.studio/about-founder/#person",
+    name: "Ahmed Zulfiqar",
+    url: "https://www.validmvps.studio/author/ahmed-zulfiqar/",
+  },
+  publisher: {
+    "@id": "https://www.validmvps.studio/#organization",
+    "@type": "Organization",
+    name: "ValidMVPs",
+    logo: {
+      "@type": "ImageObject",
+      url: "https://www.validmvps.studio/images/LOGO.png",
+    },
+  },
+  datePublished: post.data.publishDate,
+  dateModified: post.data.updatedDate,
+  description: post.data.excerpt,
+});
+
+const h2 = "font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12";
+const p = "text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter";
+---
+
+<Layout
+  title="NTDP MVPLab: How to Qualify and Apply (2026) | ValidMVPs"
+  description="NTDP MVPLab explained: up to SAR 150,000, a 4-month incubation, the official eligibility criteria, and how the selection committee evaluates you."
+  ogType="article"
+  datePublished={post.data.publishDate}
+  dateModified={post.data.updatedDate}
+>
+  <link slot="head" rel="alternate" hreflang="en" href={englishUrl} />
+  <link slot="head" rel="alternate" hreflang="ar" href={arabicUrl} />
+  <link slot="head" rel="alternate" hreflang="x-default" href={englishUrl} />
+  <script type="application/ld+json" slot="head" set:html={articleSchema} />
+  <script type="application/ld+json" slot="head" set:html={faqSchema} />
+
+  <div class="flex flex-col min-h-screen bg-black text-[#E0E3E0]">
+    <Navbar />
+
+    <BlogDetailsHero
+      title={post.data.title}
+      excerpt={post.data.excerpt}
+      authorName={post.data.author.name}
+      authorImage={post.data.author.image}
+      publishDate={new Date(post.data.updatedDate).toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      })}
+      featuredImage={post.data.image}
+    />
+
+    <BlogProse>
+      <div class="flex flex-col items-center gap-10 md:gap-20 w-full mx-auto text-[#BBC1A7]">
+        <div class="w-full">
+
+          <p class={p}>
+            <strong>MVPLab is the National Technology Development Program's (NTDP) incubator for early-stage Saudi tech teams.</strong> It combines a grant of up to SAR 150,000 with a 4-month intensive program and a Demo Day in front of investors. This guide sticks to what NTDP publishes on its <a href="https://ntdp.mcit.gov.sa/mvplab" target="_blank" rel="noopener" class="underline">official MVPLab page</a>, then explains how to prepare the parts of your application the committee actually scores. Updated October 31, 2026. <a href="/ar/blog/mvplab-guide/" lang="ar" class="underline">اقرأ الدليل بالعربية</a>.
+          </p>
+
+          <h2 class={h2}>What MVPLab Gives You</h2>
+          <ul class="space-y-3 text-lg md:text-[20px] font-inter mb-8 list-disc pl-6">
+            <li><strong>A grant of up to SAR 150,000</strong> in financial support.</li>
+            <li><strong>A 4-month intensive program</strong> with co-working space and workshops.</li>
+            <li><strong>Consultations</strong> with legal and administrative experts, plus mentorship and training.</li>
+            <li><strong>Demo Day</strong> at graduation, where projects are presented to investors.</li>
+          </ul>
+
+          <h2 class={h2}>Who Is Eligible</h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-4 font-inter">
+            NTDP lists five eligibility criteria:
+          </p>
+          <ul class="space-y-3 text-lg md:text-[20px] font-inter mb-8 list-disc pl-6">
+            <li>The project representative is at least 18 years old.</li>
+            <li>The team has a founder and a co-founder. Solo founders do not qualify; NTDP requires two or more.</li>
+            <li>The idea is innovative and serves the technology sector.</li>
+            <li>The registration form is complete.</li>
+            <li>All required documents are submitted.</li>
+          </ul>
+          <p class={p}>
+            On stage, NTDP says the program targets entrepreneurs with a prototype, an MVP business model, or a conceptual model of their product, and describes beneficiaries as those who have completed the MVP stage or have a feasibility study. You do not need a launched product, but you do need more than an idea on a slide.
+          </p>
+
+          <h2 class={h2}>How Selection Works</h2>
+          <ol class="space-y-3 text-lg md:text-[20px] font-inter mb-8 list-decimal pl-6">
+            <li>Application submission and participant verification.</li>
+            <li>A committee evaluates the project.</li>
+            <li>An executive committee selects participants based on the evaluation results.</li>
+            <li>Accepted applicants are contacted to complete legal documentation.</li>
+            <li>The 4-month incubation begins, ending in a Demo Day.</li>
+          </ol>
+          <p class={p}>
+            The committee scores three things: <strong>the business model, the technical proposal, and the financial proposal</strong>. Most teams over-invest in the pitch and under-invest in the technical proposal, which is where a vague scope is easiest to spot.
+          </p>
+
+          <h2 class={h2}>How to Prepare a Strong Technical Proposal</h2>
+          <p class={p}>
+            NTDP does not publish a template, so treat this as practical advice rather than an official requirement. A technical proposal reads as credible when it answers four questions with specifics:
+          </p>
+          <ul class="space-y-3 text-lg md:text-[20px] font-inter mb-8 list-disc pl-6">
+            <li><strong>What exactly will exist after four months?</strong> A short feature list tied to one user and one outcome, not a roadmap.</li>
+            <li><strong>How is it built?</strong> The stack, where data is hosted, and why. Fintech, health and government-adjacent products should address Saudi data residency up front.</li>
+            <li><strong>What regulation applies?</strong> For example <a href="/blog/sama-sandbox-compliance/" class="underline">SAMA sandbox rules</a> for fintech or ZATCA e-invoicing for B2B SaaS, if relevant to your product.</li>
+            <li><strong>What does it cost and who builds it?</strong> A budget that matches the scope, and a named team or partner with relevant delivery history.</li>
+          </ul>
+          <p class={p}>
+            A clickable prototype or working MVP makes every one of these answers easier to believe. If you only have a concept, building a narrow prototype before applying is usually the highest-leverage step.
+          </p>
+
+          <h2 class={h2}>Frequently Asked Questions</h2>
+          {faqs.map((f) => (
+            <div class="mb-8">
+              <h3 class="text-xl md:text-2xl font-medium mb-2 text-[#E0E3E0]">{f.q}</h3>
+              <p class="text-lg md:text-[20px] leading-relaxed font-inter">{f.a}</p>
+            </div>
+          ))}
+
+          <h2 class={h2}>How ValidMVPs Helps</h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-12 font-inter">
+            We help Saudi founding teams turn a concept into a prototype or MVP the committee can evaluate, and we write the technical scope, architecture and hosting plan that go with it. The application and grant paperwork stay with you. See our <a href="/saudi-arabia/mvp-development/" class="underline">MVP development service for Saudi founders</a>, or <a href="/contact/" class="font-bold underline text-[var(--color-chartreuse-green-72)]">book a call to review your technical proposal</a>.
+          </p>
+
+        </div>
+      </div>
+    </BlogProse>
+
+    <RelatedPosts currentSlug={post.id} />
+    <CtaBand />
+    <Footer />
+  </div>
+</Layout>

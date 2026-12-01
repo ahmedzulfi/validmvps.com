@@ -5,8 +5,7 @@ import Navbar from '../../components/Navbar.astro';
 import BlogDetailsHero from '../../components/BlogDetailsHero.astro';
 import BlogProse from '../../components/BlogProse.astro';
 import RelatedPosts from '../../components/RelatedPosts.astro';
-import Contact from '../../components/Contact.astro';
-import FAQ from '../../components/FAQ.astro';
+import CtaBand from '../../components/CtaBand.astro';
 import Footer from '../../components/Footer.astro';
 
 export async function getStaticPaths() {
@@ -26,57 +25,60 @@ const schema = JSON.stringify({
   "@type": "BlogPosting",
   "headline": post.data.title,
   "description": post.data.excerpt,
-  "image": Astro.site ? new URL(post.data.image, Astro.site).href : `https://validmvps.vercel.app${post.data.image}`,
-  "author": {
-    "@type": "Person",
-    "name": post.data.author.name
-  },
+  "image": Astro.site ? new URL(post.data.image, Astro.site).href : `https://www.validmvps.studio${post.data.image}`,
+  "author": { "@type": "Person", "@id": "https://www.validmvps.studio/about-founder/#person", "name": "Ahmed Zulfiqar", "url": "https://www.validmvps.studio/author/ahmed-zulfiqar/" },
   "publisher": {
     "@type": "Organization",
+    "@id": "https://www.validmvps.studio/#organization",
     "name": "ValidMVPs",
     "logo": {
       "@type": "ImageObject",
-      "url": "https://validmvps.vercel.app/images/LOGO.png"
+      "url": "https://www.validmvps.studio/images/LOGO.png"
     }
   },
   "datePublished": post.data.publishDate,
+  "dateModified": post.data.publishDate,
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": Astro.url.href
+  }
 });
 ---
 
 <Layout
-  title={`${post.data.title} | ValidMVPs`}
+  title={`${post.data.seoTitle ?? post.data.title} | ValidMVPs`}
   description={post.data.excerpt}
   ogType="article"
+  datePublished={post.data.publishDate}
+  dateModified={post.data.publishDate}
 >
   <script type="application/ld+json" slot="head" set:html={schema} />
-  <div class="flex flex-col min-h-screen bg-[#F6F7FF]">
+  <div class="flex flex-col min-h-screen bg-black text-[#E0E3E0]">
     <Navbar />
 
     <BlogDetailsHero 
       title={post.data.title}
       excerpt={post.data.excerpt}
+      category={post.data.category || "Financial Planning"}
       authorName={post.data.author.name}
       authorImage={post.data.author.image}
       publishDate={new Date(post.data.publishDate).toLocaleDateString('en-US', {
         year: 'numeric',
-        month: 'long',
+        month: 'short',
         day: 'numeric'
       })}
       featuredImage={post.data.image}
     />
 
     <BlogProse>
-      <div class="flex flex-col items-center gap-20 w-full mx-auto text-[#0D1B15]">
-        <div class="w-full">
-          <Content />
-        </div>
+      <div class="w-full">
+        <Content />
       </div>
     </BlogProse>
 
     <RelatedPosts currentSlug={post.id} />
 
-    <Contact />
-    <FAQ />
+    <CtaBand />
     <Footer />
   </div>
 </Layout>

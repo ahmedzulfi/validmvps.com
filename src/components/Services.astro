@@ -1,16 +1,21 @@
 ---
-/**
- * Services Section - ValidMVPs
- * High-performance technical services for startup founders.
- */
-
 interface ServiceItem {
-  index: string;
   title: string;
   description: string;
-  bullets: string[];
-  image: string;
-  path: string;
+  bullets?: string[];
+  path?: string;
+  icon?: string;
+  image?: string;
+  index?: string;
+  preview?: {
+    client?: string;
+    project?: string;
+    status?: string;
+    progress?: string;
+    bar?: string;
+    dates?: string;
+    image?: string;
+  };
 }
 
 interface Props {
@@ -19,127 +24,675 @@ interface Props {
   servicesData?: ServiceItem[];
 }
 
-const defaultServices = [
+const defaultServices: ServiceItem[] = [
   {
-    index: "01",
     title: "End-to-End MVP Development",
     description: "We build functional, usable products that can onboard real users and collect feedback. From auth systems to dashboards, we handle it all.",
     bullets: ["Full-Stack Development", "Authentication Systems", "Database Architecture", "Investor-Ready UI/UX"],
-    image: "https://images.pexels.com/photos/1181244/pexels-photo-1181244.jpeg?auto=compress&cs=tinysrgb&w=800",
-    path: "/services/mvp-development"
+    path: "/services/mvp-development/",
+    icon: "/images/framer/source/svc-1.svg",
+    preview: {
+      client: "Gotenderly",
+      project: "Three-sided tender marketplace for a Qatar startup",
+      status: "Live",
+      progress: "100%",
+      bar: "100%",
+      dates: "8 week build",
+      image: "/images/work/gotenderly.jpg",
+    },
   },
   {
-    index: "02",
     title: "Prototypes to Production",
     description: "Bridging the gap for founders using Replit or no-code tools. We turn rough prototypes into structured, scalable production systems.",
     bullets: ["Replit Migration", "Code Refactoring", "Scalability Optimization", "CI/CD Setup"],
-    image: "https://images.pexels.com/photos/1181263/pexels-photo-1181263.jpeg?auto=compress&cs=tinysrgb&w=800",
-    path: "/services/prototype-to-production"
+    path: "/replit-to-production/",
+    icon: "/images/framer/source/svc-2.svg",
+    preview: {
+      client: "Fluent",
+      project: "AI-generated prototype hardened into a production app",
+      status: "Shipped",
+      progress: "100%",
+      bar: "88%",
+      dates: "4–8 week rebuild",
+      image: "/images/work/fluent-builder.webp",
+    },
   },
   {
-    index: "03",
     title: "AI & Emerging Tech Integration",
     description: "Differentiate early by incorporating AI-driven features like automation, data processing, and intelligent workflows into your MVP.",
     bullets: ["LLM Integration", "AI-Driven Automation", "Intelligent Workflows", "Data Processing"],
-    image: "https://images.pexels.com/photos/1181467/pexels-photo-1181467.jpeg?auto=compress&cs=tinysrgb&w=800",
-    path: "/services/ai-integration"
+    path: "/services/ai-integration/",
+    icon: "/images/framer/source/svc-4.svg",
+    preview: {
+      client: "PfpAvatars",
+      project: "AI-powered personalized avatar generation SaaS",
+      status: "Live",
+      progress: "3.2x gens",
+      bar: "84%",
+      dates: "4 week build",
+      image: "/images/work/pfp-avatars.webp",
+    },
   },
   {
-    index: "04",
     title: "Modern Tech Stacks",
     description: "Build on a solid foundation. We use widely adopted technologies like MERN, PostgreSQL, and Cloud services for maximum longevity.",
     bullets: ["MERN (React/Node)", "PostgreSQL / MongoDB", "Cloud Deployment", "API Development"],
-    image: "https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=800",
-    path: "/services/tech-stack"
+    path: "/services/tech-stack/",
+    icon: "/images/framer/source/svc-3.svg",
+    preview: {
+      client: "Stack Architecture",
+      project: "PostgreSQL, Express, React, and Node.js enterprise setup",
+      status: "Verified",
+      progress: "100%",
+      bar: "95%",
+      dates: "Production-ready",
+      image: "/images/blog/code-screen.jpg",
+    },
   },
   {
-    index: "05",
     title: "Rapid Iteration & Delivery",
     description: "Direct communication and continuous delivery. See progress weekly and refine your product direction in real time.",
     bullets: ["Weekly Sprints", "Direct Founder Access", "Rapid Prototyping", "Continuous Feedback"],
-    image: "https://images.pexels.com/photos/3183158/pexels-photo-3183158.jpeg?auto=compress&cs=tinysrgb&w=800",
-    path: "/services/rapid-iteration"
+    path: "/services/rapid-iteration/",
+    icon: "/images/framer/source/svc-1.svg",
+    preview: {
+      client: "Weekly Sprints",
+      project: "Continuous delivery and 3–5 day release cycles",
+      status: "Active",
+      progress: "Weekly",
+      bar: "90%",
+      dates: "3-5 day cycles",
+      image: "/images/blog/team-meeting.webp",
+    },
   },
   {
-    index: "06",
     title: "Technical Strategy & Partnership",
     description: "We act as your technical co-founder, translating business ideas into software that meets market trends and user expectations.",
     bullets: ["Strategic Consulting", "Roadmap Planning", "Founder-Led Design", "Growth Ready Architecture"],
-    image: "https://images.pexels.com/photos/3182812/pexels-photo-3182812.jpeg?auto=compress&cs=tinysrgb&w=800",
-    path: "/services/technical-partnership"
-  }
+    path: "/services/technical-partnership/",
+    icon: "/images/framer/source/svc-5.svg",
+    preview: {
+      client: "ValidMVPs studio",
+      project: "Scope the smallest investor-ready slice before a line of production code",
+      status: "Scoping",
+      progress: "4 wks",
+      bar: "45%",
+      dates: "Blueprint first",
+      image: "/images/framer/about.jpg",
+    },
+  },
+  {
+    title: "Lovable to Production Export",
+    description: "Export and harden Lovable.dev code into a self-hosted Next.js app you own — from $1,499, often live in 48 hours to 1 week.",
+    bullets: ["From $1,499", "GitHub + Next.js", "Supabase RLS"],
+    path: "/services/lovable-export/",
+    icon: "/images/framer/source/svc-3.svg",
+    preview: {
+      client: "Lovable export",
+      project: "GitHub ownership, Next.js cleanup, and a Vercel or AWS deploy",
+      status: "From $1,499",
+      progress: "48h–1 wk",
+      bar: "70%",
+      dates: "Export sprint",
+      image: "/images/work/landing-pages.webp",
+    },
+  },
 ];
 
-const {
-  title = "Fast-Execution Development",
-  description = "Helping founders launch faster and scale further with technical execution that prioritizes speed, clarity, and practicality.",
-  servicesData = defaultServices
-} = Astro.props;
+const { title = "Execution services that move your product forward", servicesData = defaultServices } = Astro.props;
+
+const normalizedServices = servicesData.map((service, i) => {
+  const icon = service.icon || `/images/framer/source/svc-${(i % 5) + 1}.svg`;
+  const bullets = service.bullets || [];
+  const path = service.path || "/contact/";
+  const preview = {
+    client: service.preview?.client || service.title,
+    project: service.preview?.project || service.description,
+    status: service.preview?.status || "Completed",
+    progress: service.preview?.progress || "100%",
+    bar: service.preview?.bar || "90%",
+    dates: service.preview?.dates || "4–8 week build",
+    image: service.preview?.image || service.image || "/images/framer/about.jpg",
+  };
+  return {
+    ...service,
+    icon,
+    bullets,
+    path,
+    preview,
+  };
+});
 ---
 
-<section class="w-full bg-[#F6F7FF]  py-12 md:py-24 px-6 md:px-[50px] flex justify-center overflow-hidden">
-  <div class="w-full max-w-[1440px] flex flex-col items-center">
-    
-    <!-- Section Header -->
-    <div class="w-full flex flex-col gap-6 mb-8 md:mb-16 reveal-on-scroll">
-      <div class="flex items-center gap-2">
-        <div class="w-1.5 h-1.5 bg-[var(--color-spring-green-8,#0D1B15)] rounded-full"></div>
-        <div class="text-[var(--color-spring-green-8,#0D1B15)] text-base font-['Jost'] font-normal tracking-wide">Services</div>
-      </div>
-      <div class="flex flex-col gap-5">
-        <h2 class="m-0 text-[var(--color-spring-green-8,#0D1B15)] text-4xl md:text-[56px] font-['Bricolage_Grotesque'] font-medium leading-[1.1] tracking-[-1.5px] md:tracking-[-2px]">
-          {title}
-        </h2>
-        <p class="m-0 text-[var(--color-grey-36,#595E5C)] text-base md:text-lg font-['Inter'] font-normal leading-relaxed max-w-[700px]">
-          {description}
-        </p>
-      </div>
+<section id="services" class="site-section bg-black">
+  <div class="site-container">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10 md:mb-12">
+      <h2 class="svc-heading m-0 max-w-[620px] text-[clamp(32px,3.8vw,48px)] font-medium leading-[1.15] tracking-[-0.03em] text-[#f3ffc9]">
+        {title}
+      </h2>
+      <a href="/contact/" class="btn-ghost svc-cta">Get started</a>
     </div>
 
-    <!-- Services Grid/List -->
-    <div class="w-full flex flex-col">
-      {servicesData.map((service, idx) => (
-        <div class={`w-full reveal-on-scroll stagger-${(idx % 3) + 1} flex flex-col lg:flex-row items-center lg:items-start gap-8 md:gap-12 lg:gap-16 py-8 md:py-16 border-t border-black/10 last:border-b`}>
-          
-          <!-- Image Block -->
-          <div class="shrink-0 w-full md:w-[320px] h-[200px] md:h-[300px] rounded-[20px] md:rounded-[24px] overflow-hidden hover-lift hover:shadow-lg transition-all">
-            <img src={service.image} alt={service.title} class="w-full h-full object-cover" loading="lazy" />
-          </div>
-
-          <!-- Content Block -->
-          <div class="flex-1 w-full flex flex-col md:flex-row gap-6 md:gap-8 lg:gap-16 pt-2">
-            
-            <!-- Left Info (Index & Bullets) -->
-            <div class="w-full md:w-[250px] shrink-0 flex flex-col gap-4 md:gap-6">
-              <div class="text-[var(--color-spring-green-8)] font-bricolage text-3xl md:text-[40px] font-medium leading-none">
-                {service.index}
+    <div class="grid grid-cols-1 lg:grid-cols-[0.94fr_1.06fr] gap-6 lg:gap-8 items-start" data-services-accordion>
+      <!-- Accordion List -->
+      <div class="flex flex-col gap-3">
+        {normalizedServices.map((service, i) => (
+          <article class:list={["svc-item", i === 0 && "is-open"]} data-svc-item>
+            <button type="button" class="svc-trigger" aria-expanded={i === 0 ? "true" : "false"} data-svc-trigger={i}>
+              <img src={service.icon} alt="" width="24" height="24" class="svc-icon" />
+              <span class="svc-title">{service.title}</span>
+              <span class="svc-toggle" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M7 1V13M1 7H13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </button>
+            <div class="svc-body-wrapper">
+              <div class="svc-body">
+                <p class="svc-desc">{service.description}</p>
+                <div class="svc-foot">
+                  <div class="svc-tags">
+                    {service.bullets.map((tag) => <span class="svc-tag">{tag}</span>)}
+                  </div>
+                  <a href={service.path} class="svc-link">
+                    <span class="svc-link-arrow">↳</span>
+                    <span>View detail</span>
+                  </a>
+                </div>
               </div>
-              <ul class="flex flex-col gap-2 md:gap-3 m-0 p-0 list-none text-sm md:text-base">
-                {service.bullets.map((bullet) => (
-                  <li class="flex items-center gap-2 md:gap-3">
-                    <div class="w-[5px] h-[5px] rounded-full bg-black/40 shrink-0"></div>
-                    <span class="text-black/70 font-inter">{bullet}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
+          </article>
+        ))}
+      </div>
 
-            <!-- Right Content (Title, Desc, CTA) -->
-            <div class="flex-1 flex flex-col gap-4 md:gap-6 items-start">
-              <h3 class="m-0 text-[var(--color-spring-green-8)] font-bricolage text-2xl md:text-[40px] lg:text-[48px] font-medium leading-[1.1]">
-                {service.title}
+      <!-- Live Preview Aside -->
+      <aside class="svc-preview" aria-live="polite">
+        {normalizedServices.map((service, i) => (
+          <div class:list={["preview-frame", i === 0 && "is-active"]} data-svc-preview={i}>
+            <img class="preview-organic" src="/images/framer/source/preview-organic.jpg" alt="" />
+            <div class="preview-ui">
+              <div class="preview-ui__bar">
+                <div class="flex items-center gap-2">
+                  <svg class="preview-ham" viewBox="0 0 18 14" aria-hidden="true">
+                    <path d="M0 1.5h18M0 7h18M0 12.5h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                  <span class="preview-bar-title">Projects</span>
+                </div>
+                <svg class="preview-bell" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <path d="M8 1.6a3.2 3.2 0 0 0-3.2 3.2v1.7c0 .7-.3 1.4-.8 1.9L3 9.5h10l-1-1.1c-.5-.5-.8-1.2-.8-1.9V4.8A3.2 3.2 0 0 0 8 1.6Zm-1.7 12a1.7 1.7 0 0 0 3.4 0H6.3Z" />
+                </svg>
+              </div>
+
+              <p class="preview-ui__crumb">Projects &gt; {service.preview.client}</p>
+
+              <h3 class="preview-ui__title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"/>
+                  <ellipse cx="12" cy="12" rx="4" ry="9"/>
+                  <path d="M3 12h18"/>
+                </svg>
+                <span>{service.preview.project}</span>
               </h3>
-              <p class="m-0 text-black/70 font-inter text-base md:text-lg leading-[1.6] max-w-[500px]">
-                {service.description}
-              </p>
-              <a href={service.path} class="btn-premium-morph btn-green-bg mt-2 md:mt-4 px-6 md:px-8 py-3 md:py-4 bg-[var(--color-chartreuse-green-72,#D1FC71)] text-[var(--color-spring-green-8,#0D1B15)] rounded-[60px] font-['Inter'] text-sm md:text-base font-medium text-center no-underline transition-transform hover:scale-[0.98]">
-                <span>View Details</span>
-              </a>
+
+              <dl class="preview-ui__dl">
+                <div class="preview-ui__row">
+                  <dt>Status</dt>
+                  <dd><span class="preview-status-pill">{service.preview.status}</span></dd>
+                </div>
+                <div class="preview-ui__row">
+                  <dt>Progress</dt>
+                  <dd class="preview-progress">
+                    <span>{service.preview.progress}</span>
+                    <div class="preview-progress-track">
+                      <div class="preview-progress-fill" style={`width: ${service.preview.bar};`}></div>
+                    </div>
+                  </dd>
+                </div>
+                <div class="preview-ui__row">
+                  <dt>Dates</dt>
+                  <dd class="preview-dates">{service.preview.dates}</dd>
+                </div>
+              </dl>
+
+              <div class="preview-shot">
+                <img src={service.preview.image} alt={service.title} />
+              </div>
             </div>
-            
           </div>
-        </div>
-      ))}
+        ))}
+      </aside>
     </div>
   </div>
 </section>
+
+<style is:global>
+  #services .svc-heading {
+    color: #f3ffc9 !important;
+    font-weight: 500 !important;
+  }
+
+  #services .svc-cta {
+    align-self: flex-start;
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.25);
+    height: 40px;
+    padding: 0 22px;
+    font-size: 14px;
+  }
+
+  #services .svc-cta:hover {
+    background: rgba(243, 255, 201, 0.08);
+    border-color: rgba(243, 255, 201, 0.35);
+    color: #f3ffc9;
+  }
+
+  #services .svc-item {
+    background: #141715;
+    border: 1px solid rgba(187, 193, 167, 0.12);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: background-color 240ms cubic-bezier(0.23, 1, 0.32, 1),
+                border-color 240ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  #services .svc-item:hover {
+    border-color: rgba(187, 193, 167, 0.25);
+  }
+
+  #services .svc-item.is-open {
+    background: #161a18;
+    border-color: rgba(187, 193, 167, 0.22);
+  }
+
+  #services .svc-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 22px;
+    background: transparent;
+    border: 0;
+    color: #e0e3e0;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  #services .svc-icon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    display: block;
+    opacity: 0.9;
+  }
+
+  #services .svc-title {
+    flex: 1;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: #e0e3e0;
+    transition: color 200ms ease;
+  }
+
+  #services .svc-item.is-open .svc-title {
+    color: #f3ffc9;
+  }
+
+  #services .svc-toggle {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid rgba(187, 193, 167, 0.3);
+    background: rgba(255, 255, 255, 0.04);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #e0e3e0;
+    flex-shrink: 0;
+    transition: transform 300ms cubic-bezier(0.23, 1, 0.32, 1),
+                background-color 200ms ease,
+                border-color 200ms ease,
+                color 200ms ease;
+  }
+
+  #services .svc-item.is-open .svc-toggle {
+    transform: rotate(45deg);
+    border-color: rgba(243, 255, 201, 0.4);
+    background: rgba(243, 255, 201, 0.08);
+    color: #f3ffc9;
+  }
+
+  /* Animated Accordion Body with CSS Grid */
+  #services .svc-body-wrapper {
+    display: grid;
+    grid-template-rows: 0fr;
+    overflow: hidden;
+    transition: grid-template-rows 360ms cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 300ms cubic-bezier(0.16, 1, 0.3, 1);
+    opacity: 0;
+  }
+
+  #services .svc-item.is-open .svc-body-wrapper {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  #services .svc-body {
+    overflow: hidden;
+    min-height: 0;
+    padding: 0 22px 22px 62px;
+  }
+
+  #services .svc-desc {
+    margin: 0 0 18px;
+    color: #a0a595;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  #services .svc-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  #services .svc-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  #services .svc-tag {
+    padding: 6px 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(187, 193, 167, 0.2);
+    border-radius: 8px;
+    color: #e0e3e0;
+    font-size: 12px;
+    line-height: 1.2;
+  }
+
+  #services .svc-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #f3ffc9;
+    text-decoration: none;
+    font-size: 13px;
+    white-space: nowrap;
+    transition: opacity 160ms ease;
+  }
+
+  #services .svc-link:hover {
+    opacity: 0.8;
+  }
+
+  #services .svc-link-arrow {
+    font-size: 15px;
+    transform: translateY(-1px);
+  }
+
+  /* Right Preview Section with Smooth Crossfade */
+  #services .svc-preview {
+    position: relative;
+    min-height: 540px;
+    border-radius: 28px;
+  }
+
+  #services .preview-frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 540px;
+    padding: 24px;
+    border-radius: 28px;
+    overflow: hidden;
+    opacity: 0;
+    transform: scale(0.97) translateY(8px);
+    transition: opacity 360ms cubic-bezier(0.16, 1, 0.3, 1),
+                transform 360ms cubic-bezier(0.16, 1, 0.3, 1),
+                visibility 360ms cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+    visibility: hidden;
+  }
+
+  #services .preview-frame.is-active {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    pointer-events: auto;
+    visibility: visible;
+    z-index: 2;
+  }
+
+  #services .preview-organic {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 28px;
+    display: block;
+  }
+
+  #services .preview-ui {
+    position: relative;
+    z-index: 1;
+    background: #f4faea;
+    color: #161a18;
+    border-radius: 20px;
+    padding: 22px 22px 18px;
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  }
+
+  #services .preview-ui__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+    color: #161a18;
+  }
+
+  #services .preview-bar-title {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  #services .preview-ham {
+    width: 18px;
+    height: 14px;
+    display: block;
+    stroke: #161a18;
+    fill: none;
+  }
+
+  #services .preview-bell {
+    width: 16px;
+    height: 16px;
+    display: block;
+    fill: #161a18;
+    opacity: 0.75;
+  }
+
+  #services .preview-ui__crumb {
+    margin: 0 0 10px;
+    font-size: 13px;
+    color: #555c4e;
+  }
+
+  #services .preview-ui__title {
+    margin: 0 0 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    color: #161a18;
+  }
+
+  #services .preview-ui__title svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: #161a18;
+  }
+
+  #services .preview-ui__dl {
+    margin: 0 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  #services .preview-ui__row {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    align-items: center;
+    gap: 12px;
+    font-size: 13.5px;
+  }
+
+  #services .preview-ui__row dt {
+    color: #6d7564;
+  }
+
+  #services .preview-status-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 100px;
+    background: #d8ecbf;
+    color: #1f3014;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  #services .preview-progress {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+  }
+
+  #services .preview-progress-track {
+    flex: 1;
+    height: 6px;
+    background: rgba(22, 26, 24, 0.12);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  #services .preview-progress-fill {
+    height: 100%;
+    background: #161a18;
+    border-radius: 100px;
+  }
+
+  #services .preview-dates {
+    margin: 0;
+    color: #161a18;
+    font-weight: 500;
+  }
+
+  #services .preview-shot {
+    margin-top: auto;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+  }
+
+  #services .preview-shot img {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    display: block;
+  }
+
+  @media (max-width: 640px) {
+    #services .svc-body {
+      padding: 0 18px 18px 18px;
+    }
+    #services .svc-preview {
+      min-height: 480px;
+    }
+  }
+
+  @media (min-width: 980px) {
+    #services .svc-preview,
+    #services .preview-frame {
+      min-height: 560px;
+    }
+    #services .preview-shot img {
+      height: 190px;
+    }
+  }
+</style>
+
+<script>
+  function initServicesAccordion() {
+    const accordions = document.querySelectorAll("[data-services-accordion]");
+    accordions.forEach((root) => {
+      const r = root as HTMLElement;
+      if (r.dataset.initialized === "true") return;
+      r.dataset.initialized = "true";
+
+      const items = [...r.querySelectorAll("[data-svc-item]")] as HTMLElement[];
+      const previews = [...r.querySelectorAll("[data-svc-preview]")] as HTMLElement[];
+
+      r.addEventListener("click", (e) => {
+        const trigger = (e.target as HTMLElement).closest(".svc-trigger");
+        if (!trigger) return;
+        e.preventDefault();
+
+        const item = trigger.closest("[data-svc-item]") as HTMLElement;
+        if (!item) return;
+        const index = items.indexOf(item);
+        if (index === -1) return;
+
+        const isAlreadyOpen = item.classList.contains("is-open");
+
+        if (isAlreadyOpen) {
+          // Toggle close
+          item.classList.remove("is-open");
+          trigger.setAttribute("aria-expanded", "false");
+        } else {
+          // Open selected item and update preview
+          items.forEach((it, i) => {
+            const on = i === index;
+            it.classList.toggle("is-open", on);
+            it.querySelector(".svc-trigger")?.setAttribute("aria-expanded", on ? "true" : "false");
+          });
+          previews.forEach((preview, i) => {
+            preview.classList.toggle("is-active", i === index);
+          });
+        }
+      });
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initServicesAccordion);
+  } else {
+    initServicesAccordion();
+  }
+  document.addEventListener("astro:page-load", () => {
+    const accordions = document.querySelectorAll("[data-services-accordion]");
+    accordions.forEach(r => (r as HTMLElement).removeAttribute("data-initialized"));
+    initServicesAccordion();
+  });
+  document.addEventListener("astro:after-swap", () => {
+    const accordions = document.querySelectorAll("[data-services-accordion]");
+    accordions.forEach(r => (r as HTMLElement).removeAttribute("data-initialized"));
+    initServicesAccordion();
+  });
+</script>

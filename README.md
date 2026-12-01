@@ -1,46 +1,48 @@
-# Astro Starter Kit: Basics
+# ValidMVPs
 
-```sh
-npm create astro@latest -- --template basics
-```
+Marketing site for [ValidMVPs](https://www.validmvps.studio) — a fast-execution studio that turns founder ideas and vibe-coded prototypes (Lovable, Replit, Bolt) into production-ready, investor-ready MVPs.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Stack
 
-## 🚀 Project Structure
+- [Astro 6](https://astro.build) with file-based routing
+- Tailwind CSS 4
+- Vercel adapter (`@astrojs/vercel`)
+- MongoDB for gated-guide email capture
 
-Inside of your Astro project, you'll see the following folders and files:
+## Project structure
 
 ```text
 /
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
+├── public/                 # Static assets (favicon, images, IndexNow key)
+├── src/
+│   ├── components/         # Shared UI (Navbar, Hero, Services, Footer, …)
+│   ├── content/blog/       # Markdown posts rendered via /blog/[...slug]
+│   ├── data/posts.ts       # Blog index metadata
+│   ├── layouts/Layout.astro
+│   ├── pages/              # Routes (services, geo pages, blog, API)
+│   └── styles/global.css
+├── astro.config.mjs
 └── package.json
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## Commands
 
-## 🧞 Commands
+| Command | Action |
+| :------ | :----- |
+| `npm install` | Install dependencies |
+| `npm run dev` | Dev server at `localhost:4321` |
+| `npm run build` | Production build + IndexNow ping |
+| `npm run build:dev` | Production build only |
+| `npm run preview` | Preview the production build |
 
-All commands are run from the root of the project, from a terminal:
+## Environment
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+Copy any local secrets into `.env`. The contact-guide API expects:
 
-## 👀 Want to learn more?
+```
+MONGODB_URI=
+```
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## Deploy
+
+Pushes to Vercel. Site URL: `https://www.validmvps.studio` (trailing slashes required).

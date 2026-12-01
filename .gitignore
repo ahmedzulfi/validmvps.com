@@ -24,3 +24,5 @@ pnpm-debug.log*
 .idea/
 
 .vercel
+scratch/
+tmp-valid-mvp-pdf/

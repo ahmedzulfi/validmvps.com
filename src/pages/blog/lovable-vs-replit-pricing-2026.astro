@@ -1,0 +1,153 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import BlogDetailsHero from "../../components/BlogDetailsHero.astro";
+import BlogProse from "../../components/BlogProse.astro";
+import RelatedPosts from "../../components/RelatedPosts.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import Footer from "../../components/Footer.astro";
+
+const post = {
+  id: "lovable-vs-replit-pricing-2026",
+  data: {
+    title: "Lovable vs Replit Pricing in 2026: Which Costs Less for a Real MVP?",
+    excerpt: "A line-by-line breakdown of Lovable vs Replit pricing in 2026   plans, credits, included features, and the real monthly cost of shipping an MVP on each.",
+    publishDate: "2026-05-19",
+    image: "/images/blog/business-meeting.webp",
+    author: {
+      name: "Ahmed Zulfiqar",
+      image: "/images/avatar-ahmed.jpg",
+    },
+  },
+};
+---
+
+<Layout
+  title="Lovable vs Replit Pricing: Which Costs Less? | ValidMVPs"
+  description={post.data.excerpt}
+  ogType="article"
+  datePublished={post.data.publishDate}
+  dateModified={post.data.publishDate}
+>
+  <script type="application/ld+json" slot="head" set:html={`{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Lovable vs Replit Pricing in 2026: Which Costs Less for a Real MVP?",
+  "image": "https://www.validmvps.studio/images/blog/business-meeting.webp",
+  "author": { "@type": "Person", "@id": "https://www.validmvps.studio/about-founder/#person", "name": "Ahmed Zulfiqar", "url": "https://www.validmvps.studio/author/ahmed-zulfiqar/" },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://www.validmvps.studio/#organization",
+    "name": "ValidMVPs",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.validmvps.studio/images/LOGO.png"
+    }
+  },
+  "datePublished": "2026-05-19",
+  "dateModified": "2026-05-19",
+  "description": "A line-by-line breakdown of Lovable vs Replit pricing in 2026   plans, credits, included features, and the real monthly cost of shipping an MVP on each."
+}`} />
+
+  <div class="flex flex-col min-h-screen bg-black text-[#E0E3E0]">
+    <Navbar />
+
+    <BlogDetailsHero
+      title={post.data.title}
+      excerpt={post.data.excerpt}
+      authorName={post.data.author.name}
+      authorImage={post.data.author.image}
+      publishDate={new Date(post.data.publishDate).toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      })}
+      featuredImage={post.data.image}
+    />
+
+    <BlogProse>
+      <div slot="summary" class="bg-[var(--color-spring-green-8)]/5 border-l-4 border-[var(--color-spring-green-8)] p-8 rounded-r-2xl mb-12">
+        <h2 class="text-xl font-bold mb-2">Executive Summary</h2>
+        <p class="text-lg leading-relaxed opacity-80 italic">
+          Lovable and Replit both use credit-based pricing in 2026, but they bundle very different things. Lovable's plans include managed Postgres, auth, edge functions, and Semrush data; Replit's include a hosted IDE, autoscaling deployments, and an autonomous agent. The cheaper option depends entirely on your stack.
+        </p>
+      </div>
+
+      <div class="flex flex-col items-center gap-10 md:gap-20 w-full mx-auto text-[#BBC1A7]">
+        <div class="w-full">
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-8">
+            The Headline Numbers
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            Lovable: Free tier (limited messages), Pro ~$25/mo (more messages + Cloud usage), Teams/Business higher. Replit: Free, Core ~$20/mo, Teams higher. Both add usage-based costs on top   Lovable for Cloud (DB, storage, AI Gateway) and Replit for autoscale compute and storage.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            What Lovable's Plan Includes
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            AI agent edits, live preview, GitHub sync, publishing to lovable.app, custom domains on paid tiers, Lovable Cloud (Postgres, auth, storage, edge functions, AI Gateway), and the Semrush SEO integration. The Cloud component alone is worth $20+/mo if you'd otherwise buy Supabase Pro.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            What Replit's Plan Includes
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            Cloud IDE with multiplayer editing, Replit Agent (autonomous coding), always-on Repls (on paid tiers), database, and autoscale deployments. Best for technical users who want a full dev environment without leaving the browser.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            Hidden Cost #1   AI Usage
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            Both platforms meter AI usage. Heavy iteration on Lovable can burn through Pro's message allowance in 1–2 weeks; Replit Agent runs similarly bill quickly when tackling complex tasks. Budget 1.5x the headline plan price for active development.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            Hidden Cost #2   Database and Storage
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            Lovable Cloud Postgres scales with usage. Replit's database is included on most plans but limited in size. For most MVPs (&lt;10k users), both stay under $10/mo extra. Past that, costs converge   and you'll be on dedicated infra anyway.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            Hidden Cost #3   Custom Domains and Email
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            Custom domain on Lovable: included on Pro+. Custom domain on Replit: included on Core+. Transactional email: Lovable bundles it with Cloud; on Replit you'll add Resend or similar ($0–$20/mo).
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            Total Real Cost of an MVP for 90 Days
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            Lovable Pro + Cloud usage: ~$30–60/mo. Replit Core + autoscale + DB + email: ~$25–55/mo. For a typical solo founder MVP, they end up within $10/mo of each other. The decision should be made on workflow fit, not price.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            How to Pick Based on Stack
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            Picking React/TypeScript with managed Postgres and auth → Lovable is cheaper because Cloud is bundled. Picking Python, Go, or a non-standard stack → Replit is cheaper because Lovable doesn't support those well. Need a 24/7 always-on server → Replit. Need SEO-ready SSR out of the box → Lovable.
+          </p>
+
+          <div class="my-16 p-10 bg-[#2F3126] rounded-[40px] text-[#BBC1A7]">
+            <h3 class="font-normal font-medium text-4xl mb-6">Ready to Ship?</h3>
+            <p class="text-xl mb-8 opacity-80">
+              Not sure which tool fits your stack and budget? Send us your spec, we'll recommend the right one in 24 hours.
+            </p>
+            <a href="/contact/" class="inline-block px-8 py-4 bg-[#0D1B15] text-[#D1FC71] rounded-full font-bold hover:scale-105 transition-transform">
+              Book a Call
+            </a>
+          </div>
+        </div>
+      </div>
+    </BlogProse>
+
+    <RelatedPosts currentSlug={post.id} />
+
+    <CtaBand />
+    <Footer />
+  </div>
+</Layout>

@@ -1,32 +1,500 @@
 ---
 /**
- * Pricing Page
- * Transparent pricing tiers for dental services.
+ * Pricing Page — ValidMVPs
+ * Vercel-style clean high-contrast pricing matrix with transparent fixed-price tiers.
  */
 import Layout from "../layouts/Layout.astro";
 import Navbar from "../components/Navbar.astro";
-import PricingHero from "../components/PricingHero.astro";
-import PricingTables from "../components/PricingTables.astro";
-import FAQ from "../components/FAQ.astro";
 import Footer from "../components/Footer.astro";
+import { faqs } from "../data/faqs";
+
+const tiers = [
+  {
+    name: "Starter / Blueprint",
+    tagline: "For solo founders & rapid prototypes",
+    price: "1,499",
+    period: "fixed price",
+    badge: "Fast 5-Day Delivery",
+    highlight: false,
+    ctaText: "Start Blueprint",
+    ctaHref: "/contact/?tier=blueprint",
+    description: "Export your Lovable or Replit prototype into clean, audited GitHub code ready for custom feature expansion.",
+    features: [
+      "Complete Lovable / Replit Code Export",
+      "Supabase PostgreSQL Schema Migration",
+      "RLS Policy Review (full hardening from $2,999)",
+      "Automated Vercel / Cloudflare Deployment",
+      "Environment Variables & Secrets Setup",
+      "Full Codebase & IP Ownership",
+      "14 Days Post-Handover Bug Support"
+    ],
+  },
+  {
+    name: "Production MVP",
+    tagline: "For founders launching to paying users",
+    price: "3,999",
+    period: "fixed price",
+    badge: "Most Popular",
+    highlight: true,
+    ctaText: "Build Production MVP",
+    ctaHref: "/contact/?tier=production",
+    description: "End-to-end full-stack development designed for investor diligence, seed rounds, and immediate monetization.",
+    features: [
+      "Custom Full-Stack Build (Next.js / Node / PostgreSQL)",
+      "Authentication & User Management (Clerk / Supabase)",
+      "Stripe Subscriptions & Checkout Integration",
+      "Production-Grade UI / UX Design System",
+      "Core AI / LLM API Integration (OpenAI / Claude)",
+      "Automated CI/CD Pipeline & GitHub Actions",
+      "Optimized Performance & Core Web Vitals",
+      "30 Days Dedicated Launch Support"
+    ],
+  },
+  {
+    name: "Scale & Enterprise",
+    tagline: "For high-throughput & funded teams",
+    price: "8,999",
+    period: "custom scope",
+    badge: "Enterprise Grade",
+    highlight: false,
+    ctaText: "Discuss Architecture",
+    ctaHref: "/contact/?tier=enterprise",
+    description: "Architectural overhaul, multi-agent AI integration, enterprise security compliance, and high-concurrency scaling.",
+    features: [
+      "Multi-Agent AI & Custom RAG Pipelines",
+      "Enterprise CRM & ERP Integrations (SAP, Salesforce)",
+      "Multi-Tenant PostgreSQL Architecture",
+      "SOC2, SAMA & PDPL Compliance Readiness",
+      "Granular Role-Based Access Control (RBAC)",
+      "Load Balancing & Redis Caching Layer",
+      "Direct Senior Technical Lead Channel",
+      "60 Days Hypercare & SLA Guarantees"
+    ],
+  }
+];
+
+const comparisonCategories = [
+  {
+    category: "Architecture & Code Ownership",
+    features: [
+      { name: "Full GitHub Repository & IP Ownership", starter: true, pro: true, enterprise: true },
+      { name: "Clean TypeScript / React / Next.js Stack", starter: true, pro: true, enterprise: true },
+      { name: "Lovable / Replit / Bolt Code Sanitization", starter: true, pro: true, enterprise: true },
+      { name: "Custom Component Design System", starter: false, pro: true, enterprise: true },
+      { name: "Multi-Tenant Architecture Setup", starter: false, pro: "Optional", enterprise: true },
+      { name: "Automated CI/CD & Preview Deployments", starter: true, pro: true, enterprise: true },
+    ]
+  },
+  {
+    category: "Database & Security",
+    features: [
+      { name: "PostgreSQL Database Architecture", starter: true, pro: true, enterprise: true },
+      { name: "Row-Level Security (RLS) Policy Audit", starter: true, pro: true, enterprise: true },
+      { name: "Role-Based Access Control (RBAC)", starter: false, pro: true, enterprise: true },
+      { name: "SAMA / PDPL Data Residency Consultation", starter: false, pro: "Standard", enterprise: "Full Diligence" },
+      { name: "Automated Database Backups & Failover", starter: false, pro: true, enterprise: true },
+    ]
+  },
+  {
+    category: "Monetization & Intelligence",
+    features: [
+      { name: "Stripe Checkout & Billing Portal", starter: "Add-on", pro: true, enterprise: true },
+      { name: "Usage-Based / Tiered Subscriptions", starter: false, pro: true, enterprise: true },
+      { name: "LLM API Integration (OpenAI / Claude)", starter: "Basic", pro: true, enterprise: true },
+      { name: "Custom RAG & Vector Search (pgvector)", starter: false, pro: "Optional", enterprise: true },
+      { name: "Multi-Agent Workflow Orchestration", starter: false, pro: false, enterprise: true },
+    ]
+  },
+  {
+    category: "Delivery & Support",
+    features: [
+      { name: "Delivery Timeline", starter: "5–7 Days", pro: "4–8 Weeks", enterprise: "6–8 Weeks" },
+      { name: "Direct Senior Architect Channel", starter: "Email / Loom", pro: "Slack / WhatsApp", enterprise: "Dedicated Slack / Calls" },
+      { name: "Post-Launch Technical Warranty", starter: "14 Days", pro: "30 Days", enterprise: "60 Days" },
+      { name: "Investor Technical Diligence Deck", starter: false, pro: true, enterprise: true },
+    ]
+  }
+];
 ---
 
-<Layout title="Pricing | ValidMVPs - Flexible Startup Execution Tiers">
-  <main class="min-h-screen bg-[#F6F7FF] md:pt-0 pt-10">
+<Layout 
+  title="Pricing & Tiers — ValidMVPs | Transparent MVP Development" 
+  description="Transparent, fixed-price pricing for Lovable exports ($1,499), production MVP builds ($3,999), and enterprise AI architectures. 100% IP ownership."
+>
+  <script type="application/ld+json" slot="head">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "@id": "https://www.validmvps.studio/pricing/#service",
+      "name": "ValidMVPs MVP Development",
+      "serviceType": "MVP development",
+      "url": "https://www.validmvps.studio/pricing/",
+      "provider": { "@id": "https://www.validmvps.studio/#organization" },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Fixed-price tiers",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "name": "Starter / Blueprint",
+            "description": "Lovable or Replit export to clean, audited code you own.",
+            "price": "1499",
+            "priceCurrency": "USD",
+            "url": "https://www.validmvps.studio/pricing/"
+          },
+          {
+            "@type": "Offer",
+            "name": "Production MVP",
+            "description": "End-to-end production MVP build in 4-8 weeks.",
+            "price": "3999",
+            "priceCurrency": "USD",
+            "url": "https://www.validmvps.studio/pricing/"
+          },
+          {
+            "@type": "Offer",
+            "name": "Scale & Enterprise",
+            "description": "Custom-scope build for funded teams, from this price.",
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "minPrice": "8999",
+              "priceCurrency": "USD"
+            },
+            "url": "https://www.validmvps.studio/pricing/"
+          }
+        ]
+      }
+    }
+  </script>
+
+  <main class="min-h-screen bg-black text-[#E0E3E0] overflow-x-hidden selection:bg-[#F3FFC9] selection:text-black">
     <Navbar />
 
     <div id="main-content" class="sr-only">Main Content Starts Here</div>
 
-    <PricingHero />
+    <!-- ==========================================
+         01. VERCEL-STYLE HERO SECTION
+         ========================================== -->
+    <section class="pt-32 sm:pt-40 md:pt-48 pb-14 sm:pb-20 relative overflow-hidden text-center">
+      <!-- Ambient Top Glow -->
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[320px] bg-gradient-to-b from-white/[0.07] via-[#F3FFC9]/[0.03] to-transparent rounded-full blur-[140px] pointer-events-none -z-10"></div>
+      
+      <!-- Subtle Grid Background -->
+      <div class="absolute inset-0 bg-[radial-gradient(#2F3126_1px,transparent_1px)] [background-size:24px_24px] opacity-25 pointer-events-none -z-20"></div>
 
-    <PricingTables />
+      <div class="site-container max-w-[920px] mx-auto px-4">
+        <!-- Vercel Pill Badge -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-xs font-mono tracking-wide text-[#A9AD9B] mb-6">
+          <span class="w-2 h-2 rounded-full bg-[#F3FFC9] animate-pulse"></span>
+          Fixed-Price · No Retainers · 100% IP Ownership
+        </div>
 
-    <FAQ />
+        <h1 class="text-white text-[38px] sm:text-[54px] md:text-[68px] font-normal leading-[1.08] tracking-[-0.035em] m-0">
+          Predictable pricing for <span class="text-[#F3FFC9]">ambitious founders.</span>
+        </h1>
 
+        <p class="text-[#A9AD9B] text-[16px] sm:text-[19px] leading-[1.5] max-w-[700px] mx-auto mt-6 mb-0">
+          From rapid Lovable prototype exports to full-scale SaaS architectures. Every tier is fixed-price with clear timelines and zero vendor lock-in.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         02. 3-TIER VERCEL PRICING CARDS
+         ========================================== -->
+    <section class="w-full pb-20 sm:pb-28 px-4 sm:px-6">
+      <div class="max-w-[1280px] mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+          {tiers.map((tier) => (
+            <div 
+              class={`rounded-[28px] p-7 sm:p-9 flex flex-col justify-between transition-all duration-300 relative ${
+                tier.highlight 
+                  ? "bg-[#161A18] border-2 border-[#F3FFC9] shadow-[0_0_50px_rgba(243,255,201,0.07)]" 
+                  : "bg-[#0E100F] border border-white/10 hover:border-white/20"
+              }`}
+            >
+              <!-- Top Badge if highlight -->
+              {tier.highlight && (
+                <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-[#F3FFC9] text-[#0E1210] text-[12px] font-mono font-semibold uppercase tracking-wider shadow-md">
+                  {tier.badge}
+                </div>
+              )}
+
+              <div>
+                <!-- Header -->
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <h3 class="text-white text-[22px] sm:text-[24px] font-medium m-0 tracking-tight">
+                    {tier.name}
+                  </h3>
+                  {!tier.highlight && (
+                    <span class="text-[12px] font-mono text-[#A9AD9B] px-2.5 py-0.5 rounded-full bg-white/[0.04] border border-white/5">
+                      {tier.badge}
+                    </span>
+                  )}
+                </div>
+
+                <p class="text-[#A9AD9B] text-[14px] leading-relaxed m-0 mb-6">
+                  {tier.tagline}
+                </p>
+
+                <!-- Price Block -->
+                <div class="flex items-baseline gap-1.5 pb-6 mb-6 border-b border-white/10">
+                  <span class="text-[32px] sm:text-[42px] font-medium text-white tracking-tight leading-none">
+                    ${tier.price}
+                  </span>
+                  <span class="text-[13px] font-mono text-[#A9AD9B] uppercase tracking-wider">
+                    / {tier.period}
+                  </span>
+                </div>
+
+                <!-- Description -->
+                <p class="text-[#BBC1A7] text-[14px] leading-[1.5] m-0 mb-8">
+                  {tier.description}
+                </p>
+
+                <!-- Feature List -->
+                <div class="space-y-3.5 mb-8">
+                  <span class="text-xs font-mono uppercase tracking-wider text-[#A9AD9B] font-semibold block mb-2">
+                    Included in {tier.name}:
+                  </span>
+                  {tier.features.map((feature) => (
+                    <div class="flex items-start gap-3">
+                      <div class="w-4 h-4 rounded-full bg-[#F3FFC9]/10 text-[#F3FFC9] flex items-center justify-center shrink-0 mt-0.5">
+                        <svg class="w-2.5 h-2.5 stroke-current" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                          <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                      </div>
+                      <span class="text-[#E0E3E0] text-[14px] leading-[1.4]">
+                        {feature}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <!-- CTA Button -->
+              <div class="pt-6 border-t border-white/10 mt-auto">
+                <a 
+                  href={tier.ctaHref}
+                  class={tier.highlight ? "btn-solid w-full text-center block py-3.5 text-[15px]" : "w-full text-center block py-3.5 px-6 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-white border border-white/15 text-[15px] font-medium transition-all no-underline"}
+                >
+                  {tier.ctaText}
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         03. VERCEL FEATURE COMPARISON MATRIX
+         ========================================== -->
+    <section class="w-full py-16 sm:py-24 px-4 sm:px-6 bg-[#080A09] border-y border-white/10" id="comparison">
+      <div class="max-w-[1280px] mx-auto">
+        <!-- Section Heading -->
+        <div class="text-center max-w-[700px] mx-auto mb-14 sm:mb-20">
+          <span class="text-[#F3FFC9] text-xs font-mono uppercase tracking-[0.2em] font-semibold block mb-3">
+            Detailed Comparison
+          </span>
+          <h2 class="text-white text-[30px] sm:text-[44px] font-normal leading-[1.15] tracking-tight m-0">
+            Compare tier specifications
+          </h2>
+          <p class="text-[#A9AD9B] text-[15px] sm:text-[17px] leading-relaxed mt-4 mb-0">
+            Transparent side-by-side breakdown of features, architecture, security, and launch support.
+          </p>
+        </div>
+
+        <!-- Comparison Table (Responsive with horizontal scroll on mobile) -->
+        <div class="overflow-x-auto">
+          <div class="min-w-[760px] border border-white/10 rounded-[24px] bg-[#0E100F] overflow-hidden">
+            
+            <!-- Table Header -->
+            <div class="grid grid-cols-12 p-6 border-b border-white/10 bg-[#161A18]/60 text-[14px] font-medium text-white sticky top-0">
+              <div class="col-span-6 text-[#A9AD9B] font-mono uppercase tracking-wider text-xs">Features & Capabilities</div>
+              <div class="col-span-2 text-center">Starter ($1,499)</div>
+              <div class="col-span-2 text-center text-[#F3FFC9]">Production ($3,999)</div>
+              <div class="col-span-2 text-center">Enterprise ($8,999)</div>
+            </div>
+
+            <!-- Table Rows grouped by Category -->
+            {comparisonCategories.map((cat, catIdx) => (
+              <div>
+                <!-- Category Heading Row -->
+                <div class="px-6 py-4 bg-white/[0.02] border-b border-white/5 text-xs font-mono uppercase tracking-wider text-[#F3FFC9] font-semibold">
+                  {cat.category}
+                </div>
+
+                <!-- Features inside Category -->
+                {cat.features.map((row) => (
+                  <div class="grid grid-cols-12 px-6 py-4 border-b border-white/5 hover:bg-white/[0.02] transition-colors items-center text-[14px]">
+                    <div class="col-span-6 text-[#E0E3E0] font-normal pr-4">
+                      {row.name}
+                    </div>
+                    
+                    <!-- Starter Column -->
+                    <div class="col-span-2 flex justify-center items-center text-center">
+                      {typeof row.starter === "boolean" ? (
+                        row.starter ? (
+                          <svg class="w-4 h-4 text-[#F3FFC9]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                        ) : (
+                          <span class="text-white/20">—</span>
+                        )
+                      ) : (
+                        <span class="text-xs font-mono text-[#A9AD9B]">{row.starter}</span>
+                      )}
+                    </div>
+
+                    <!-- Production Column -->
+                    <div class="col-span-2 flex justify-center items-center text-center bg-[#F3FFC9]/[0.02] py-2 rounded">
+                      {typeof row.pro === "boolean" ? (
+                        row.pro ? (
+                          <svg class="w-4 h-4 text-[#F3FFC9]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                        ) : (
+                          <span class="text-white/20">—</span>
+                        )
+                      ) : (
+                        <span class="text-xs font-mono text-[#F3FFC9] font-medium">{row.pro}</span>
+                      )}
+                    </div>
+
+                    <!-- Enterprise Column -->
+                    <div class="col-span-2 flex justify-center items-center text-center">
+                      {typeof row.enterprise === "boolean" ? (
+                        row.enterprise ? (
+                          <svg class="w-4 h-4 text-[#F3FFC9]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                        ) : (
+                          <span class="text-white/20">—</span>
+                        )
+                      ) : (
+                        <span class="text-xs font-mono text-white font-medium">{row.enterprise}</span>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ))}
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         04. VERCEL-STYLE ACCORDION FAQ
+         ========================================== -->
+    <section class="w-full py-20 sm:py-28 px-4 sm:px-6" id="faq">
+      <div class="max-w-[880px] mx-auto">
+        
+        <div class="text-center mb-14 sm:mb-18">
+          <span class="text-[#F3FFC9] text-xs font-mono uppercase tracking-[0.2em] font-semibold block mb-3">
+            Frequently Asked Questions
+          </span>
+          <h2 class="text-white text-[32px] sm:text-[46px] font-normal leading-tight tracking-tight m-0">
+            Clear answers to common questions
+          </h2>
+        </div>
+
+        <!-- Single-Open Accordion Container -->
+        <div class="space-y-4" id="pricing-accordion">
+          {faqs.map((faq, index) => (
+            <div 
+              class="border border-white/10 rounded-[20px] bg-[#0E100F] overflow-hidden transition-all duration-300 group faq-item"
+              data-index={index}
+            >
+              <button 
+                class="w-full px-6 py-5 sm:py-6 flex items-center justify-between text-left cursor-pointer bg-transparent border-0 outline-none select-none faq-toggle"
+                aria-expanded={index === 0 ? "true" : "false"}
+              >
+                <span class="text-white text-[16px] sm:text-[18px] font-medium pr-4 group-hover:text-[#F3FFC9] transition-colors">
+                  {faq.q}
+                </span>
+                <span class="w-7 h-7 rounded-full bg-white/5 flex items-center justify-center shrink-0 text-[#A9AD9B] group-hover:text-white transition-transform duration-300 faq-icon">
+                  <svg class="w-3.5 h-3.5 stroke-current" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </span>
+              </button>
+              
+              <div 
+                class={`px-6 pb-6 pt-0 text-[#A9AD9B] text-[15px] leading-relaxed border-t border-transparent faq-content ${
+                  index === 0 ? "block" : "hidden"
+                }`}
+              >
+                <p class="m-0 pt-2">{faq.a}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         05. BOTTOM CTA BANNER
+         ========================================== -->
+    <section class="w-full pb-20 px-4 sm:px-6">
+      <div class="max-w-[1280px] mx-auto bg-[#161A18] border border-[#2F3126] rounded-[32px] p-8 sm:p-14 text-center relative overflow-hidden">
+        <div class="max-w-[650px] mx-auto">
+          <h2 class="text-[#F3FFC9] text-[28px] sm:text-[42px] font-normal leading-tight tracking-tight m-0 mb-4">
+            Need a tailored architectural scope?
+          </h2>
+          <p class="text-[#A9AD9B] text-[15px] sm:text-[17px] leading-relaxed m-0 mb-8">
+            Tell us about your prototype, grant timeline, or technical requirements. We deliver a detailed proposal with fixed pricing in under 24 hours.
+          </p>
+          <a href="/contact/" class="btn-solid px-8 py-4 text-[16px]">
+            Book a Technical Scoping Call
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Unified Footer -->
     <Footer />
   </main>
 </Layout>
 
-<style is:global>
-  /* Page specific transitions or overrides if needed */
-</style>
+<script is:inline>
+  // Vercel Accordion: exactly one accordion open at a time
+  document.addEventListener('DOMContentLoaded', () => {
+    const items = document.querySelectorAll('.faq-item');
+    
+    items.forEach((item) => {
+      const toggle = item.querySelector('.faq-toggle');
+      const content = item.querySelector('.faq-content');
+      const icon = item.querySelector('.faq-icon');
+
+      toggle?.addEventListener('click', () => {
+        const isCurrentlyOpen = !content?.classList.contains('hidden');
+
+        // Close all other items
+        items.forEach((other) => {
+          const otherContent = other.querySelector('.faq-content');
+          const otherToggle = other.querySelector('.faq-toggle');
+          const otherIcon = other.querySelector('.faq-icon');
+
+          otherContent?.classList.add('hidden');
+          otherToggle?.setAttribute('aria-expanded', 'false');
+          if (otherIcon) otherIcon.style.transform = 'rotate(0deg)';
+        });
+
+        // Toggle clicked item (keep at least one open if clicked while closed)
+        if (!isCurrentlyOpen) {
+          content?.classList.remove('hidden');
+          toggle?.setAttribute('aria-expanded', 'true');
+          if (icon) icon.style.transform = 'rotate(180deg)';
+        } else {
+          // If clicked while open, reopen first item or keep current open
+          content?.classList.remove('hidden');
+          toggle?.setAttribute('aria-expanded', 'true');
+          if (icon) icon.style.transform = 'rotate(180deg)';
+        }
+      });
+    });
+
+    // Initialize first icon rotation
+    const firstIcon = items[0]?.querySelector('.faq-icon');
+    if (firstIcon) firstIcon.style.transform = 'rotate(180deg)';
+  });
+</script>
+

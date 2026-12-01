@@ -1,0 +1,199 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "validmvps.studio" }],
+      "destination": "https://www.validmvps.studio/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/service/",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/branding/",
+      "destination": "/brand/",
+      "permanent": true
+    },
+    {
+      "source": "/services/prototype-to-production/",
+      "destination": "/replit-to-production/",
+      "permanent": true
+    },
+    {
+      "source": "/services/migration-service/",
+      "destination": "/replit-to-production/",
+      "permanent": true
+    },
+    {
+      "source": "/services/saas-development-agency/",
+      "destination": "/services/saas-app-development/",
+      "permanent": true
+    },
+    {
+      "source": "/services/saas-development-ai/",
+      "destination": "/services/saas-app-development/",
+      "permanent": true
+    },
+    {
+      "source": "/services/saas-development-consulting/",
+      "destination": "/services/saas-app-development/",
+      "permanent": true
+    },
+    {
+      "source": "/services/saas-development-course/",
+      "destination": "/services/saas-app-development/",
+      "permanent": true
+    },
+    {
+      "source": "/services/saas-development-cycle/",
+      "destination": "/services/saas-app-development/",
+      "permanent": true
+    },
+    {
+      "source": "/services/saas-custom-development/",
+      "destination": "/services/saas-app-development/",
+      "permanent": true
+    },
+    {
+      "source": "/services/saas-app-development-cost/",
+      "destination": "/blog/saas-app-development-cost/",
+      "permanent": true
+    },
+    {
+      "source": "/services/saas-development-company-saudi-arabia/",
+      "destination": "/saudi-arabia/mvp-development/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/future-of-3d-treatment-planning/",
+      "destination": "/blog/future-of-rapid-mvp-development/",
+      "permanent": true
+    },
+    {
+      "source": "/services/saas-app-development-services/",
+      "destination": "/services/saas-app-development/",
+      "permanent": true
+    },
+    {
+      "source": "/services/saas-application-development/",
+      "destination": "/services/saas-app-development/",
+      "permanent": true
+    },
+    {
+      "source": "/services/saas-application-development-solutions/",
+      "destination": "/services/saas-app-development/",
+      "permanent": true
+    },
+    {
+      "source": "/services/saas-development-agency-london/",
+      "destination": "/london/saas-development/",
+      "permanent": true
+    },
+    {
+      "source": "/services/saas-development-company-london/",
+      "destination": "/london/saas-development/",
+      "permanent": true
+    },
+    {
+      "source": "/services/mvp-development-agency-qatar/",
+      "destination": "/qatar/mvp-development/",
+      "permanent": true
+    },
+    {
+      "source": "/best-mvp-development-company-in/qatar/",
+      "destination": "/qatar/mvp-development/",
+      "permanent": true
+    },
+    {
+      "source": "/services/saas-development-agency-uk/",
+      "destination": "/uk/saas-development/",
+      "permanent": true
+    },
+    {
+      "source": "/services/saas-development-company-uk/",
+      "destination": "/uk/saas-development/",
+      "permanent": true
+    },
+    {
+      "source": "/services/saas-development-abu-dhabi/",
+      "destination": "/abu-dhabi/saas-development/",
+      "permanent": true
+    },
+    {
+      "source": "/about-mvp-development/",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/services/mvp-development-services/",
+      "destination": "/services/mvp-development/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-export-lovable-code-host-anywhere/",
+      "destination": "/blog/export-lovable-to-github-production/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/supabase-rls-lovable-hardening/",
+      "destination": "/blog/export-lovable-to-github-production/",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), browsing-topics=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains; preload"
+        }
+      ]
+    },
+    {
+      "source": "/_astro/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(images|videos|assets)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/(favicon.ico|favicon.svg|apple-touch-icon.png|site.webmanifest)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    }
+  ]
+}

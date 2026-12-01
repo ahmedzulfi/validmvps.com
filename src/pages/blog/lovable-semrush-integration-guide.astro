@@ -1,0 +1,153 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import BlogDetailsHero from "../../components/BlogDetailsHero.astro";
+import BlogProse from "../../components/BlogProse.astro";
+import RelatedPosts from "../../components/RelatedPosts.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import Footer from "../../components/Footer.astro";
+
+const post = {
+  id: "lovable-semrush-integration-guide",
+  data: {
+    title: "Lovable + Semrush: Using the Built-In SEO Cofounder to Pick Winning Keywords",
+    excerpt: "Lovable now ships with Semrush data inside the AI chat. Learn how to use it to research keywords, audit competitors, and apply one-click SEO fixes to your app.",
+    publishDate: "2026-05-17",
+    image: "/images/blog/pricing-strategy.webp",
+    author: {
+      name: "Ahmed Zulfiqar",
+      image: "/images/avatar-ahmed.jpg",
+    },
+  },
+};
+---
+
+<Layout
+  title="Lovable + Semrush: Pick Winning Keywords | ValidMVPs"
+  description={post.data.excerpt}
+  ogType="article"
+  datePublished={post.data.publishDate}
+  dateModified={post.data.publishDate}
+>
+  <script type="application/ld+json" slot="head" set:html={`{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Lovable + Semrush: Using the Built-In SEO Cofounder to Pick Winning Keywords",
+  "image": "https://www.validmvps.studio/images/blog/pricing-strategy.webp",
+  "author": { "@type": "Person", "@id": "https://www.validmvps.studio/about-founder/#person", "name": "Ahmed Zulfiqar", "url": "https://www.validmvps.studio/author/ahmed-zulfiqar/" },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://www.validmvps.studio/#organization",
+    "name": "ValidMVPs",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.validmvps.studio/images/LOGO.png"
+    }
+  },
+  "datePublished": "2026-05-17",
+  "dateModified": "2026-05-17",
+  "description": "Lovable now ships with Semrush data inside the AI chat. Learn how to use it to research keywords, audit competitors, and apply one-click SEO fixes to your app."
+}`} />
+
+  <div class="flex flex-col min-h-screen bg-black text-[#E0E3E0]">
+    <Navbar />
+
+    <BlogDetailsHero
+      title={post.data.title}
+      excerpt={post.data.excerpt}
+      authorName={post.data.author.name}
+      authorImage={post.data.author.image}
+      publishDate={new Date(post.data.publishDate).toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      })}
+      featuredImage={post.data.image}
+    />
+
+    <BlogProse>
+      <div slot="summary" class="bg-[var(--color-spring-green-8)]/5 border-l-4 border-[var(--color-spring-green-8)] p-8 rounded-r-2xl mb-12">
+        <h2 class="text-xl font-bold mb-2">Executive Summary</h2>
+        <p class="text-lg leading-relaxed opacity-80 italic">
+          The Semrush integration in Lovable gives you keyword volume, difficulty, SERP analysis, and competitor research directly from the chat   no separate Semrush account required. You can ask the agent "what should I rank for?" and it will pull live data, then apply title/meta/H1 changes in a single edit.
+        </p>
+      </div>
+
+      <div class="flex flex-col items-center gap-10 md:gap-20 w-full mx-auto text-[#BBC1A7]">
+        <div class="w-full">
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-8">
+            What the Semrush Integration Actually Does
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            Inside any Lovable project, the agent can call Semrush tools to research keywords, compare domains, analyze SERPs, find content gaps, and surface competitor backlinks. You don't set up an API key. You don't pay for a separate seat. It's included with your Lovable plan.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            Use Case 1   Picking the Right Keyword for a Landing Page
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            Ask: "I'm building a landing page for [my product]. Give me 5 keyword candidates with volume and difficulty." The agent runs keyword_research, returns options with metrics, and recommends the best fit based on competition vs. opportunity. From there, one prompt rewrites your hero copy and metadata around the chosen keyword.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            Use Case 2   Competitive Analysis Before You Launch
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            Ask: "Who are my top 5 competitors for [keyword]?" The agent runs SERP analysis and competitor discovery, returns the ranking domains, their estimated traffic, and the gaps you can exploit. This is the work an SEO agency would charge $2,000 for; in Lovable it's a 30-second chat.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            Use Case 3   Auditing an Existing Page
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            Paste a URL and ask "what is this page ranking for and what should I add?" The agent runs page_analysis, lists the keywords you already rank for, and proposes content additions to win adjacent terms. Then it edits the page in place.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            Use Case 4   Picking Topics for Your Blog
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            Ask: "Give me 10 blog topics for a SaaS that does [thing], with search volume and difficulty for each." The agent returns a ranked content calendar. Combine with the "create a blog post on [topic]" prompt and you have a content pipeline.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            How to Get Better Answers from the Integration
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            Be specific about your target market (US vs UK vs DE   pass the database param). Give the agent context about your product so keyword recommendations are relevant. Ask for difficulty alongside volume   high-volume, high-difficulty keywords are a trap for new sites.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            What the Integration Is Not
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            It's not a replacement for a full Semrush dashboard if you're doing enterprise SEO across hundreds of pages. It is a near-perfect tool for a founder running SEO on a 1-50 page app and wanting answers in seconds, not hours.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            Putting It Into Your Weekly Workflow
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            Every Monday: ask the agent for new keyword opportunities. Every Wednesday: audit one existing page and apply improvements. Every Friday: check ranking changes for last week's edits. Three prompts a week is enough to compound into measurable traffic growth within 60 days.
+          </p>
+
+          <div class="my-16 p-10 bg-[#2F3126] rounded-[40px] text-[#BBC1A7]">
+            <h3 class="font-normal font-medium text-4xl mb-6">Ready to Ship?</h3>
+            <p class="text-xl mb-8 opacity-80">
+              We coach founders to use Lovable + Semrush as a full content marketing system. Book a 30-min session.
+            </p>
+            <a href="/contact/" class="inline-block px-8 py-4 bg-[#0D1B15] text-[#D1FC71] rounded-full font-bold hover:scale-105 transition-transform">
+              Book a Call
+            </a>
+          </div>
+        </div>
+      </div>
+    </BlogProse>
+
+    <RelatedPosts currentSlug={post.id} />
+
+    <CtaBand />
+    <Footer />
+  </div>
+</Layout>

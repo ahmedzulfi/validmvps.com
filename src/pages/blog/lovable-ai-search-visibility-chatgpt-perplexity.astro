@@ -1,0 +1,153 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import BlogDetailsHero from "../../components/BlogDetailsHero.astro";
+import BlogProse from "../../components/BlogProse.astro";
+import RelatedPosts from "../../components/RelatedPosts.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import Footer from "../../components/Footer.astro";
+
+const post = {
+  id: "lovable-ai-search-visibility-chatgpt-perplexity",
+  data: {
+    title: "AI Search Visibility: Making Your Lovable App Citable by ChatGPT and Perplexity",
+    excerpt: "AI answer engines are the new front page. Learn how Lovable's SEO features make your app citable by ChatGPT, Claude, and Perplexity   and what extra steps you should take.",
+    publishDate: "2026-05-18",
+    image: "/images/blog/ai-tech.jpg",
+    author: {
+      name: "Ahmed Zulfiqar",
+      image: "/images/avatar-ahmed.jpg",
+    },
+  },
+};
+---
+
+<Layout
+  title="Make Your Lovable App Citable by ChatGPT | ValidMVPs"
+  description="AI answer engines are the new front page. How Lovable's SEO features make your app citable by ChatGPT, Claude, and Perplexity, and what to add."
+  ogType="article"
+  datePublished={post.data.publishDate}
+  dateModified={post.data.publishDate}
+>
+  <script type="application/ld+json" slot="head" set:html={`{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "AI Search Visibility: Making Your Lovable App Citable by ChatGPT and Perplexity",
+  "image": "https://www.validmvps.studio/images/blog/ai-tech.jpg",
+  "author": { "@type": "Person", "@id": "https://www.validmvps.studio/about-founder/#person", "name": "Ahmed Zulfiqar", "url": "https://www.validmvps.studio/author/ahmed-zulfiqar/" },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://www.validmvps.studio/#organization",
+    "name": "ValidMVPs",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.validmvps.studio/images/LOGO.png"
+    }
+  },
+  "datePublished": "2026-05-18",
+  "dateModified": "2026-05-18",
+  "description": "AI answer engines are the new front page. Learn how Lovable's SEO features make your app citable by ChatGPT, Claude, and Perplexity — and what extra steps you should take."
+}`} />
+
+  <div class="flex flex-col min-h-screen bg-black text-[#E0E3E0]">
+    <Navbar />
+
+    <BlogDetailsHero
+      title={post.data.title}
+      excerpt={post.data.excerpt}
+      authorName={post.data.author.name}
+      authorImage={post.data.author.image}
+      publishDate={new Date(post.data.publishDate).toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      })}
+      featuredImage={post.data.image}
+    />
+
+    <BlogProse>
+      <div slot="summary" class="bg-[var(--color-spring-green-8)]/5 border-l-4 border-[var(--color-spring-green-8)] p-8 rounded-r-2xl mb-12">
+        <h2 class="text-xl font-bold mb-2">Executive Summary</h2>
+        <p class="text-lg leading-relaxed opacity-80 italic">
+          Ranking on Google is no longer enough. ChatGPT, Claude, and Perplexity now drive a meaningful share of intent-driven traffic. Lovable's SSR, semantic HTML output, and structured data make your app eligible for AI citation. To actually get cited, you need clean answers to user questions, authoritative authorship, and schema that LLMs can parse.
+        </p>
+      </div>
+
+      <div class="flex flex-col items-center gap-10 md:gap-20 w-full mx-auto text-[#BBC1A7]">
+        <div class="w-full">
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-8">
+            Why Answer Engines Matter Now
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            In 2026, an estimated 30% of high-intent product searches happen inside ChatGPT, Perplexity, or Claude before the user ever opens Google. If your product isn't citable there, you're missing a third of the funnel. The good news: AI search has a much shorter authority curve than Google   new sites can get cited within weeks if the content is structured right.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            Foundation #1   Real HTML, Not Hydrated JavaScript
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            Most AI crawlers don't execute JavaScript. If your content only appears after React hydrates, you're invisible. Lovable's native SSR solves this automatically   every page is full HTML at request time.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            Foundation #2   Semantic Structure
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            Use &lt;article&gt;, &lt;section&gt;, &lt;header&gt;, &lt;h1&gt;–&lt;h3&gt;, and &lt;p&gt; the way the spec intends. AI parsers weight semantic tags heavily when deciding what a page is about. A page wrapped in &lt;div&gt;&lt;div&gt;&lt;div&gt; looks like noise.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            Foundation #3   JSON-LD Schema
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            Embed JSON-LD on every public page. Article schema for blog posts (headline, datePublished, author, image). Product schema for product pages. FAQPage schema for FAQ sections. Organization schema on your homepage. Lovable's SEO review checks for these   fix any missing.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            Foundation #4   Direct Answers Near the Top
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            AI engines extract a 1–2 sentence "executive summary" answer and cite the source. If your page buries the answer below 800 words of preamble, you won't be cited. Put the direct answer in the first 100 words, then expand below.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            Foundation #5   Author Identity and E-E-A-T
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            Cite a real human author with a bio, a link to their other work, and a consistent name across the web. AI engines weight authoritative authorship heavily because they're trained to avoid hallucinated sources. Use Lovable's author schema in JSON-LD.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            Testing Whether You're Citable
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            Open ChatGPT (or Perplexity) and search for a question your product answers. If a competitor is cited and you aren't, view-source on the competitor's page and look for: clean H1, direct answer in the first paragraph, schema markup, author bio. Replicate the pattern.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            Lovable's Built-In AI Search Optimizations
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            The SEO Review dashboard checks for SSR output, semantic HTML, heading hierarchy, alt text, sitemap presence, and schema. Fix all flagged issues before you market. Then re-run the review weekly   every edit can regress something.
+          </p>
+
+          <div class="my-16 p-10 bg-[#2F3126] rounded-[40px] text-[#BBC1A7]">
+            <h3 class="font-normal font-medium text-4xl mb-6">Ready to Ship?</h3>
+            <p class="text-xl mb-8 opacity-80">
+              We help SaaS founders rank in both Google and ChatGPT within 90 days. Book a strategy call.
+            </p>
+            <a href="/contact/" class="inline-block px-8 py-4 bg-[#0D1B15] text-[#D1FC71] rounded-full font-bold hover:scale-105 transition-transform">
+              Book a Call
+            </a>
+          </div>
+        </div>
+      </div>
+    </BlogProse>
+
+    <RelatedPosts currentSlug={post.id} />
+
+    <CtaBand />
+    <Footer />
+  </div>
+</Layout>

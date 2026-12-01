@@ -1,0 +1,15 @@
+---
+import GeoHub from "../../components/GeoHub.astro";
+import { geoHubs } from "../../data/geo-landings";
+
+const hub = geoHubs.qatar;
+---
+
+<GeoHub
+  title={hub.title}
+  description={hub.description}
+  h1={hub.h1}
+  intro={hub.intro}
+  country="Qatar"
+  services={[...hub.services]}
+/>

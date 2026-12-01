@@ -1,0 +1,161 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import BlogDetailsHero from "../../components/BlogDetailsHero.astro";
+import BlogProse from "../../components/BlogProse.astro";
+import RelatedPosts from "../../components/RelatedPosts.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import Footer from "../../components/Footer.astro";
+
+const post = {
+  id: "import-existing-github-repo-into-lovable",
+  data: {
+    title: "How to Import a GitHub Repo into Lovable (2026)",
+    excerpt: "Import an existing GitHub repo into Lovable with the ZIP import flow, fix the custom-codebases error, and know what Lovable changes when it migrates your code.",
+    publishDate: "2026-05-16",
+    updatedDate: "2026-10-31",
+    image: "/images/blog/developer-laptop.webp",
+    author: {
+      name: "Ahmed Zulfiqar",
+      image: "/images/avatar-ahmed.jpg",
+    },
+  },
+};
+---
+
+<Layout
+  title={`${post.data.title} | ValidMVPs`}
+  description={post.data.excerpt}
+  ogType="article"
+  datePublished={post.data.publishDate}
+  dateModified={post.data.updatedDate}
+>
+  <script type="application/ld+json" slot="head" set:html={`{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "How to Import a GitHub Repo into Lovable (2026)",
+  "image": "https://www.validmvps.studio/images/blog/developer-laptop.webp",
+  "author": { "@type": "Person", "@id": "https://www.validmvps.studio/about-founder/#person", "name": "Ahmed Zulfiqar", "url": "https://www.validmvps.studio/author/ahmed-zulfiqar/" },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://www.validmvps.studio/#organization",
+    "name": "ValidMVPs",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.validmvps.studio/images/LOGO.png"
+    }
+  },
+  "datePublished": "2026-05-16",
+  "dateModified": "2026-10-31",
+  "description": "Import an existing GitHub repo into Lovable with the ZIP import flow, fix the custom-codebases error, and know what Lovable changes when it migrates your code."
+}`} />
+
+  <div class="flex flex-col min-h-screen bg-black text-[#E0E3E0]">
+    <Navbar />
+
+    <BlogDetailsHero
+      title={post.data.title}
+      excerpt={post.data.excerpt}
+      authorName={post.data.author.name}
+      authorImage={post.data.author.image}
+      publishDate={new Date(post.data.updatedDate).toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      })}
+      featuredImage={post.data.image}
+    />
+
+    <BlogProse>
+      <div slot="summary" class="bg-[var(--color-spring-green-8)]/5 border-l-4 border-[var(--color-spring-green-8)] p-8 rounded-r-2xl mb-12">
+        <h2 class="text-xl font-bold mb-2">Executive Summary</h2>
+        <p class="text-lg leading-relaxed opacity-80 italic">
+          Lovable no longer connects to an existing repository directly. To bring a GitHub repo in, download it as a ZIP and use Import project → Upload code, which is available on every plan. Lovable rebuilds the app on TanStack Start, moves the database and users to Lovable Cloud, and only reports "migration complete" once it has verified the result. Updated October 31, 2026.
+        </p>
+      </div>
+
+      <div class="flex flex-col items-center gap-10 md:gap-20 w-full mx-auto text-[#BBC1A7]">
+        <div class="w-full">
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-8">
+            Why Import Instead of Rebuild?
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            If you already have a working app, rebuilding it from a prompt is wasted work. Importing gives Lovable your real pages, routes, schema, and integrations as source material, so the agent keeps your behavior instead of guessing it. Know the trade-off up front: an import is a migration, not a mirror. Lovable rebuilds the code its own way, and the new project is not linked to your original repository.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            What to Prepare Before You Import
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            A ZIP of the repo, up to 250 MB. On GitHub, open the repository and choose Code → Download ZIP. Strip <code>.env</code> files, <code>node_modules</code>, and build output before you upload; Lovable asks for keys through its secret form later. Have your database exported as one CSV or JSON file per table (not a single SQL dump), including the users table with emails and original IDs. Keep the API keys for Stripe and other services nearby.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            Step 1: Open the Import Dialog
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            On the Lovable dashboard, click the + button in the prompt box and select Import project to Lovable. Under Everything else, choose Upload code. The App builders options (Replit, Manus, Bolt, Base44, v0) are only for apps built in those tools.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            Step 2: Upload the ZIP and Start the Import
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            Drop the ZIP into the dialog. When it shows Ready to import, click Start import. Lovable creates the project, opens the editor, and starts the migration in the project chat. It inspects the code without running it, then rebuilds the app on TanStack Start with the same pages, routes, and behavior.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            Step 3: Add Secrets and Your Data
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            When the app needs a key, Lovable opens a secret form and tells you where to find the value. Never paste keys into the chat. After the first preview, Lovable asks for your existing data: attach the per-table CSV or JSON files (2 MB each, up to 10 files per message), or reply Skip for now and add them at switch-over. Users keep their data, but passwords do not carry over, so each user verifies their email and sets a new password on next sign-in.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            Step 4: Wait for "Migration Complete"
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            Lovable builds the project, opens its pages, and runs a representative flow before it signs off. Read its Ready and Still needed lines: "code migration complete" means something is still waiting on you, usually data or a service key. Only "migration complete" means every part was verified. Then publish, point your domain at Lovable, and update webhook URLs such as Stripe's.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            "Importing Repositories Requires the Custom-Codebases Feature"
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            This message appears when you try to attach an existing repository to Lovable directly. Reconnecting GitHub will not clear it. Lovable's documented path for existing code is the ZIP import above: download the repo as a ZIP and import it with Upload code, which Lovable says is available on all plans. If you want GitHub in the loop afterwards, connect Git sync from the new project; it creates a fresh repository rather than reusing your old one.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            Common Pitfalls and How to Fix Them
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            ZIP rejected as too large: remove <code>node_modules</code>, <code>dist</code>, and media you can re-upload. Data import refused: split a SQL dump into one CSV per table. Files over 10 MB: they can sync in from GitHub, but Lovable cannot edit them. Credits drained faster than expected: only the first build of your first import is free, and every message after the import request uses normal build credits.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            When Importing Is the Wrong Choice
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            If your team needs to keep its own repository, history, and hosting, importing into Lovable moves you the wrong way. The import rebuilds on Lovable's stack and backend. The same applies to apps with heavy server logic, custom infrastructure, or compliance needs that require you to control where data lives. In those cases, keep the codebase and harden it instead.
+          </p>
+
+          <div class="my-16 p-10 bg-[#2F3126] rounded-[40px] text-[#BBC1A7]">
+            <h2 class="font-normal font-medium text-4xl mb-6">Going the Other Way?</h2>
+            <p class="text-xl mb-8 opacity-80">
+              If your app lives in Lovable and needs to leave it, we export Lovable projects to a production codebase you own, with Supabase RLS, CI/CD, and Vercel or AWS hosting, from $1,499.
+            </p>
+            <a href="/services/lovable-export/" class="inline-block px-8 py-4 bg-[#0D1B15] text-[#D1FC71] rounded-full font-bold hover:scale-105 transition-transform">
+              See Lovable Export
+            </a>
+          </div>
+        </div>
+      </div>
+    </BlogProse>
+
+    <RelatedPosts currentSlug={post.id} />
+
+    <CtaBand />
+    <Footer />
+  </div>
+</Layout>

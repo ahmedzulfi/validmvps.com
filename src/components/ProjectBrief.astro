@@ -1,0 +1,318 @@
+---
+/**
+ * Project brief form for /contact/.
+ * Prefills from ?tier=, ?market=, ?service= and ?from= so CTA context isn't lost.
+ * Posts to /api/submit-brief (stored in MongoDB: validmvps_db.project_briefs).
+ */
+---
+
+<section id="brief" class="brief-section" aria-labelledby="brief-heading">
+  <div class="brief-card">
+    <div class="brief-intro">
+      <h1 id="brief-heading">Start your project</h1>
+      <p>
+        Send a short brief and we'll reply by email with next steps and a fixed quote range.
+        Prefer to talk? <a href="#contact">Book a 15-minute call</a> instead.
+      </p>
+    </div>
+
+    <form id="brief-form" class="brief-form" novalidate>
+      <div class="field">
+        <label for="brief-name">Your name</label>
+        <input id="brief-name" name="name" type="text" autocomplete="name" required maxlength="120" />
+      </div>
+      <div class="field">
+        <label for="brief-email">Email</label>
+        <input id="brief-email" name="email" type="email" autocomplete="email" required maxlength="254" />
+      </div>
+      <div class="field">
+        <label for="brief-company">Company or project name <span class="optional">(optional)</span></label>
+        <input id="brief-company" name="company" type="text" autocomplete="organization" maxlength="160" />
+      </div>
+      <div class="field">
+        <label for="brief-stage">What do you have today?</label>
+        <select id="brief-stage" name="stage">
+          <option value="idea">An idea or designs</option>
+          <option value="lovable">A Lovable prototype</option>
+          <option value="replit">A Replit prototype</option>
+          <option value="other-code">Other code (Bolt, v0, Bubble, custom)</option>
+          <option value="live-product">A live product that needs work</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="brief-service">What do you need?</label>
+        <select id="brief-service" name="service">
+          <option value="mvp-development">A production MVP build</option>
+          <option value="lovable-export">Lovable export to production</option>
+          <option value="replit-migration">Replit migration to production</option>
+          <option value="not-sure">Not sure yet</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="brief-market">Where are your users?</label>
+        <select id="brief-market" name="market">
+          <option value="elsewhere">Global or elsewhere</option>
+          <option value="qatar">Qatar</option>
+          <option value="saudi-arabia">Saudi Arabia</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="brief-budget">Budget</label>
+        <select id="brief-budget" name="budget">
+          <option value="not-sure">Not sure yet</option>
+          <option value="export-1499">Lovable or Replit export (from $1,499)</option>
+          <option value="mvp-3999">Focused MVP (from $3,999)</option>
+          <option value="larger-15000">Larger build ($15,000+)</option>
+        </select>
+      </div>
+      <div class="field field-wide">
+        <label for="brief-message">What are you building, and what's blocking you?</label>
+        <textarea id="brief-message" name="message" rows="5" required minlength="20" maxlength="4000"></textarea>
+      </div>
+
+      <!-- Honeypot: hidden from people, filled by bots -->
+      <div class="hp" aria-hidden="true">
+        <label for="brief-website">Website</label>
+        <input id="brief-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+      <input type="hidden" name="source" id="brief-source" value="contact" />
+
+      <div class="field field-wide consent">
+        <input id="brief-consent" name="consent" type="checkbox" required />
+        <label for="brief-consent">
+          I agree that ValidMVPs can store this brief to reply to me. See the <a href="/privacy/">privacy policy</a>.
+        </label>
+      </div>
+
+      <div class="field-wide actions">
+        <button type="submit" class="btn-solid" id="brief-submit">Send brief</button>
+        <p id="brief-status" class="status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+  function initBrief() {
+    const form = document.getElementById("brief-form") as HTMLFormElement | null;
+    if (!form || form.dataset.ready) return;
+    form.dataset.ready = "1";
+
+    const params = new URLSearchParams(location.search);
+    const set = (name: string, value: string | null) => {
+      const el = form.elements.namedItem(name) as HTMLSelectElement | null;
+      if (el && value && [...el.options].some((o) => o.value === value)) el.value = value;
+    };
+
+    const tierToBudget: Record<string, string> = {
+      blueprint: "export-1499",
+      production: "mvp-3999",
+      enterprise: "larger-15000",
+    };
+    const tier = params.get("tier");
+    if (tier) set("budget", tierToBudget[tier] || null);
+
+    const market = (params.get("market") || "").toLowerCase().replace(/\s+/g, "-");
+    set("market", market);
+
+    const service = params.get("service");
+    set("service", service);
+    if (service === "lovable-export") set("stage", "lovable");
+    if (service === "replit-migration") set("stage", "replit");
+
+    const from = params.get("from") || params.get("tier") || params.get("market") || "contact";
+    (document.getElementById("brief-source") as HTMLInputElement).value = from.slice(0, 100);
+
+    const status = document.getElementById("brief-status")!;
+    const button = document.getElementById("brief-submit") as HTMLButtonElement;
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      status.className = "status";
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const data = Object.fromEntries(new FormData(form).entries());
+      const payload = { ...data, consent: (form.elements.namedItem("consent") as HTMLInputElement).checked };
+
+      button.disabled = true;
+      status.textContent = "Sending...";
+      try {
+        const res = await fetch("/api/submit-brief/", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (res.ok && json.success) {
+          form.reset();
+          status.className = "status ok";
+          status.textContent = "Thanks, your brief is in. We'll reply by email. Want to talk sooner? Book a call below.";
+        } else {
+          status.className = "status error";
+          status.textContent = json.error || "Something went wrong. Please try again.";
+        }
+      } catch {
+        status.className = "status error";
+        status.textContent = "Network error. Please try again, or email ahmedzulfiqar.dev@gmail.com.";
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+
+  initBrief();
+  document.addEventListener("astro:after-swap", initBrief);
+</script>
+
+<style>
+  .brief-section {
+    scroll-margin-top: 100px;
+    width: 100%;
+    background: #000;
+    padding: 0 20px 48px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+  }
+  .brief-card {
+    width: 100%;
+    max-width: 1400px;
+    background: #161a18;
+    border-radius: 30px;
+    padding: 24px;
+    box-sizing: border-box;
+    display: grid;
+    gap: 32px;
+  }
+  .brief-intro h1 {
+    margin: 0 0 12px;
+    color: #f3ffc9;
+    font-size: clamp(32px, 4vw, 56px);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+  .brief-intro p {
+    margin: 0;
+    color: #bbc1a7;
+    font-size: 17px;
+    line-height: 1.6;
+    max-width: 520px;
+  }
+  .brief-intro a,
+  .consent a {
+    color: #f3ffc9;
+    text-decoration: underline;
+  }
+  .brief-form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .field label {
+    color: #e0e3e0;
+    font-size: 14px;
+  }
+  .optional {
+    color: #8a907a;
+  }
+  .field input[type="text"],
+  .field input[type="email"],
+  .field select,
+  .field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 48px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1px solid #2f3126;
+    background: #0e100f;
+    color: #e0e3e0;
+    font: inherit;
+    font-size: 16px;
+  }
+  .field textarea {
+    resize: vertical;
+    min-height: 120px;
+  }
+  .field input:focus-visible,
+  .field select:focus-visible,
+  .field textarea:focus-visible {
+    outline: 2px solid #f3ffc9;
+    outline-offset: 2px;
+  }
+  .consent {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .consent input {
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    flex: none;
+    accent-color: #f3ffc9;
+  }
+  .consent label {
+    color: #bbc1a7;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+  }
+  .actions button[disabled] {
+    opacity: 0.6;
+    cursor: wait;
+  }
+  .status {
+    margin: 0;
+    color: #bbc1a7;
+    font-size: 15px;
+  }
+  .status.ok {
+    color: #f3ffc9;
+  }
+  .status.error {
+    color: #ffb4a8;
+  }
+  .hp {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  @media (min-width: 768px) {
+    .brief-section {
+      padding: 0 40px 64px;
+    }
+    .brief-card {
+      padding: 48px;
+    }
+    .brief-form {
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .field-wide {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (min-width: 1100px) {
+    .brief-card {
+      grid-template-columns: 1fr 1.6fr;
+      gap: 56px;
+      align-items: start;
+    }
+  }
+</style>

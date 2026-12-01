@@ -5,33 +5,36 @@ import Footer from '../../components/Footer.astro';
 
 const posts = [
   {
-    title: "Why Replit is the new Localhost",
-    date: "April 24, 2026",
-    excerpt: "The shift from local development environments to cloud-native prototyping is accelerating. Here is why founders are choosing Replit over VS Code for their MVPs...",
-    category: "Opinion",
-    slug: "replit-is-localhost",
-    image: "https://images.pexels.com/photos/1181244/pexels-photo-1181244.jpeg?auto=compress&cs=tinysrgb&w=800"
+    title: "Replit to Production: Scalable Cloud Architecture",
+    date: "June 20, 2026",
+    excerpt: "The shift from local development environments to cloud-native prototyping is accelerating. Here is why founders are choosing Replit over VS Code for their MVPs, and how to scale it.",
+    category: "Architecture",
+    slug: "replit-to-production-scalable-architecture",
+    image: "/images/blog/developer-coding.jpg"
   },
   {
-    title: "5 Security Flaws in Your Replit Export",
-    date: "April 22, 2026",
-    excerpt: "Exporting from Replit is just the first step. If you aren't handling these five critical security hardening steps, your production app is at risk.",
-    category: "Technical",
-    slug: "replit-security-flaws",
-    image: "https://images.pexels.com/photos/1181263/pexels-photo-1181263.jpeg?auto=compress&cs=tinysrgb&w=800"
+    title: "Technical Security Framework for Vibe-Coded Applications",
+    date: "June 24, 2026",
+    excerpt: "Exporting from AI builders is just the first step. If you aren't handling these critical security hardening steps, your production app is at risk.",
+    category: "Security",
+    slug: "technical-security-framework-vibe-coding",
+    image: "/images/blog/developer-focus.jpg"
   },
   {
-    title: "How to Connect Replit to Google Cloud SQL",
-    date: "April 20, 2026",
-    excerpt: "A step-by-step guide to breaking out of the SQLite bottleneck and connecting your Replit Agent to a production-grade Postgres instance.",
+    title: "The Complete Replit Export and Deployment Guide",
+    date: "June 15, 2026",
+    excerpt: "A step-by-step guide to breaking out of the sandbox bottleneck and connecting your Replit build to a production-grade infrastructure.",
     category: "Tutorial",
-    slug: "replit-to-cloud-sql",
-    image: "https://images.pexels.com/photos/1181467/pexels-photo-1181467.jpeg?auto=compress&cs=tinysrgb&w=800"
+    slug: "complete-replit-export-guide",
+    image: "/images/blog/developer-laptop.webp"
   }
 ];
 ---
 
-<Layout title="Vibecoder | Engineering Authority by ValidMVPs">
+<Layout 
+  title="Vibecoder | Engineering Authority by ValidMVPs" 
+  description="Engineering insights for founders who build with high vibes and scale with low latency. Deep dives into Replit, AI agents, and production-grade architecture."
+>
   <main class="min-h-screen bg-white relative">
     <!-- Dashed Grid Background -->
     <div class="absolute inset-0 z-0 pointer-events-none opacity-[0.03]" style="background-image: radial-gradient(circle at 1px 1px, black 1px, transparent 0); background-size: 60px 60px;"></div>
@@ -79,14 +82,14 @@ const posts = [
               </div>
               
               <h2 class="text-[#0D1B15] font-['Bricolage_Grotesque'] text-4xl md:text-6xl font-medium leading-[0.95] mb-8 tracking-tighter hover:text-[#D1FC71] transition-colors">
-                <a href={`/vibecoder/${post.slug}/`} class="no-underline text-inherit">{post.title}</a>
+                <a href={`/blog/${post.slug}/`} class="no-underline text-inherit">{post.title}</a>
               </h2>
               
               <p class="text-black/50 font-inter text-xl leading-relaxed max-w-[700px] mb-12">
                 {post.excerpt}
               </p>
               
-              <a href={`/vibecoder/${post.slug}/`} class="btn-premium-morph px-12 py-5 bg-[#D1FC71] text-[#0D1B15] rounded-full font-bold text-lg no-underline hover:scale-[0.98] transition-transform flex items-center gap-4">
+              <a href={`/blog/${post.slug}/`} class="btn-premium-morph px-12 py-5 bg-[#D1FC71] text-[#0D1B15] rounded-full font-bold text-lg no-underline hover:scale-[0.98] transition-transform flex items-center gap-4">
                 <span>Read Article</span>
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
               </a>
@@ -102,7 +105,7 @@ const posts = [
        
        <div class="max-w-[1000px] mx-auto relative z-10">
           <h2 class="text-[#0D1B15] text-5xl md:text-[84px] font-['Bricolage_Grotesque'] font-bold leading-none tracking-tighter mb-10">Scale your vibe.</h2>
-          <p class="text-black/40 text-xl md:text-2xl mb-16 max-w-[700px] mx-auto leading-relaxed">Join 500+ founders receiving weekly production-grade engineering deep dives for the Replit economy.</p>
+          <p class="text-black/40 text-xl md:text-2xl mb-16 max-w-[700px] mx-auto leading-relaxed">Join founders receiving weekly production-grade engineering deep dives for the Replit economy.</p>
           <div class="flex flex-col md:flex-row justify-center items-stretch gap-4 max-w-[500px] mx-auto">
              <input type="email" placeholder="Enter your email" class="px-8 py-5 bg-black/[0.03] border border-black/10 rounded-3xl text-[#0D1B15] flex-1 outline-none focus:border-[#D1FC71] transition-colors font-medium text-lg" />
              <button class="px-10 py-5 bg-[#0D1B15] text-white rounded-3xl font-bold text-lg hover:scale-[0.97] transition-transform">Subscribe</button>
@@ -113,7 +116,3 @@ const posts = [
     <Footer />
   </main>
 </Layout>
-
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
-</style>

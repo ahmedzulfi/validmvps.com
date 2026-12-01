@@ -1,0 +1,176 @@
+---
+const angles = [
+  {
+    label: "Security",
+    date: "Jun 24, 2026",
+    title: "A technical security framework for vibe-coded applications",
+    href: "/blog/technical-security-framework-vibe-coding/",
+    image: "/images/blog/technical-security-framework-vibe-coding-card-800.webp",
+  },
+  {
+    label: "Funding",
+    date: "Jun 4, 2026",
+    title: "NTDP MVPLab: how to qualify and apply",
+    href: "/blog/how-to-qualify-ntdp-mvplab-grant/",
+    image: "/images/blog/team-meeting.webp",
+  },
+  {
+    label: "Lovable export",
+    date: "Apr 25, 2026",
+    title: "How to export Lovable code to GitHub and deploy to production",
+    href: "/blog/export-lovable-to-github-production/",
+    image: "/images/blog/developer-laptop.webp",
+  },
+];
+---
+
+<section id="insights" class="site-section bg-black py-20 md:py-28 border-t border-[#2F3126]/50">
+  <div class="site-container">
+    <h2 class="insight-heading text-[#F3FFC9] text-[32px] sm:text-[44px] md:text-[52px] font-normal tracking-[-0.02em] leading-tight mb-8 md:mb-10">
+      Recent founder resources
+    </h2>
+    
+    <div class="insight-grid grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+      {angles.map((item) => (
+        <a href={item.href} class="insight-card no-underline group flex flex-col justify-between p-4 sm:p-5 bg-[#161a18] rounded-[24px] border border-[#2F3126]/60 hover:border-[#F3FFC9]/40 transition-all duration-300">
+          <div>
+            <div class="rounded-[18px] overflow-hidden mb-4 aspect-[16/10] bg-black/40">
+              <img
+                src={item.image}
+                alt={item.title}
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <div class="insight-meta flex items-center gap-3 mb-3">
+              <span class="px-3 py-1 rounded-full bg-[#2f3126] text-[#E0E3E0] text-[12px] font-normal">
+                {item.label}
+              </span>
+              <time class="text-[#BBC1A7] text-[13px]">{item.date}</time>
+            </div>
+            <h3 class="text-[#F3FFC9] text-[18px] sm:text-[20px] font-normal leading-snug m-0 group-hover:text-white transition-colors">
+              {item.title}
+            </h3>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <div class="insight-bar mt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 px-7 py-5 bg-[#161a18] rounded-[20px] md:rounded-full border border-[#2F3126]/60">
+      <p class="text-[#BBC1A7] text-[14px] m-0">
+        Read practical notes on MVP delivery, stack decisions, and scaling beyond no-code.
+      </p>
+      <a href="/blog/" class="text-[#F3FFC9] hover:text-white text-[14px] font-medium tracking-tight flex items-center gap-2 shrink-0 no-underline transition-colors">
+        <span>↳</span> Explore all blogs
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .insight-heading {
+    margin: 0 0 28px;
+    font-size: clamp(28px, 3.6vw, 48px);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: #f3ffc9;
+  }
+
+  #insights .insight-heading {
+    color: #f3ffc9 !important;
+    font-weight: 600 !important;
+  }
+
+  .insight-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .insight-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+    background: #161a18;
+    border-radius: 24px;
+    color: #f3ffc9;
+  }
+
+  .insight-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 18px;
+    display: block;
+  }
+
+  .insight-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .insight-meta span {
+    padding: 5px 10px;
+    border-radius: 100px;
+    background: #2f3126;
+    color: #e0e3e0;
+    font-size: 12px;
+  }
+
+  .insight-meta time {
+    color: #bbc1a7;
+    font-size: 13px;
+  }
+
+  .insight-card h3 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.25;
+    color: #f3ffc9;
+  }
+
+  .insight-bar {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 22px 24px;
+    background: #161a18;
+    border-radius: 100px;
+  }
+
+  .insight-bar p {
+    margin: 0;
+    color: #bbc1a7;
+    font-size: 14px;
+  }
+
+  .insight-bar a {
+    color: #f3ffc9;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  @media (min-width: 800px) {
+    .insight-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .insight-bar {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 28px;
+    }
+  }
+
+  @media (max-width: 799px) {
+    .insight-bar {
+      border-radius: 24px;
+    }
+  }
+</style>

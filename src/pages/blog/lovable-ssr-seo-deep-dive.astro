@@ -1,0 +1,153 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import BlogDetailsHero from "../../components/BlogDetailsHero.astro";
+import BlogProse from "../../components/BlogProse.astro";
+import RelatedPosts from "../../components/RelatedPosts.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import Footer from "../../components/Footer.astro";
+
+const post = {
+  id: "lovable-ssr-seo-deep-dive",
+  data: {
+    title: "Lovable Native SSR: How Server-Side Rendering Makes Your App SEO-Ready",
+    excerpt: "Deep dive into Lovable's native SSR: how it works, why it beats client-rendered React for SEO, and how to verify your published app is serving real HTML to Google.",
+    publishDate: "2026-05-16",
+    image: "/images/blog/security.jpg",
+    author: {
+      name: "Ahmed Zulfiqar",
+      image: "/images/avatar-ahmed.jpg",
+    },
+  },
+};
+---
+
+<Layout
+  title="Lovable SSR: How It Makes Your App SEO-Ready | ValidMVPs"
+  description="How Lovable's native SSR works, why it beats client-rendered React for SEO, and how to verify your published app serves real HTML to Google."
+  ogType="article"
+  datePublished={post.data.publishDate}
+  dateModified={post.data.publishDate}
+>
+  <script type="application/ld+json" slot="head" set:html={`{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Lovable Native SSR: How Server-Side Rendering Makes Your App SEO-Ready",
+  "image": "https://www.validmvps.studio/images/blog/security.jpg",
+  "author": { "@type": "Person", "@id": "https://www.validmvps.studio/about-founder/#person", "name": "Ahmed Zulfiqar", "url": "https://www.validmvps.studio/author/ahmed-zulfiqar/" },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://www.validmvps.studio/#organization",
+    "name": "ValidMVPs",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.validmvps.studio/images/LOGO.png"
+    }
+  },
+  "datePublished": "2026-05-16",
+  "dateModified": "2026-05-16",
+  "description": "Deep dive into Lovable's native SSR: how it works, why it beats client-rendered React for SEO, and how to verify your published app is serving real HTML to Google."
+}`} />
+
+  <div class="flex flex-col min-h-screen bg-black text-[#E0E3E0]">
+    <Navbar />
+
+    <BlogDetailsHero
+      title={post.data.title}
+      excerpt={post.data.excerpt}
+      authorName={post.data.author.name}
+      authorImage={post.data.author.image}
+      publishDate={new Date(post.data.publishDate).toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      })}
+      featuredImage={post.data.image}
+    />
+
+    <BlogProse>
+      <div slot="summary" class="bg-[var(--color-spring-green-8)]/5 border-l-4 border-[var(--color-spring-green-8)] p-8 rounded-r-2xl mb-12">
+        <h2 class="text-xl font-bold mb-2">Executive Summary</h2>
+        <p class="text-lg leading-relaxed opacity-80 italic">
+          Lovable's 2026 template ships with native Server-Side Rendering on Cloudflare Workers. Every page is rendered to HTML before reaching the browser, which means Google, ChatGPT, and Perplexity see your content instantly   no JavaScript execution required. This single change is the difference between "published but invisible" and "ranking in week one."
+        </p>
+      </div>
+
+      <div class="flex flex-col items-center gap-10 md:gap-20 w-full mx-auto text-[#BBC1A7]">
+        <div class="w-full">
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-8">
+            Why SSR Matters in 2026
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            A decade ago, single-page React apps were fine for SEO because Google could render JavaScript. In 2026, the rendering budget per page is smaller, AI crawlers (ChatGPT, Claude, Perplexity) often don't execute JS at all, and Core Web Vitals weight first contentful paint heavily. Client-rendered apps lose on every axis.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            How Lovable's SSR Works Under the Hood
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            Lovable's template uses TanStack Start with a Vite plugin that emits a server entry. When a request hits your published URL, Cloudflare Workers run your route's loader, render the React tree to an HTML string, inject metadata from the route's head() function, and return a fully-formed HTML document. The client then hydrates for interactivity.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            What This Means for Your head() Function
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            Per-route metadata is no longer optional polish   it's the primary SEO surface. Every route file should export a head() with a unique title, description, og:title, og:description, og:url, and a canonical link. Generic site-wide meta in __root.tsx is for fallbacks only; leaf routes must override.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            Verifying SSR Is Actually Working
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            Open your published URL, view source (not "inspect"), and search for your H1 text. If it's in the raw HTML, SSR is working. If you only see &lt;div id="root"&gt;&lt;/div&gt;, something is misconfigured   most often a route component that imports a browser-only module at module scope.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            Common SSR Crashes and How to Fix Them
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            "window is not defined" during build: move browser-only imports inside useEffect or a client-only function. "Document is not defined": same fix. "Cannot read properties of undefined" during prerender: a loader is reading data that doesn't exist at build time   guard with a fallback or skip prerendering for that route.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            Loaders, Server Functions, and SSR Data
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            Use route loaders for data the page needs before paint. Use createServerFn (with the right middleware) for data the user fetches after paint. Never put an auth-protected server function in a public route's loader   prerender has no session and the build will fail.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            SSR + AI Search Engines
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            ChatGPT and Perplexity treat your published HTML as the source of truth. Real H1s, descriptive meta tags, semantic &lt;article&gt; and &lt;section&gt; wrappers, and JSON-LD schema make your content far more likely to be cited as an answer source. SSR is the prerequisite   none of this works without it.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            Checklist Before You Publish
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            View-source shows real content, every route has a unique title and meta description, canonical links point to your production domain, JSON-LD validates in Google's Rich Results Test, and a sitemap.xml lists every public route. Hit publish only when all five pass.
+          </p>
+
+          <div class="my-16 p-10 bg-[#2F3126] rounded-[40px] text-[#BBC1A7]">
+            <h3 class="font-normal font-medium text-4xl mb-6">Ready to Ship?</h3>
+            <p class="text-xl mb-8 opacity-80">
+              Want a 1-hour SEO audit of your Lovable app? We'll tell you exactly what to fix before you market.
+            </p>
+            <a href="/contact/" class="inline-block px-8 py-4 bg-[#0D1B15] text-[#D1FC71] rounded-full font-bold hover:scale-105 transition-transform">
+              Book a Call
+            </a>
+          </div>
+        </div>
+      </div>
+    </BlogProse>
+
+    <RelatedPosts currentSlug={post.id} />
+
+    <CtaBand />
+    <Footer />
+  </div>
+</Layout>

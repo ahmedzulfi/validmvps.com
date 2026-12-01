@@ -1,0 +1,57 @@
+---
+import ServiceDetailTemplate from "../../components/ServiceDetailTemplate.astro";
+
+const details = [
+  "We are a premier SaaS Development Company in India, coordinating high-performance offshore engineering for startups and scale-ups globally. We build secure, multi-tenant subscription software in 4 to 8 weeks, helping you minimize time-to-market.",
+  "Offshore SaaS engineering requires strict quality assurance and standardized code patterns. Our experienced developers configure robust backend architectures including PostgreSQL tenant separation, Stripe billing pipelines, and Sentry logging.",
+  "At ValidMVPs, we guarantee 100% intellectual property transfer and repository ownership from day one. By using standardized Next.js and PostgreSQL stacks, we ensure your codebase remains portable and ready for institutional investor audits."
+];
+
+const benefits = [
+  "High-Performance Global Delivery",
+  "Automated Stripe Subscriptions",
+  "Granular User Access Control",
+  "100% Repository & IP Transfer"
+];
+
+const specs = [
+  { label: "Core Technologies", value: "Next.js, React, TypeScript, Prisma, PostgreSQL" },
+  { label: "Cloud Platforms", value: "AWS Middle East/India or Vercel Edge hosting" },
+  { label: "Compliance & Safety", value: "Global IP Compliance, HTTPS/SSL" },
+  { label: "Build Timelines", value: "4 to 8 Weeks Interactive Sprints" }
+];
+
+const saasIndiaSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does ValidMVPs coordinate SaaS development offshore?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We operate in highly structured, weekly agile sprints, utilizing GitHub repository handovers and Slack communications to keep founders completely updated."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do we own the full intellectual property?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, ValidMVPs guarantees 100% code, design, and intellectual property ownership transfer from the start of development."
+      }
+    }
+  ]
+});
+---
+
+<ServiceDetailTemplate
+  robots="noindex, follow"
+  title="SaaS Development Company in India"
+  description="Premium SaaS development company in India. Custom multi-tenant subscription platforms built in 4 to 8 weeks with complete repository transfer."
+  heroImage="/images/blog/office-work.webp"
+  details={details}
+  benefits={benefits}
+  specs={specs}
+  customSchema={saasIndiaSchema}
+/>

@@ -1,0 +1,434 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import Footer from "../../components/Footer.astro";
+
+const services = [
+  {
+    title: "SaaS Architecture & Design",
+    desc: "Multi-tenant architecture, role-based access control (RBAC), subscription billing design, and API-first architecture. Built for scale from day one — not refactored later."
+  },
+  {
+    title: "Full-Stack SaaS Development",
+    desc: "End-to-end SaaS product development with React/Next.js frontend, Supabase/PostgreSQL backend, Stripe billing, and production deployment. From idea to paying customers."
+  },
+  {
+    title: "Subscription Billing Integration",
+    desc: "Stripe Billing, Paddle, or local payment gateways. Subscription tiers, usage-based billing, invoicing, dunning, and revenue analytics configured and tested."
+  },
+  {
+    title: "Multi-Tenant Architecture",
+    desc: "Tenant isolation, data segregation, per-tenant configuration, and resource limits. Your SaaS handles 10 or 10,000 tenants on the same codebase."
+  },
+  {
+    title: "Arabic & English SaaS",
+    desc: "Bilingual SaaS platforms with Arabic RTL support, localized onboarding, and culturally appropriate UX for Qatar and GCC markets."
+  },
+  {
+    title: "Post-Launch Growth Sprints",
+    desc: "Weekly iteration sprints based on user data. Feature development, performance optimization, and scaling support to reach product-market fit."
+  }
+];
+
+const industries = [
+  {
+    title: "Fintech SaaS",
+    desc: "QFC-compliant fintech platforms: payment processing, lending dashboards, portfolio management, and compliance tools. Built with QCB and PDPL requirements from day one."
+  },
+  {
+    title: "Healthcare SaaS",
+    desc: "Patient management, telemedicine platforms, appointment scheduling, and health records systems. Arabic-first design with healthcare data protection compliance."
+  },
+  {
+    title: "EdTech SaaS",
+    desc: "Learning management systems, student portals, course delivery platforms, and assessment tools. Built for Qatar's schools, universities, and corporate training."
+  },
+  {
+    title: "PropTech SaaS",
+    desc: "Real estate platforms, property management, tenant portals, and listing marketplaces. Built for Qatar's real estate market with Arabic support."
+  },
+  {
+    title: "Logistics SaaS",
+    desc: "Delivery management, fleet tracking, warehouse management, and supply chain platforms. Optimized for Qatar's logistics and transportation sector."
+  },
+  {
+    title: "Enterprise SaaS",
+    desc: "Internal tools, CRM systems, project management platforms, and business intelligence dashboards. Built for enterprises operating in Qatar and the GCC."
+  }
+];
+
+const approach = [
+  {
+    title: "Product Discovery",
+    desc: "Define your SaaS business model, pricing tiers, target audience, and core features. We map the product roadmap before writing a single line of code."
+  },
+  {
+    title: "Architecture Design",
+    desc: "Multi-tenant architecture, database schema, API design, authentication flow, and billing integration planned in detail. Architecture decisions that scale."
+  },
+  {
+    title: "Rapid Prototyping",
+    desc: "Interactive prototypes built with Lovable. Test UX with real users, gather feedback, and validate before committing to full development."
+  },
+  {
+    title: "SaaS Development",
+    desc: "Weekly sprints delivering working features. Auth, billing, dashboards, admin panels — built incrementally with staging URLs for real-time visibility."
+  },
+  {
+    title: "Launch Preparation",
+    desc: "Security audit, performance testing, Arabic RTL implementation, payment gateway testing, monitoring setup, and documentation."
+  },
+  {
+    title: "Growth & Scale",
+    desc: "Go live, collect user data, iterate weekly. Scale infrastructure as your tenant base grows. From 10 to 10,000 tenants."
+  }
+];
+
+const faqs = [
+  {
+    q: "How much does SaaS development cost in Qatar?",
+    a: "SaaS development in Qatar ranges from $15,000-50,000 depending on complexity. Simple SaaS products with standard features (auth, billing, dashboard) start at $15,000. Complex multi-tenant platforms with custom integrations range from $30,000-50,000. AI-accelerated development with Lovable reduces costs by 40-60%."
+  },
+  {
+    q: "How long does it take to build a SaaS product?",
+    a: "Most SaaS products launch in 4-8 weeks. Simple SaaS with standard features: 4-5 weeks. Medium complexity (multi-tenant, billing, integrations): 6-8 weeks. Complex enterprise SaaS: 8-12 weeks. We use weekly sprints with staging URLs for real-time progress visibility."
+  },
+  {
+    q: "What tech stack do you use for SaaS development?",
+    a: "We use Next.js or React for frontend, Supabase or PostgreSQL for backend, Stripe for billing, and Vercel or AWS for hosting. This stack is proven for SaaS: scalable, secure, and cost-effective. We choose the specific stack based on your requirements."
+  },
+  {
+    q: "Do you handle QFC compliance for fintech SaaS?",
+    yes: "Yes. We build fintech SaaS platforms with QFC sandbox requirements, Law No. 13/2016 (PDPL) data protection, and QCB regulatory compliance. Compliance is architected in from the database schema — not bolted on later."
+  },
+  {
+    q: "Can you build a SaaS with Arabic support?",
+    a: "Yes. We build bilingual SaaS platforms with Arabic RTL support, Arabic typography, and culturally appropriate UX. Arabic-first design is standard for our Qatar clients — not an afterthought or translation layer."
+  },
+  {
+    q: "Do you provide post-launch support?",
+    a: "Yes. We offer weekly iteration sprints, performance optimization, feature development, and scaling support. Most SaaS clients continue with ongoing development sprints to reach product-market fit and scale."
+  },
+  {
+    q: "Can you migrate my existing app to a SaaS model?",
+    yes: "Yes. We migrate existing applications to multi-tenant SaaS architecture. This includes database restructuring, subscription billing integration, tenant isolation, and deployment. Typical migration: 4-8 weeks depending on complexity."
+  }
+];
+
+const servicesSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "SaaS Development Agency in Qatar",
+  "description": "Full-stack SaaS development for Qatar startups and enterprises. Multi-tenant architecture, subscription billing, Arabic support, and QFC compliance.",
+  "provider": {
+    "@type": "Organization",
+    "name": "ValidMVPs Development Studio",
+    "url": "https://www.validmvps.studio"
+  },
+  "serviceType": "SaaS Development",
+  "areaServed": "Qatar"
+});
+
+const faqSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map(item => ({
+    "@type": "Question",
+    "name": item.q,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": item.a
+    }
+  }))
+});
+---
+
+<Layout
+  title="SaaS Development Agency in Qatar | Full-Stack SaaS | ValidMVPs"
+  description="Qatar's leading SaaS development agency. Multi-tenant architecture, subscription billing, Arabic support, and QFC compliance. Launch your SaaS in 4-8 weeks."
+>
+  <script type="application/ld+json" slot="head" set:html={servicesSchema} />
+  <script type="application/ld+json" slot="head" set:html={faqSchema} />
+
+  <div class="flex flex-col min-h-screen bg-[#F6F7FF]">
+    <Navbar />
+    <div id="main-content" class="sr-only">Main Content Starts Here</div>
+
+    <!-- Hero -->
+    <section class="w-full bg-[#0D1B15] text-white pt-32 md:pt-[180px] pb-16 md:pb-24 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-[0.03] pointer-events-none premium-noise"></div>
+      <div class="w-full max-w-[1540px] px-6 md:px-[50px] mx-auto flex flex-col items-center text-center relative z-10">
+        <div class="flex items-center gap-2 mb-6 reveal-on-scroll">
+          <div class="w-2 h-2 bg-[#D1FC71] rounded-full"></div>
+          <span class="font-jost text-[#D1FC71] text-sm uppercase tracking-widest font-medium">SaaS Development</span>
+        </div>
+        
+        <h1 class="m-0 font-bricolage text-5xl md:text-[80px] lg:text-[96px] font-semibold leading-none mb-8 tracking-tight max-w-[1100px] reveal-on-scroll stagger-1">
+          SaaS Development Agency in Qatar
+        </h1>
+        
+        <p class="m-0 font-inter text-lg md:text-xl text-white/80 leading-relaxed max-w-[850px] mb-12 reveal-on-scroll stagger-2">
+          We build full-stack SaaS products for Qatar startups and enterprises. Multi-tenant architecture, subscription billing, Arabic support, and QFC compliance — launched in 4-8 weeks.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4 reveal-on-scroll stagger-3">
+          <a href="#quote-form" class="btn-premium-morph btn-green-bg px-8 py-4 bg-[#D1FC71] text-[#0D1B15] rounded-[60px] font-inter text-base font-bold text-center no-underline transition-all hover:scale-[0.98]">
+            Get a Free SaaS Quote
+          </a>
+          <a href="/blog/saas-app-development-cost/" class="px-8 py-4 border border-white/20 text-white rounded-[60px] font-inter text-base font-medium text-center no-underline transition-all hover:bg-white/5">
+            Read Our Pricing Guide
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Bar -->
+    <section class="w-full bg-white py-8 border-b border-black/5">
+      <div class="w-full max-w-[1540px] px-6 md:px-[50px] mx-auto flex flex-wrap justify-center gap-8 md:gap-16 reveal-on-scroll">
+        <div class="text-center">
+          <span class="font-bricolage text-3xl font-bold text-[#0D1B15] block">14</span>
+          <span class="font-inter text-xs text-black/50 uppercase tracking-wider">Products Shipped</span>
+        </div>
+        <div class="text-center">
+          <span class="font-bricolage text-3xl font-bold text-[#0D1B15] block">4-8</span>
+          <span class="font-inter text-xs text-black/50 uppercase tracking-wider">Weeks to Launch</span>
+        </div>
+        <div class="text-center">
+          <span class="font-bricolage text-3xl font-bold text-[#0D1B15] block">Fixed</span>
+          <span class="font-inter text-xs text-black/50 uppercase tracking-wider">Quote After Scoping</span>
+        </div>
+        <div class="text-center">
+          <span class="font-bricolage text-3xl font-bold text-[#0D1B15] block">100%</span>
+          <span class="font-inter text-xs text-black/50 uppercase tracking-wider">Code Ownership</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section class="w-full bg-white py-16 md:py-28">
+      <div class="w-full max-w-[1540px] px-6 md:px-[50px] mx-auto flex flex-col gap-16">
+        <div class="w-full max-w-[800px] flex flex-col gap-4 reveal-on-scroll">
+          <div class="flex items-center gap-2">
+            <div class="w-1.5 h-1.5 bg-[#0D1B15] rounded-full"></div>
+            <span class="font-jost text-[#0D1B15] text-sm uppercase tracking-wider font-semibold">What We Build</span>
+          </div>
+          <h2 class="m-0 font-bricolage text-4xl md:text-5xl lg:text-[56px] font-medium text-[#0D1B15] tracking-tight">
+            SaaS Development Services for Qatar
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+          {services.map((sol, idx) => (
+            <div class={`p-8 bg-[#F6F7FF] rounded-[24px] border border-black/5 hover-lift reveal-on-scroll stagger-${(idx % 3) + 1}`}>
+              <h4 class="m-0 font-bricolage text-xl font-medium text-[#0D1B15] mb-3">{sol.title}</h4>
+              <p class="m-0 font-inter text-sm text-black/60 leading-relaxed">{sol.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Industries -->
+    <section class="w-full bg-[#F6F7FF] py-16 md:py-28">
+      <div class="w-full max-w-[1540px] px-6 md:px-[50px] mx-auto flex flex-col gap-16">
+        <div class="w-full max-w-[700px] flex flex-col gap-4 reveal-on-scroll">
+          <div class="flex items-center gap-2">
+            <div class="w-1.5 h-1.5 bg-[#0D1B15] rounded-full"></div>
+            <span class="font-jost text-[#0D1B15] text-sm uppercase tracking-wider font-semibold">Industries</span>
+          </div>
+          <h2 class="m-0 font-bricolage text-4xl md:text-5xl lg:text-[56px] font-medium text-[#0D1B15] tracking-tight">
+            SaaS Solutions Across Qatar's Industries
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+          {industries.map((ind, idx) => (
+            <div class={`p-8 bg-white rounded-[24px] border border-black/5 hover-lift reveal-on-scroll stagger-${(idx % 3) + 1}`}>
+              <h4 class="m-0 font-bricolage text-xl font-medium text-[#0D1B15] mb-3">{ind.title}</h4>
+              <p class="m-0 font-inter text-sm text-black/60 leading-relaxed">{ind.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section class="w-full bg-[#0D1B15] text-white py-16 md:py-28 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-[0.03] pointer-events-none premium-noise"></div>
+      <div class="w-full max-w-[1540px] px-6 md:px-[50px] mx-auto flex flex-col gap-16 relative z-10">
+        
+        <div class="w-full flex flex-col gap-4 reveal-on-scroll">
+          <span class="font-jost text-xs uppercase tracking-widest text-[#D1FC71] font-bold">Process</span>
+          <h2 class="m-0 font-bricolage text-4xl md:text-5xl lg:text-[56px] font-medium tracking-tight">
+            How We Build SaaS Products
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {approach.map((ap, idx) => (
+            <div class={`p-8 bg-white/5 border border-white/10 rounded-[24px] reveal-on-scroll stagger-${(idx % 3) + 1}`}>
+              <span class="font-bricolage text-3xl font-bold text-[#D1FC71]">0{idx + 1}</span>
+              <h4 class="m-0 font-bricolage text-xl font-medium mt-4 mb-2">{ap.title}</h4>
+              <p class="m-0 font-inter text-sm text-white/60 leading-relaxed">{ap.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQs -->
+    <section class="w-full bg-[#F6F7FF] py-16 md:py-28">
+      <div class="w-full max-w-[1540px] px-6 md:px-[50px] mx-auto flex flex-col gap-16">
+        <div class="w-full max-w-[700px] flex flex-col gap-4 reveal-on-scroll">
+          <div class="flex items-center gap-2">
+            <div class="w-1.5 h-1.5 bg-[#0D1B15] rounded-full"></div>
+            <span class="font-jost text-[#0D1B15] text-sm uppercase tracking-wider font-semibold">FAQ</span>
+          </div>
+          <h2 class="m-0 font-bricolage text-4xl md:text-5xl lg:text-[56px] font-medium text-[#0D1B15] tracking-tight">
+            SaaS Development Questions
+          </h2>
+        </div>
+
+        <div class="w-full max-w-[1000px] mx-auto flex flex-col gap-4">
+          {faqs.map((faq, idx) => (
+            <details class="group bg-white border border-black/5 rounded-[16px] p-6 hover-lift transition-all reveal-on-scroll">
+              <summary class="flex justify-between items-center font-bricolage text-lg md:text-xl font-medium text-[#0D1B15] list-none cursor-pointer outline-none select-none">
+                <span>{faq.q}</span>
+                <span class="w-8 h-8 rounded-full bg-[#D1FC71] text-[#0D1B15] flex items-center justify-center transition-transform group-open:rotate-180">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+                </span>
+              </summary>
+              <p class="m-0 font-inter text-base text-black/70 leading-relaxed mt-4 pt-4 border-t border-black/5">
+                {faq.a}
+              </p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="quote-form" class="w-full bg-[#0D1B15] text-white py-16 md:py-28 relative overflow-hidden scroll-mt-20">
+      <div class="absolute inset-0 opacity-[0.03] pointer-events-none premium-noise"></div>
+      <div class="w-full max-w-[1540px] px-6 md:px-[50px] mx-auto relative z-10">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
+          
+          <div class="lg:col-span-5 flex flex-col justify-between gap-12 reveal-on-scroll">
+            <div class="flex flex-col gap-6">
+              <div class="flex items-center gap-2">
+                <div class="w-1.5 h-1.5 bg-[#D1FC71] rounded-full"></div>
+                <span class="font-jost text-[#D1FC71] text-xs uppercase tracking-wider font-semibold">Build Your SaaS</span>
+              </div>
+              <h2 class="m-0 font-bricolage text-4xl md:text-5xl lg:text-[56px] font-semibold leading-tight tracking-tight">
+                Launch Your SaaS in Qatar in 4-8 Weeks
+              </h2>
+              <p class="m-0 font-inter text-base text-white/70 leading-relaxed">
+                Book a free consultation. We'll map your SaaS business model, recommend the right architecture, and give you a fixed-price quote — before you commit.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-6">
+              <h4 class="m-0 font-bricolage text-lg font-medium text-[#D1FC71]">What You Get Free:</h4>
+              <ul class="m-0 p-0 list-none flex flex-col gap-4 text-sm text-white/75 font-inter">
+                <li>
+                  <strong>SaaS business model analysis</strong> — Pricing tiers, revenue model, market positioning
+                </li>
+                <li>
+                  <strong>Technical architecture recommendation</strong> — Multi-tenant strategy, tech stack, deployment
+                </li>
+                <li>
+                  <strong>Fixed-price quote with timeline</strong> — No surprises, no hidden fees
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-white text-black p-8 md:p-12 rounded-[32px] shadow-lg reveal-on-scroll stagger-1">
+            <h3 class="m-0 font-bricolage text-2xl md:text-3xl font-medium text-[#0D1B15] mb-8">
+              Start Your SaaS Project
+            </h3>
+
+            <form class="flex flex-col gap-6" onsubmit="event.preventDefault(); alert('Thank you! We will get in touch within 24 hours.');">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="flex flex-col gap-2">
+                  <label for="firstName" class="font-inter text-xs font-semibold uppercase tracking-wider text-black/50">First Name*</label>
+                  <input type="text" id="firstName" placeholder="Your First Name" required class="w-full px-5 py-4 bg-[#F6F7FF] border border-black/5 rounded-[16px] font-inter text-sm text-black placeholder-black/30 focus:outline-none focus:ring-2 focus:ring-[#D1FC71] focus:border-transparent transition-all" />
+                </div>
+                <div class="flex flex-col gap-2">
+                  <label for="lastName" class="font-inter text-xs font-semibold uppercase tracking-wider text-black/50">Last Name*</label>
+                  <input type="text" id="lastName" placeholder="Your Last Name" required class="w-full px-5 py-4 bg-[#F6F7FF] border border-black/5 rounded-[16px] font-inter text-sm text-black placeholder-black/30 focus:outline-none focus:ring-2 focus:ring-[#D1FC71] focus:border-transparent transition-all" />
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-2">
+                <label for="email" class="font-inter text-xs font-semibold uppercase tracking-wider text-black/50">Email*</label>
+                <input type="email" id="email" placeholder="yourname@gmail.com" required class="w-full px-5 py-4 bg-[#F6F7FF] border border-black/5 rounded-[16px] font-inter text-sm text-black placeholder-black/30 focus:outline-none focus:ring-2 focus:ring-[#D1FC71] focus:border-transparent transition-all" />
+              </div>
+
+              <div class="flex flex-col gap-2">
+                <label for="serviceType" class="font-inter text-xs font-semibold uppercase tracking-wider text-black/50">Service Needed*</label>
+                <select id="serviceType" required class="w-full px-5 py-4 bg-[#F6F7FF] border border-black/5 rounded-[16px] font-inter text-sm text-black focus:outline-none focus:ring-2 focus:ring-[#D1FC71] focus:border-transparent transition-all appearance-none cursor-pointer">
+                  <option value="saas-development" selected>SaaS Development (Qatar)</option>
+                  <option value="mvp-development">MVP Development</option>
+                  <option value="lovable-export">Lovable to Production Export</option>
+                  <option value="lovable-mobile">Lovable to Mobile App</option>
+                  <option value="consulting">SaaS Consulting & Strategy</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-2">
+                <label for="description" class="font-inter text-xs font-semibold uppercase tracking-wider text-black/50">Tell Us About Your SaaS Idea*</label>
+                <textarea id="description" rows="4" placeholder="What problem does your SaaS solve? Who are your customers? What's your timeline?" required class="w-full px-5 py-4 bg-[#F6F7FF] border border-black/5 rounded-[16px] font-inter text-sm text-black placeholder-black/30 focus:outline-none focus:ring-2 focus:ring-[#D1FC71] focus:border-transparent transition-all resize-none"></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-4 bg-[#0D1B15] text-[#D1FC71] rounded-[60px] font-inter text-base font-bold text-center border-none transition-all hover:bg-black cursor-pointer hover:scale-[0.98] mt-2">
+                Get My Free SaaS Quote
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <Footer />
+  </div>
+</Layout>
+
+<style>
+  .reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s cubic-bezier(0.2, 0, 0, 1);
+  }
+  .reveal-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .stagger-1 { transition-delay: 0.1s; }
+  .stagger-2 { transition-delay: 0.2s; }
+  .stagger-3 { transition-delay: 0.3s; }
+  .hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  }
+</style>
+
+<script>
+  function initScrollReveal() {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+  }
+  initScrollReveal();
+  document.addEventListener('astro:after-swap', initScrollReveal);
+</script>

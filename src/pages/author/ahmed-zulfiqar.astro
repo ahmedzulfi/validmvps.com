@@ -7,13 +7,13 @@ import Footer from "../../components/Footer.astro";
 const author = {
   name: "Ahmed Zulfiqar",
   title: "Founder & Lead Architect at ValidMVPs",
-  bio: "Ahmed Zulfiqar is a software architect and entrepreneur with over 10 years of experience in rapid product development. Having launched 50+ MVPs across fintech, SaaS, and AI sectors, he specialized in bridging the gap between raw ideas and production-grade execution.",
+  bio: "Ahmed Zulfiqar is the founder of ValidMVPs, a studio that turns ideas and Lovable or Replit prototypes into production software founders own. He has shipped 14 products across fintech, SaaS, events, and AI, and focuses on bridging the gap between raw ideas and production-grade execution.",
   experience: [
-    "Launched 50+ startups to market.",
+    "Shipped 14 production products for real operators.",
     "Specialist in MERN stack and Agentic AI workflows.",
     "Technical consultant for seed-stage startups.",
   ],
-  image: "https://images.pexels.com/photos/1181671/pexels-photo-1181671.jpeg",
+  image: "/images/avatar-ahmed.jpg",
 };
 ---
 
@@ -24,16 +24,21 @@ const author = {
   <script type="application/ld+json" slot="head">
     {
       "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Ahmed Zulfiqar",
-      "url": "https://validmvps.vercel.app/author/ahmed-zulfiqar",
-      "image": "https://images.pexels.com/photos/1181671/pexels-photo-1181671.jpeg",
-      "jobTitle": "Lead Architect",
-      "worksFor": {
-        "@type": "Organization",
-        "name": "ValidMVPs"
-      },
-      "description": "Software architect specializing in rapid MVP development and AI-native engineering."
+      "@type": "ProfilePage",
+      "url": "https://www.validmvps.studio/author/ahmed-zulfiqar/",
+      "mainEntity": {
+        "@type": "Person",
+        "@id": "https://www.validmvps.studio/about-founder/#person",
+        "name": "Ahmed Zulfiqar",
+        "url": "https://www.validmvps.studio/author/ahmed-zulfiqar/",
+        "image": "https://www.validmvps.studio/images/avatar-ahmed.jpg",
+        "jobTitle": "Founder",
+        "worksFor": { "@id": "https://www.validmvps.studio/#organization" },
+        "sameAs": [
+          "https://www.linkedin.com/in/ahmedwebdesign/",
+          "https://x.com/AhmedZulfiqr"
+        ]
+      }
     }
   </script>
 

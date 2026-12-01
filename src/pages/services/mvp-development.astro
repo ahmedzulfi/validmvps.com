@@ -1,32 +1,236 @@
 ---
-import ServiceDetailTemplate from "../../components/ServiceDetailTemplate.astro";
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import Footer from "../../components/Footer.astro";
 
-const details = [
-  "Our End-to-End MVP Development service is designed for founders who need to move from idea to market in record time. We don't just write code; we build functional, investor-ready products that solve real problems.",
-  "Every MVP we build utilizes a modern, scalable stack like MERN or PostgreSQL, ensuring that your foundation is solid from day one. We handle everything from complex authentication and user roles to intricate dashboards and real-time data flows.",
-  "With an average delivery time of 4-8 weeks, we help you reduce time-to-market, allowing you to collect early feedback and iterate based on real user behavior rather than assumptions."
+const tiers = [
+  { n: "01", t: "MVP Consultation & Validation", d: "Not sure what to build yet? We validate your idea and prioritize the features worth building first." },
+  { n: "02", t: "Single-Feature MVP", d: "Test one core concept fast and affordably before committing to a full build." },
+  { n: "03", t: "Clickable Prototype", d: "A live, testable interactive prototype you can put in front of users or investors before full development." },
+  { n: "04", t: "Pilot MVP", d: "Launch fast, then iterate on what users actually use, not what you assumed they'd want." },
+  { n: "05", t: "MVP Web Development", d: "A focused web app covering your core workflow, without the overhead of a full product build." },
+  { n: "06", t: "Complete MVP Development", d: "Auth, dashboards, APIs, and real-time data flows. A full investor-ready product in 4–8 weeks.", highlight: true },
 ];
 
-const benefits = [
-  "Investor-Ready Architecture",
-  "4-8 Week Delivery Timeline",
-  "Scalable MERN Foundation",
-  "Direct Founder Collaboration"
+const steps = [
+  { n: "01", t: "Discover & Scope", d: "Define the smallest investor-ready slice: auth, data model, one core workflow, clean UI." },
+  { n: "02", t: "Architect", d: "Lock the stack (MERN or Next.js + PostgreSQL), design the schema, map integrations." },
+  { n: "03", t: "Build in weekly sprints", d: "Agile delivery, weekly demos, direct founder access. No account managers." },
+  { n: "04", t: "Launch & Handoff", d: "Deploy to Vercel, AWS, or DigitalOcean. Post-launch technical audit. You own 100% of the repo." },
 ];
 
 const specs = [
   { label: "Stack", value: "React, Node.js, MongoDB/PostgreSQL" },
   { label: "Deployment", value: "Vercel, AWS, or DigitalOcean" },
-  { label: "Methodology", value: "Agile Weekly Sprints" },
-  { label: "Support", value: "Post-Launch Technical Audit" }
+  { label: "Methodology", value: "Agile weekly sprints" },
+  { label: "Support", value: "Post-launch technical audit" },
 ];
+
+const faqs = [
+  {
+    q: "How much does MVP development cost?",
+    a: "Fixed pricing starts at $1,499 for a Lovable or Replit export, $3,999 for a full Production MVP build, and $8,999+ for custom scale and enterprise work. No retainers, no hidden costs. Scope is agreed before we start.",
+  },
+  {
+    q: "How long does it take to build an MVP?",
+    a: "4–8 weeks for a complete, investor-ready MVP, depending on complexity. Lovable or Replit exports can go live in 48 hours to 1 week.",
+  },
+  {
+    q: "What's the difference between an MVP development company and a freelancer or generic agency?",
+    a: "We scope the smallest investor-ready slice first (auth, data model, one core workflow) instead of padding weeks with unused features. You work directly with the engineers building your product, with no account-manager layer.",
+  },
+  {
+    q: "Do I own the code after my MVP is built?",
+    a: "Yes. 100% IP transfer and GitHub repo ownership from day one. Zero vendor lock-in.",
+  },
+  {
+    q: "Can you turn my existing Lovable or Replit prototype into a production MVP?",
+    a: "Yes. See our Lovable export and Replit-to-production services. We export, harden Supabase RLS, and deploy to a stack you own.",
+  },
+  {
+    q: "Do you build MVPs for founders in Qatar and Saudi Arabia?",
+    a: "Yes. We ship MVPs for Doha and Riyadh founders with Arabic RTL, QPay/NAPS, and PDPL/SAMA-aware data models built in from sprint one. See our Qatar and Saudi Arabia MVP development pages.",
+  },
+];
+
+const serviceSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "MVP Development",
+  serviceType: "MVP Development",
+  description:
+    "ValidMVPs builds investor-ready SaaS MVPs in 4–8 weeks on Next.js, Supabase, or MERN, with fixed pricing and 100% code ownership.",
+  provider: {
+    "@type": "Organization",
+    name: "ValidMVPs",
+    url: "https://www.validmvps.studio",
+  },
+  areaServed: [
+    { "@type": "Country", name: "Qatar" },
+    { "@type": "Country", name: "Saudi Arabia" },
+    { "@type": "Place", name: "Worldwide" },
+  ],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "MVP development pricing",
+    itemListElement: [
+      { name: "Starter / Blueprint", price: "1499" },
+      { name: "Production MVP", price: "3999" },
+      { name: "Scale & Enterprise", price: "8999" },
+    ].map((offer) => ({
+      "@type": "Offer",
+      name: offer.name,
+      price: offer.price,
+      priceCurrency: "USD",
+      availability: "https://schema.org/InStock",
+      url: "https://www.validmvps.studio/pricing/",
+    })),
+  },
+});
+
+const faqSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.q,
+    acceptedAnswer: { "@type": "Answer", text: faq.a },
+  })),
+});
+
+const howToSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  name: "How ValidMVPs builds an MVP",
+  description: "The ValidMVPs process for taking a startup idea to an investor-ready MVP in 4–8 weeks.",
+  totalTime: "P8W",
+  step: steps.map((step) => ({ "@type": "HowToStep", name: step.t, text: step.d })),
+});
 ---
 
-<ServiceDetailTemplate 
-  title="End-to-End MVP Development"
-  description="Turning complex startup ideas into functional, scalable products in weeks, not months."
-  heroImage="https://images.pexels.com/photos/1181244/pexels-photo-1181244.jpeg?auto=compress&cs=tinysrgb&w=1200"
-  details={details}
-  benefits={benefits}
-  specs={specs}
-/>
+<Layout
+  title="MVP Development for Startups: 4–8 Weeks | ValidMVPs"
+  description="MVP development services for startups: investor-ready SaaS MVPs in 4–8 weeks. Fixed price from $3,999 for a full build, 100% code ownership."
+>
+  <script type="application/ld+json" slot="head" set:html={serviceSchema} />
+  <script type="application/ld+json" slot="head" set:html={faqSchema} />
+  <script type="application/ld+json" slot="head" set:html={howToSchema} />
+
+  <div class="flex flex-col min-h-screen bg-black">
+    <Navbar />
+    <div id="main-content" class="sr-only">Main Content Starts Here</div>
+
+    <section class="relative w-full px-3 pt-3">
+      <div class="relative overflow-hidden rounded-[30px] bg-[#0e100f] text-white pt-32 md:pt-[160px] pb-16 md:pb-24">
+      <div class="pointer-events-none absolute inset-0" style="background: radial-gradient(ellipse at 15% 0%, rgba(243,255,201,0.1), transparent 48%), radial-gradient(ellipse at 90% 80%, rgba(47,49,38,0.55), transparent 45%);"></div>
+      <div class="relative w-full max-w-[1280px] px-5 md:px-16 mx-auto">
+        <p class="kicker mb-5">MVP development · 4–8 weeks · full build from $3,999</p>
+        <h1 class="m-0 text-[clamp(32px,5vw,68px)] font-extrabold tracking-tight max-w-[1100px] mb-6">
+          MVP Development for Startups
+        </h1>
+        <p class="m-0 font-inter text-lg md:text-xl text-white/70 max-w-[720px] leading-relaxed mb-8">
+          End-to-end MVP development services for startup founders: a scoped, investor-ready product in 4–8 weeks at a fixed price, with every line of code yours.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="/contact/?from=mvp-development" class="btn-solid">
+            Book a consultation
+          </a>
+          <a href="/pricing/" class="btn-ghost">
+            See pricing
+          </a>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section class="w-full bg-white py-16 md:py-24">
+      <div class="w-full max-w-[1440px] px-6 md:px-[50px] mx-auto grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-12 lg:gap-20">
+        <div>
+          <h2 class="m-0 font-bricolage text-3xl md:text-5xl text-[#0D1B15] mb-5">MVP development that ships</h2>
+          <p class="m-0 font-inter text-lg text-black/70 leading-relaxed mb-4">
+            Our End-to-End MVP Development service is designed for founders who need to move from idea to market in record time. We don't just write code; we build functional, investor-ready products that solve real problems.
+          </p>
+          <p class="m-0 font-inter text-lg text-black/70 leading-relaxed">
+            Every MVP we build uses a modern, scalable stack like MERN, Next.js, or PostgreSQL, so your foundation is solid from day one. See what that looks like in our <a href="/work/" class="text-[#0D1B15] font-semibold underline">case studies</a>.
+          </p>
+        </div>
+        <div class="p-6 md:p-10 rounded-[24px] bg-[#F6F7FF] border border-black/5">
+          <h2 class="m-0 font-bricolage text-2xl md:text-[28px] text-[#0D1B15] mb-6">Service specifications</h2>
+          <dl class="m-0 flex flex-col gap-5">
+            {specs.map((spec) => (
+              <div class="flex flex-col gap-1 border-b border-black/10 pb-4 last:border-0 last:pb-0">
+                <dt class="font-inter text-xs uppercase tracking-wider text-black/50">{spec.label}</dt>
+                <dd class="m-0 font-inter text-lg font-medium text-[#0D1B15]">{spec.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="w-full bg-[#F6F7FF] py-16 md:py-24">
+      <div class="w-full max-w-[1440px] px-6 md:px-[50px] mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <h2 class="m-0 font-bricolage text-3xl md:text-5xl text-[#0D1B15]">What's included in our MVP development service</h2>
+          <p class="m-0 font-inter text-black/60 max-w-[420px]">Pick the scope that matches where your idea is today.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {tiers.map((tier) => (
+            <div class={`p-6 md:p-8 rounded-[24px] bg-white border ${tier.highlight ? "border-[#0D1B15]" : "border-black/5"}`}>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <p class="m-0 font-inter text-xs font-semibold tracking-[0.16em] text-[#0D1B15] bg-[#D1FC71] inline-block px-2 py-1 rounded-full">{tier.n}</p>
+                {tier.highlight && <span class="font-inter text-xs font-semibold uppercase tracking-wider text-[#0D1B15]">Most chosen</span>}
+              </div>
+              <h3 class="m-0 font-bricolage text-2xl text-[#0D1B15] mb-2">{tier.t}</h3>
+              <p class="m-0 font-inter text-sm text-black/65 leading-relaxed">{tier.d}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="w-full bg-white py-16 md:py-24">
+      <div class="w-full max-w-[1440px] px-6 md:px-[50px] mx-auto">
+        <h2 class="m-0 font-bricolage text-3xl md:text-5xl text-[#0D1B15] mb-10">How we build your MVP</h2>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+          {steps.map((step) => (
+            <div class="p-6 rounded-[24px] bg-[#F6F7FF] border border-black/5">
+              <p class="m-0 mb-4 font-inter text-xs font-semibold tracking-[0.16em] text-[#0D1B15] bg-[#D1FC71] inline-block px-2 py-1 rounded-full">{step.n}</p>
+              <h3 class="m-0 font-bricolage text-2xl text-[#0D1B15] mb-2">{step.t}</h3>
+              <p class="m-0 font-inter text-sm text-black/65 leading-relaxed">{step.d}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="w-full bg-[#F6F7FF] py-16 md:py-24">
+      <div class="w-full max-w-[1100px] px-6 md:px-[50px] mx-auto">
+        <h2 class="m-0 font-bricolage text-3xl md:text-5xl text-[#0D1B15] mb-8">MVP development FAQ</h2>
+        <div class="flex flex-col gap-4">
+          {faqs.map((faq) => (
+            <details class="group bg-white rounded-[20px] border border-black/5 p-6">
+              <summary class="font-bricolage text-lg text-[#0D1B15] cursor-pointer list-none flex justify-between gap-4">
+                {faq.q}
+                <span class="text-[#D1FC71] group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="m-0 mt-4 font-inter text-base text-black/65 leading-relaxed">{faq.a}</p>
+            </details>
+          ))}
+        </div>
+        <p class="m-0 mt-8 font-inter text-sm text-black/50">
+          Related: <a href="/services/lovable-export/" class="text-[#0D1B15] underline">Lovable export</a> ·
+          <a href="/replit-to-production/" class="text-[#0D1B15] underline">Replit-to-production</a> ·
+          <a href="/qatar/mvp-development/" class="text-[#0D1B15] underline">Qatar MVP development</a> ·
+          <a href="/saudi-arabia/mvp-development/" class="text-[#0D1B15] underline">Saudi Arabia MVP development</a> ·
+          <a href="/work/" class="text-[#0D1B15] underline">Case studies</a> ·
+          <a href="/pricing/" class="text-[#0D1B15] underline">All pricing</a>
+        </p>
+      </div>
+    </section>
+
+    <CtaBand />
+    <Footer />
+  </div>
+</Layout>

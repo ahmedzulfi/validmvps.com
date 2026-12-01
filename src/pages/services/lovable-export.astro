@@ -1,0 +1,243 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import Footer from "../../components/Footer.astro";
+import ServiceLinks from "../../components/ServiceLinks.astro";
+import { lovableTiers } from "../../data/lovable-pricing";
+
+const faqs = [
+  {
+    q: "How much does a Lovable export cost?",
+    a: "ValidMVPs prices Lovable export from $1,499 for GitHub + Next.js + deploy. Production hardening is $2,999. A scale-ready build with extra features is $4,999.",
+  },
+  {
+    q: "How long does Lovable export take?",
+    a: "A clean export and deploy usually takes 48 hours to 1 week. Hardening with Supabase RLS, auth, and CI/CD takes 1–2 weeks. Custom features take 2–4 weeks.",
+  },
+  {
+    q: "Do I still need Lovable after export?",
+    a: "No. After export you own the GitHub repo, the Next.js app, and the hosting account. Lovable is no longer required to ship changes.",
+  },
+  {
+    q: "Can you deploy a Lovable app to Vercel or AWS?",
+    a: "Yes. ValidMVPs deploys exported Lovable apps to Vercel, AWS, or Netlify with environment variables, previews, and a production domain.",
+  },
+  {
+    q: "Do you fix Supabase RLS on Lovable apps?",
+    a: "Yes. Most Lovable prototypes ship with weak or missing Row Level Security. The Production Harden tier writes RLS policies, tests them, and locks public tables.",
+  },
+  {
+    q: "Do you export Lovable apps for Qatar and Saudi Arabia?",
+    a: "Yes. Founders in Doha and Riyadh get the same export plus Arabic RTL and regional hosting options. See the Qatar and Saudi Lovable pages.",
+  },
+];
+
+const serviceSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Lovable Export to Production",
+  serviceType: "Lovable.dev export and production hardening",
+  description:
+    "ValidMVPs exports Lovable.dev apps to GitHub, hardens AI-generated React and Supabase code, and deploys to Vercel or AWS. Pricing starts at $1,499.",
+  provider: {
+    "@type": "Organization",
+    name: "ValidMVPs",
+    url: "https://www.validmvps.studio",
+  },
+  areaServed: [
+    { "@type": "Country", name: "Qatar" },
+    { "@type": "Country", name: "Saudi Arabia" },
+    { "@type": "Country", name: "Pakistan" },
+  ],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Lovable export pricing",
+    itemListElement: lovableTiers.map((tier) => ({
+      "@type": "Offer",
+      name: tier.name,
+      description: tier.description,
+      price: tier.price.replace(",", ""),
+      priceCurrency: "USD",
+      availability: "https://schema.org/InStock",
+      url: "https://www.validmvps.studio/services/lovable-export/",
+    })),
+  },
+});
+
+const faqSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.q,
+    acceptedAnswer: { "@type": "Answer", text: faq.a },
+  })),
+});
+
+const howToSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  name: "How to export a Lovable app to production",
+  description: "ValidMVPs process for taking a Lovable.dev prototype to a self-hosted Next.js app.",
+  totalTime: "P7D",
+  step: [
+    { "@type": "HowToStep", name: "Audit", text: "Review the Lovable project, Supabase schema, auth, and third-party keys." },
+    { "@type": "HowToStep", name: "Export", text: "Move the code to GitHub as a Next.js app the founder owns." },
+    { "@type": "HowToStep", name: "Harden", text: "Add RLS, env hygiene, CI/CD, and a production deploy on Vercel or AWS." },
+    { "@type": "HowToStep", name: "Hand off", text: "Deliver a README, credentials map, and a walkthrough call." },
+  ],
+});
+---
+
+<Layout
+  title="Lovable Export to Production from $1,499 | ValidMVPs"
+  description="Export your Lovable.dev app to GitHub, harden the AI-generated code, and deploy to Vercel or AWS. Clear pricing from $1,499. 48 hours to 1 week for a clean export."
+>
+  <script type="application/ld+json" slot="head" set:html={serviceSchema} />
+  <script type="application/ld+json" slot="head" set:html={faqSchema} />
+  <script type="application/ld+json" slot="head" set:html={howToSchema} />
+
+  <div class="flex flex-col min-h-screen bg-black">
+    <Navbar />
+    <div id="main-content" class="sr-only">Main Content Starts Here</div>
+
+    <section class="relative w-full px-3 pt-3">
+      <div class="relative overflow-hidden rounded-[30px] bg-[#0e100f] text-white pt-32 md:pt-[160px] pb-16 md:pb-24">
+      <div class="pointer-events-none absolute inset-0" style="background: radial-gradient(ellipse at 15% 0%, rgba(243,255,201,0.1), transparent 48%), radial-gradient(ellipse at 90% 80%, rgba(47,49,38,0.55), transparent 45%);"></div>
+      <div class="relative w-full max-w-[1280px] px-5 md:px-16 mx-auto">
+        <p class="kicker mb-5">Lovable export · from $1,499</p>
+        <h1 class="m-0 text-[clamp(32px,5vw,68px)] font-extrabold tracking-tight max-w-[1100px] mb-6">
+          Export Lovable to production. Own the code.
+        </h1>
+        <p class="m-0 font-inter text-lg md:text-xl text-white/70 max-w-[720px] leading-relaxed mb-8">
+          ValidMVPs exports Lovable.dev apps to GitHub, hardens AI-generated React and Supabase, and deploys to Vercel or AWS. You keep 100% of the repo. Lovable is no longer the bottleneck.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="/contact/?from=lovable-export" class="btn-solid">
+            Book a Lovable export
+          </a>
+          <a href="#lovable-pricing" class="btn-ghost">
+            See pricing
+          </a>
+        </div>
+        <ul class="m-0 mt-10 p-0 list-none flex flex-wrap gap-x-8 gap-y-3 font-inter text-sm text-white/60">
+          <li>ValidMVPs exports Lovable apps to GitHub.</li>
+          <li>ValidMVPs hardens Lovable-generated Supabase RLS.</li>
+          <li>Lovable Export starts at $1,499.</li>
+        </ul>
+      </div>
+      </div>
+    </section>
+
+    <section class="w-full bg-white py-16 md:py-24">
+      <div class="w-full max-w-[1440px] px-6 md:px-[50px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
+        <div>
+          <h2 class="m-0 font-bricolage text-3xl md:text-5xl text-[#0D1B15] mb-5">What is Lovable export?</h2>
+          <p class="m-0 font-inter text-lg text-black/70 leading-relaxed mb-4">
+            Lovable is the builder. Production is GitHub, a Next.js app, locked-down Supabase, and a host you control. Export is the handoff between those two states.
+          </p>
+          <p class="m-0 font-inter text-lg text-black/70 leading-relaxed">
+            We do not only download the zip. We refactor the AI-generated components, set environment variables, write RLS, and put a live URL on Vercel or AWS. Founders in <a href="/qatar/lovable-export/" class="text-[#0D1B15] font-semibold">Qatar</a> and <a href="/saudi-arabia/lovable-export/" class="text-[#0D1B15] font-semibold">Saudi Arabia</a> get the same path plus Arabic RTL if the product needs it.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 gap-4">
+          {[
+            { t: "Why it matters now", d: "Lovable gets a clickable prototype in days. Investors and first customers need owned infrastructure, not a builder login." },
+            { t: "How we apply it", d: "Audit the Lovable project, export to GitHub, harden auth and RLS, deploy, then walk you through the repo." },
+            { t: "What you keep", d: "The GitHub org, the Next.js codebase, the Supabase project, and the production domain. No vendor lock-in." },
+          ].map((item) => (
+            <div class="p-6 rounded-[24px] bg-[#F6F7FF] border border-black/5">
+              <h3 class="m-0 font-bricolage text-xl text-[#0D1B15] mb-2">{item.t}</h3>
+              <p class="m-0 font-inter text-sm text-black/65 leading-relaxed">{item.d}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="lovable-pricing" class="w-full bg-[#F6F7FF] py-16 md:py-24">
+      <div class="w-full max-w-[1440px] px-6 md:px-[50px] mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <p class="m-0 font-jost text-sm uppercase tracking-[0.18em] text-[#0D1B15] mb-2">Clear pricing</p>
+            <h2 class="m-0 font-bricolage text-3xl md:text-5xl text-[#0D1B15]">Lovable export pricing</h2>
+          </div>
+          <p class="m-0 font-inter text-black/60 max-w-[420px]">Fixed USD tiers. No monthly retainers. Scope is written before we start.</p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          {lovableTiers.map((tier) => (
+            <div class={`rounded-[20px] p-8 md:p-10 flex flex-col gap-6 bg-[#161a18] border ${tier.highlight ? "border-[#f3ffc9]" : "border-[#bbc1a7]/20"}`}>
+              {tier.highlight && <span class="self-start px-3 py-1 rounded-full bg-[#D1FC71] text-[#0D1B15] text-xs font-inter font-semibold uppercase tracking-wider">Most chosen</span>}
+              <h3 class="m-0 font-bricolage text-2xl text-[#0D1B15]">{tier.name}</h3>
+              <p class="m-0 font-inter text-sm text-black/60 leading-relaxed">{tier.description}</p>
+              <p class="m-0">
+                <span class="font-bricolage text-5xl text-[#0D1B15]">${tier.price}</span>
+                <span class="font-inter text-sm text-black/45">{tier.period}</span>
+              </p>
+              <p class="m-0 font-inter text-xs uppercase tracking-widest text-black/40">{tier.duration}</p>
+              <ul class="m-0 p-0 list-none flex flex-col gap-3 grow">
+                {tier.features.map((f) => (
+                  <li class="flex gap-2 font-inter text-sm text-black/70">
+                    <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#0D1B15] shrink-0"></span>
+                    {f}
+                  </li>
+                ))}
+              </ul>
+              <a href={`/contact/?from=lovable-${tier.name.toLowerCase().replace(/\s+/g, "-")}`} class={`inline-flex justify-center ${tier.highlight ? "btn-solid" : "btn-ghost"}`}>
+                <span>{tier.linkText}</span>
+              </a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="w-full bg-white py-16 md:py-24">
+      <div class="w-full max-w-[1440px] px-6 md:px-[50px] mx-auto">
+        <h2 class="m-0 font-bricolage text-3xl md:text-5xl text-[#0D1B15] mb-10">How we export a Lovable app</h2>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+          {[
+            { n: "01", t: "Audit", d: "Map pages, auth, Supabase tables, and secrets. Flag what cannot ship as-is." },
+            { n: "02", t: "Export", d: "GitHub repo, Next.js structure, env files, and a staging URL." },
+            { n: "03", t: "Harden", d: "RLS, auth, CI/CD, error tracking, SEO basics, backups." },
+            { n: "04", t: "Hand off", d: "README, credentials map, and a live walkthrough. You own everything." },
+          ].map((step) => (
+            <div class="p-6 rounded-[24px] bg-[#F6F7FF] border border-black/5">
+              <p class="m-0 mb-4 font-inter text-xs font-semibold tracking-[0.16em] text-[#0D1B15] bg-[#D1FC71] inline-block px-2 py-1 rounded-full">{step.n}</p>
+              <h3 class="m-0 font-bricolage text-2xl text-[#0D1B15] mb-2">{step.t}</h3>
+              <p class="m-0 font-inter text-sm text-black/65 leading-relaxed">{step.d}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="w-full bg-[#F6F7FF] py-16 md:py-24">
+      <div class="w-full max-w-[1100px] px-6 md:px-[50px] mx-auto">
+        <h2 class="m-0 font-bricolage text-3xl md:text-5xl text-[#0D1B15] mb-8">Lovable export FAQ</h2>
+        <div class="flex flex-col gap-4">
+          {faqs.map((faq) => (
+            <details class="group bg-white rounded-[20px] border border-black/5 p-6">
+              <summary class="font-bricolage text-lg text-[#0D1B15] cursor-pointer list-none flex justify-between gap-4">
+                {faq.q}
+                <span class="text-[#D1FC71] group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="m-0 mt-4 font-inter text-base text-black/65 leading-relaxed">{faq.a}</p>
+            </details>
+          ))}
+        </div>
+        <p class="m-0 mt-8 font-inter text-sm text-black/50">
+          Related: <a href="/blog/export-lovable-to-github-production/" class="text-[#0D1B15] underline">How to export Lovable code to GitHub and deploy</a> ·
+          <a href="/services/mvp-development/" class="text-[#0D1B15] underline">MVP development</a> ·
+          <a href="/pricing/" class="text-[#0D1B15] underline">All pricing</a>
+        </p>
+      </div>
+    </section>
+    <ServiceLinks heading="Related services" items={[
+      { href: "/services/lovable-export-to-vercel-aws/", title: "Deploy Lovable to Vercel or AWS", desc: "Hosting, environments and CI/CD for an exported Lovable app." },
+      { href: "/services/lovable-export-to-mobile-apps/", title: "Lovable to iOS and Android", desc: "Wrap a Lovable app for the App Store and Google Play." },
+      { href: "/replit-to-production/", title: "Replit to production", desc: "Migrate a Replit prototype to cloud infrastructure you own." }
+    ]} />
+    <Footer />
+  </div>
+</Layout>

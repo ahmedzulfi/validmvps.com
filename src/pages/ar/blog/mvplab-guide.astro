@@ -1,0 +1,199 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import Navbar from "../../../components/Navbar.astro";
+import BlogDetailsHero from "../../../components/BlogDetailsHero.astro";
+import BlogProse from "../../../components/BlogProse.astro";
+import CtaBand from "../../../components/CtaBand.astro";
+import Footer from "../../../components/Footer.astro";
+
+const post = {
+  data: {
+    title: "دليل MVPLab: شروط القبول وطريقة التقديم (2026)",
+    excerpt:
+      "ما الذي يقدمه منتج MVPLab من البرنامج الوطني لتنمية تقنية المعلومات، ومن يحق له التقديم، وكيف تتم المفاضلة، وكيف تجهّز مقترحاً تقنياً مقنعاً للجنة.",
+    publishDate: "2026-10-31",
+    image: "/images/blog/team-meeting.webp",
+    author: {
+      name: "Ahmed Zulfiqar",
+      image: "/images/avatar-ahmed.jpg",
+    },
+  },
+};
+
+const arabicUrl = "https://www.validmvps.studio/ar/blog/mvplab-guide/";
+const englishUrl = "https://www.validmvps.studio/blog/how-to-qualify-ntdp-mvplab-grant/";
+
+const faqs = [
+  {
+    q: "ما هو منتج MVPLab؟",
+    a: "MVPLab أحد منتجات البرنامج الوطني لتنمية تقنية المعلومات (NTDP). يدعم رواد الأعمال التقنيين بمنحة مالية تصل إلى 150,000 ريال، وبرنامج احتضان مكثف لمدة 4 أشهر يشمل مساحات عمل وورش عمل وإرشاداً، ثم يوم عرض أمام المستثمرين.",
+  },
+  {
+    q: "من يحق له التقديم على MVPLab؟",
+    a: "يحدد البرنامج خمسة شروط: ألا يقل عمر ممثل المشروع عن 18 عاماً، وأن يضم الفريق مؤسساً وشريكاً مؤسساً، وأن تكون الفكرة مبتكرة وتخدم القطاع التقني، واستكمال نموذج التسجيل، وتقديم جميع المستندات المطلوبة.",
+  },
+  {
+    q: "هل أحتاج إلى نموذج أولي قبل التقديم؟",
+    a: "ليس بالضرورة. يستهدف البرنامج رواد الأعمال الذين لديهم نموذج أولي أو نموذج عمل للمنتج الأولي أو نموذج تصوري لمنتجهم، ويصف المستفيدين بأنهم من أكملوا مرحلة المنتج الأولي أو لديهم دراسة جدوى.",
+  },
+  {
+    q: "كم يبلغ دعم MVPLab؟",
+    a: "منحة مالية تصل إلى 150,000 ريال سعودي، إلى جانب دعم غير مالي يشمل مساحات العمل والاستشارات وورش العمل ويوم العرض.",
+  },
+  {
+    q: "كيف يتم اختيار المشاريع؟",
+    a: "تقيّم لجنة نموذج العمل والمقترحين التقني والمالي، ثم تختار لجنة تنفيذية المشاركين بناءً على نتائج التقييم. ويتم التواصل مع المقبولين لاستكمال الإجراءات النظامية قبل بدء الاحتضان.",
+  },
+];
+
+const faqSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  inLanguage: "ar",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+});
+
+const articleSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  inLanguage: "ar",
+  headline: post.data.title,
+  image: "https://www.validmvps.studio/images/blog/team-meeting.webp",
+  author: {
+    "@type": "Person",
+    "@id": "https://www.validmvps.studio/about-founder/#person",
+    name: "Ahmed Zulfiqar",
+    url: "https://www.validmvps.studio/author/ahmed-zulfiqar/",
+  },
+  publisher: {
+    "@id": "https://www.validmvps.studio/#organization",
+    "@type": "Organization",
+    name: "ValidMVPs",
+    logo: {
+      "@type": "ImageObject",
+      url: "https://www.validmvps.studio/images/LOGO.png",
+    },
+  },
+  datePublished: post.data.publishDate,
+  dateModified: post.data.publishDate,
+  description: post.data.excerpt,
+});
+
+const h2 = "font-normal font-medium text-3xl md:text-[44px] leading-[1.3] mb-4 mt-12";
+const p = "text-lg md:text-[22px] leading-relaxed md:leading-[1.8em] mb-8";
+---
+
+<Layout
+  lang="ar"
+  title="دليل MVPLab: الشروط وطريقة التقديم 2026 | ValidMVPs"
+  description="منحة MVPLab حتى 150,000 ريال واحتضان لمدة 4 أشهر: شروط الأهلية الرسمية، ومراحل الاختيار، وكيف تجهّز مقترحاً تقنياً مقنعاً للجنة التقييم."
+  ogType="article"
+  datePublished={post.data.publishDate}
+  dateModified={post.data.publishDate}
+>
+  <link slot="head" rel="alternate" hreflang="en" href={englishUrl} />
+  <link slot="head" rel="alternate" hreflang="ar" href={arabicUrl} />
+  <link slot="head" rel="alternate" hreflang="x-default" href={englishUrl} />
+  <script type="application/ld+json" slot="head" set:html={articleSchema} />
+  <script type="application/ld+json" slot="head" set:html={faqSchema} />
+
+  <div class="flex flex-col min-h-screen bg-black text-[#E0E3E0]">
+    <Navbar />
+
+    <div dir="rtl">
+      <BlogDetailsHero
+        title={post.data.title}
+        excerpt={post.data.excerpt}
+        authorName={post.data.author.name}
+        authorImage={post.data.author.image}
+        publishDate={new Date(post.data.publishDate).toLocaleDateString("ar-SA-u-ca-gregory", {
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        })}
+        featuredImage={post.data.image}
+      />
+    </div>
+
+    <BlogProse>
+      <div dir="rtl" class="flex flex-col items-center gap-10 md:gap-20 w-full mx-auto text-[#BBC1A7] text-right">
+        <div class="w-full">
+
+          <p class={p}>
+            <strong>MVPLab هو منتج البرنامج الوطني لتنمية تقنية المعلومات (NTDP) لاحتضان الفرق التقنية الناشئة في المملكة.</strong> يجمع بين منحة مالية تصل إلى 150,000 ريال وبرنامج مكثف لمدة 4 أشهر ويوم عرض أمام المستثمرين. يعتمد هذا الدليل على ما ينشره البرنامج في <a href="https://ntdp.mcit.gov.sa/mvplab" target="_blank" rel="noopener" class="underline">صفحة MVPLab الرسمية</a>، ثم يشرح كيف تجهّز أجزاء الطلب التي تقيّمها اللجنة فعلاً. آخر تحديث: 31 أكتوبر 2026. <a href="/blog/how-to-qualify-ntdp-mvplab-grant/" lang="en" class="underline">Read this guide in English</a>.
+          </p>
+
+          <h2 class={h2}>ماذا يقدم MVPLab</h2>
+          <ul class="space-y-3 text-lg md:text-[20px] mb-8 list-disc pr-6">
+            <li><strong>منحة مالية تصل إلى 150,000 ريال</strong> سعودي.</li>
+            <li><strong>برنامج مكثف لمدة 4 أشهر</strong> يشمل مساحات عمل مشتركة وورش عمل.</li>
+            <li><strong>استشارات</strong> قانونية وإدارية من مختصين، إضافة إلى الإرشاد والتدريب.</li>
+            <li><strong>يوم العرض (Demo Day)</strong> عند التخرج، حيث تُعرض المشاريع على المستثمرين.</li>
+          </ul>
+
+          <h2 class={h2}>شروط الأهلية</h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.8em] mb-4">
+            يحدد البرنامج خمسة شروط للتقديم:
+          </p>
+          <ul class="space-y-3 text-lg md:text-[20px] mb-8 list-disc pr-6">
+            <li>ألا يقل عمر ممثل المشروع عن 18 عاماً.</li>
+            <li>أن يضم الفريق مؤسساً وشريكاً مؤسساً على الأقل، فالطلبات الفردية لا تُقبل.</li>
+            <li>أن تكون الفكرة مبتكرة وتخدم القطاع التقني.</li>
+            <li>استكمال نموذج التسجيل.</li>
+            <li>تقديم جميع المستندات المطلوبة.</li>
+          </ul>
+          <p class={p}>
+            أما من حيث المرحلة، فيستهدف البرنامج من لديهم نموذج أولي أو نموذج عمل للمنتج الأولي أو نموذج تصوري لمنتجهم. لا تحتاج إلى منتج مُطلق في السوق، لكنك تحتاج إلى أكثر من فكرة على شريحة عرض.
+          </p>
+
+          <h2 class={h2}>مراحل الاختيار</h2>
+          <ol class="space-y-3 text-lg md:text-[20px] mb-8 list-decimal pr-6">
+            <li>تقديم الطلب والتحقق من المشاركين.</li>
+            <li>تقييم المشروع من قبل لجنة مختصة.</li>
+            <li>اختيار المشاركين من قبل لجنة تنفيذية بناءً على نتائج التقييم.</li>
+            <li>التواصل مع المقبولين لاستكمال الإجراءات النظامية.</li>
+            <li>بدء الاحتضان لمدة 4 أشهر وينتهي بيوم العرض.</li>
+          </ol>
+          <p class={p}>
+            تقيّم اللجنة ثلاثة عناصر: <strong>نموذج العمل، والمقترح التقني، والمقترح المالي</strong>. كثير من الفرق تركز على العرض التقديمي وتهمل المقترح التقني، وهو المكان الذي يظهر فيه غموض النطاق بسهولة.
+          </p>
+
+          <h2 class={h2}>كيف تجهّز مقترحاً تقنياً قوياً</h2>
+          <p class={p}>
+            لا ينشر البرنامج نموذجاً رسمياً للمقترح التقني، لذا فما يلي نصائح عملية وليست متطلبات رسمية. يصبح المقترح مقنعاً عندما يجيب بوضوح عن أربعة أسئلة:
+          </p>
+          <ul class="space-y-3 text-lg md:text-[20px] mb-8 list-disc pr-6">
+            <li><strong>ما الذي سيكون جاهزاً بعد أربعة أشهر؟</strong> قائمة مختصرة من الميزات مرتبطة بمستخدم واحد ونتيجة واحدة، لا خارطة طريق طويلة.</li>
+            <li><strong>كيف سيُبنى المنتج؟</strong> التقنيات المستخدمة، ومكان استضافة البيانات وسبب اختياره. منتجات التقنية المالية والصحة والجهات شبه الحكومية يجب أن تعالج متطلبات توطين البيانات منذ البداية.</li>
+            <li><strong>ما الأنظمة التي تنطبق عليه؟</strong> مثل البيئة التجريبية التشريعية للبنك المركزي (ساما) لمنتجات التقنية المالية، أو الفوترة الإلكترونية من هيئة الزكاة والضريبة والجمارك للبرمجيات الموجهة للشركات، إن كانت ذات صلة.</li>
+            <li><strong>كم سيكلف ومن سيبنيه؟</strong> ميزانية تتناسب مع النطاق، وفريق أو شريك تقني محدد بخبرة تنفيذ واضحة.</li>
+          </ul>
+          <p class={p}>
+            وجود نموذج أولي قابل للنقر أو منتج أولي يعمل يجعل كل إجابة من هذه الإجابات أكثر إقناعاً. وإن كانت لديك فكرة فقط، فبناء نموذج أولي محدود قبل التقديم هو غالباً الخطوة الأعلى أثراً.
+          </p>
+
+          <h2 class={h2}>الأسئلة الشائعة</h2>
+          {faqs.map((f) => (
+            <div class="mb-8">
+              <h3 class="text-xl md:text-2xl font-medium mb-2 text-[#E0E3E0]">{f.q}</h3>
+              <p class="text-lg md:text-[20px] leading-relaxed">{f.a}</p>
+            </div>
+          ))}
+
+          <h2 class={h2}>كيف تساعدك ValidMVPs</h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.8em] mb-12">
+            نساعد الفرق المؤسسة في المملكة على تحويل الفكرة إلى نموذج أولي أو منتج أولي تستطيع اللجنة تقييمه، ونكتب النطاق التقني والبنية المعمارية وخطة الاستضافة المصاحبة له. يبقى تقديم الطلب وأوراق المنحة مسؤوليتك. اطّلع على <a href="/saudi-arabia/mvp-development/" class="underline">خدمة تطوير المنتج الأولي في السعودية</a>، أو <a href="/contact/" class="font-bold underline text-[var(--color-chartreuse-green-72)]">احجز مكالمة لمراجعة مقترحك التقني</a>.
+          </p>
+
+        </div>
+      </div>
+    </BlogProse>
+
+    <CtaBand />
+    <Footer />
+  </div>
+</Layout>

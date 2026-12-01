@@ -5,24 +5,24 @@
  */
 import Layout from "../layouts/Layout.astro";
 import Navbar from "../components/Navbar.astro";
-import ContactPageHero from "../components/ContactPageHero.astro";
-import ContactInfoGrid from "../components/ContactInfoGrid.astro";
 import ContactSection from "../components/Contact.astro";
-import FAQ from "../components/FAQ.astro";
+import ProjectBrief from "../components/ProjectBrief.astro";
 import Footer from "../components/Footer.astro";
 ---
 
-<Layout title="Contact Us | ValidMVPs - Start Your Technical Partnership">
-  <div class="flex flex-col min-h-screen bg-[#F6F7FF] md:pt-0 pt-20">
+<Layout 
+  title="Contact Us | ValidMVPs - Start Your Technical Partnership" 
+  description="Ready to build? Contact ValidMVPs today to discuss your project. We specialize in fast, production-grade MVP development for startups."
+>
+  <div class="flex flex-col min-h-screen bg-[#101412] md:pt-0 pt-20">
     <Navbar />
 
     <main id="main-content">
       {/* Existing Contact Form Section */}
       <div class="mt-12 md:mt-32 mb-12 md:mb-24">
+        <ProjectBrief />
         <ContactSection />
       </div>
-
-      <FAQ />
     </main>
 
     <Footer />

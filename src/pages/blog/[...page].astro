@@ -3,8 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import Navbar from '../../components/Navbar.astro';
 import BlogHero from '../../components/BlogHero.astro';
 import BlogGrid from '../../components/BlogGrid.astro';
-import Contact from '../../components/Contact.astro';
-import FAQ from '../../components/FAQ.astro';
+import CtaBand from '../../components/CtaBand.astro';
 import Footer from '../../components/Footer.astro';
 import { posts as allPosts } from '../../data/posts';
 
@@ -14,18 +13,19 @@ export async function getStaticPaths({ paginate }) {
     new Date(b.data.publishDate).getTime() - new Date(a.data.publishDate).getTime()
   );
 
-  return paginate(sortedPosts, { pageSize: 6 });
+  return paginate(sortedPosts, { pageSize: 9 });
 }
 
 const { page } = Astro.props;
 ---
 
 <Layout 
-  title={page.currentPage === 1 ? "Expert Startup Insights & MVP Development Blog | ValidMVPs" : `Blog - Page ${page.currentPage} | ValidMVPs`}
-  description="Explore expert insights on startup execution, MVP development, AI integration, and production-ready architecture for founders."
+  title={page.currentPage === 1 ? "Founder resources — ValidMVPs" : `Founder resources — Page ${page.currentPage} | ValidMVPs`}
+  description="Practical notes on MVP delivery, Lovable and Replit migrations, architectural hardening, and scaling beyond no-code."
   ogType="website"
+  robots={page.currentPage === 1 ? "index, follow" : "noindex, follow"}
 >
-	<main class="min-h-screen bg-[#F6F7FF]">
+	<main class="min-h-screen bg-black">
 		<Navbar />
 		
     <div id="main-content" class="sr-only">Main Content Starts Here</div>
@@ -34,9 +34,8 @@ const { page } = Astro.props;
 
     <BlogGrid posts={page.data} page={page} />
     
-    <Contact />
-    <FAQ />
+    <CtaBand />
 
-		<Footer />
+    <Footer />
 	</main>
 </Layout>

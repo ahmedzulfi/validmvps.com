@@ -1,0 +1,154 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import BlogDetailsHero from "../../components/BlogDetailsHero.astro";
+import BlogProse from "../../components/BlogProse.astro";
+import RelatedPosts from "../../components/RelatedPosts.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import Footer from "../../components/Footer.astro";
+
+const post = {
+  id: "lovable-seo-launch",
+  data: {
+    title: "Lovable SEO Launch: Building Apps People Can Actually Find",
+    excerpt: "Lovable apps now ship search-ready and discoverable on Google and AI tools like ChatGPT, Perplexity, and Claude. No SEO expertise required.",
+    publishDate: "2026-05-15",
+    image: "/images/blog/seo-launch.webp",
+    author: {
+      name: "Ahmed Zulfiqar",
+      image: "/images/avatar-ahmed.jpg",
+    },
+  },
+};
+---
+
+<Layout
+  title="Lovable SEO: Building Apps People Can Find | ValidMVPs"
+  description={post.data.excerpt}
+  ogType="article"
+  datePublished={post.data.publishDate}
+  dateModified={post.data.publishDate}
+>
+  <script type="application/ld+json" slot="head">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Lovable SEO Launch: Building Apps People Can Actually Find",
+      "image": "https://www.validmvps.studio/images/blog/seo-launch.webp",
+      "author": { "@type": "Person", "@id": "https://www.validmvps.studio/about-founder/#person", "name": "Ahmed Zulfiqar", "url": "https://www.validmvps.studio/author/ahmed-zulfiqar/" },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://www.validmvps.studio/#organization",
+        "name": "ValidMVPs",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.validmvps.studio/images/LOGO.png"
+        }
+      },
+      "datePublished": "2026-05-15",
+      "dateModified": "2026-05-15",
+      "description": "Lovable apps now ship search-ready and discoverable on Google and AI tools like ChatGPT, Perplexity, and Claude. No SEO expertise required."
+    }
+  </script>
+
+  <div class="flex flex-col min-h-screen bg-black text-[#E0E3E0]">
+    <Navbar />
+
+    <BlogDetailsHero
+      title={post.data.title}
+      excerpt={post.data.excerpt}
+      authorName={post.data.author.name}
+      authorImage={post.data.author.image}
+      publishDate={new Date(post.data.publishDate).toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      })}
+      featuredImage={post.data.image}
+    />
+
+    <BlogProse>
+      <div slot="summary" class="bg-[var(--color-spring-green-8)]/5 border-l-4 border-[var(--color-spring-green-8)] p-8 rounded-r-2xl mb-12">
+        <h2 class="text-xl font-bold mb-2">Executive Summary</h2>
+        <p class="text-lg leading-relaxed opacity-80 italic">
+          Lovable has launched a massive SEO update that bridges the gap between "published" and "discovered." With native Server-Side Rendering (SSR), AI search visibility, and a Semrush-powered discoverability cofounder, your apps are now search-ready from Day 1.
+        </p>
+      </div>
+
+      <div class="flex flex-col items-center gap-10 md:gap-20 w-full mx-auto text-[#BBC1A7]">
+        <div class="w-full">
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-6 mt-8">
+            Building is Just the Beginning
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            You built something worth finding. But in the modern web, being "live" isn't enough. You need to be discovered. Lovable's latest SEO launch ensures that search engines and AI crawlers can read and index your content immediately, right from the moment you hit publish.
+          </p>
+
+          <h3 class="font-normal font-medium text-2xl md:text-3xl mb-4">Built to be Found: Native SSR</h3>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            New apps on Lovable now ship with <strong>Server-Side Rendering (SSR)</strong> as the default. This means pages are rendered as complete HTML before they reach the browser. Google, ChatGPT, and Perplexity no longer have to wait for JavaScript to execute they see your content instantly.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 my-12">
+            <div class="p-8 bg-[#161a18] rounded-3xl border border-[#BBC1A7]/15 shadow-sm">
+              <h4 class="font-bold text-xl mb-2 text-[#D1FC71] bg-[#0D1B15] inline-block px-3 py-1 rounded-md">New Apps</h4>
+              <p class="mt-4">Native SSR provides real HTML that search engines and AI crawlers can read immediately. Free on all tiers.</p>
+            </div>
+            <div class="p-8 bg-[#161a18] rounded-3xl border border-[#BBC1A7]/15 shadow-sm">
+              <h4 class="font-bold text-xl mb-2 text-[#D1FC71] bg-[#0D1B15] inline-block px-3 py-1 rounded-md">Existing Apps</h4>
+              <p class="mt-4">Pre-rendered snapshots are generated automatically for all legacy apps. No migration required.</p>
+            </div>
+          </div>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-6 mt-8">
+            AI Search Visibility
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            With structured markdown output, semantic HTML, and automated structured data, your Lovable apps are now optimized for the "Answer Engine" era. Whether it's ChatGPT, Claude, or Perplexity, your content is structured exactly how these models prefer to consume it.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-6 mt-8">
+            Meet Your Discoverability Cofounder
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            The most exciting addition is the <strong>Semrush Integration</strong> directly in the Lovable builder chat. You can now ask: <em>"What keywords should I target?"</em> or <em>"How am I performing in search?"</em> and get real-time data and one-click fixes.
+          </p>
+
+          <div class="framer-1hkazoj flex flex-col md:flex-row justify-center items-center gap-6 overflow-visible p-0 h-min relative w-full box-border flex-none my-16">
+            <div class="flex-1 bg-[#0D1B15] p-10 rounded-[40px] text-white">
+              <h3 class="font-normal font-medium text-3xl text-[#D1FC71] mb-6">Semrush-Powered Chat</h3>
+              <ul class="space-y-4 font-inter text-lg">
+                <li><strong>Keyword Rankings:</strong> See exactly where you stand.</li>
+                <li><strong>Traffic Insights:</strong> Understand your audience.</li>
+                <li><strong>One-Click Fixes:</strong> Let the agent optimize your title, meta, and H1 tags in seconds.</li>
+                <li><strong>No Account Needed:</strong> Access professional SEO data directly within Lovable.</li>
+              </ul>
+            </div>
+          </div>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-6 mt-8">
+            SEO & AI Search Review Dashboard
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            Lovable now provides a full review of your app's discoverability: performance, metadata structure, heading hierarchy, image alt text, and sitemap status. Run a review anytime before publishing and fix all issues with a single click.
+          </p>
+
+          <div class="my-16 p-10 bg-[#2F3126] rounded-[40px] text-[#BBC1A7]">
+            <h3 class="font-normal font-medium text-4xl mb-6">Launch Your Foundable App Today</h3>
+            <p class="text-xl mb-8 opacity-80">
+              The gap between building and being found has never been smaller. Start building with Lovable today and ensure your product is ready for the future of search.
+            </p>
+            <a href="https://lovable.dev" target="_blank" rel="noopener" class="inline-block px-8 py-4 bg-[#0D1B15] text-[#D1FC71] rounded-full font-bold hover:scale-105 transition-transform">
+              Open Lovable
+            </a>
+          </div>
+        </div>
+      </div>
+    </BlogProse>
+
+    <RelatedPosts currentSlug={post.id} />
+
+    <CtaBand />
+    <Footer />
+  </div>
+</Layout>

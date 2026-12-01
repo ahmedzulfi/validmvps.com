@@ -1,0 +1,443 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Team from "../components/Team.astro";
+import ContentAngles from "../components/ContentAngles.astro";
+import CtaBand from "../components/CtaBand.astro";
+import Footer from "../components/Footer.astro";
+import { faqs } from "../data/faqs";
+
+const aboutSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "name": "About ValidMVPs",
+  "description": "A fast-execution software development studio helping founders ship investor-ready MVPs in 4–8 weeks.",
+  "url": "https://www.validmvps.studio/about",
+  "mainEntity": {
+    "@type": "FAQPage",
+    "mainEntity": faqs.map((f) => ({
+      "@type": "Question",
+      "name": f.q,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": f.a,
+      },
+    })),
+  }
+});
+---
+
+<Layout
+  title="About ValidMVPs | Fast-Execution MVP Development Studio"
+  description="A fast-execution software development studio helping founders ship investor-ready MVPs in 4–8 weeks."
+>
+  <script type="application/ld+json" slot="head" set:html={aboutSchema} />
+
+  <div class="flex flex-col min-h-screen bg-black text-[#E0E3E0] font-sans selection:bg-[#F3FFC9] selection:text-black">
+    <Navbar />
+
+    <main class="w-full flex flex-col">
+      <!-- ==========================================
+           01. HERO SECTION
+           ========================================== -->
+      <section class="site-section pt-32 sm:pt-40 md:pt-48 pb-16 md:pb-20 overflow-hidden relative">
+        <!-- Ambient Hero Glow -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-[#F3FFC9]/5 rounded-full blur-[140px] pointer-events-none -z-10"></div>
+
+        <div class="site-container flex flex-col items-center text-center">
+          <h1 class="text-[#F3FFC9] text-[40px] sm:text-[54px] md:text-[64px] font-normal leading-[1.1] tracking-[-0.03em] max-w-[850px] m-0">
+            Get to know ValidMVPs
+          </h1>
+
+          <p class="text-[#A9AD9B] text-[16px] sm:text-[18px] font-normal leading-[1.6] max-w-[580px] mt-5 mb-8">
+            We’re a fast-execution software development studio for founders who need a production-grade MVP, not another throwaway prototype.
+          </p>
+
+          <div>
+            <a href="/services/" class="btn-solid">
+              Explore our services
+            </a>
+          </div>
+
+          <!-- Hero 3-Card Display Stage -->
+          <div class="w-full mt-12 md:mt-16 max-w-[1240px] mx-auto flex flex-col gap-6 md:gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 items-stretch w-full">
+              
+              <!-- Card 1 (Left - Card with B2B Cybersecurity Floating Pill) -->
+              <div class="md:col-span-4 rounded-[20px] md:rounded-[24px] overflow-hidden relative flex flex-col justify-end items-center p-6 md:p-8 min-h-[360px] md:min-h-[440px] bg-[#161A18] border border-[#2F3126]/40">
+                <!-- Background Image -->
+                <img
+                  src="/images/framer/qyFALiDAT11qq2R9yTbABUg1qo.jpg"
+                  alt="Hero Background"
+                  class="absolute inset-0 w-full h-full object-cover pointer-events-none select-none"
+                />
+                <!-- Floating B2B Card Overlay -->
+                <img
+                  src="/images/framer/j1u7mOstGtDSOqkHWRDDUZrUo4.png"
+                  alt="B2B cybersecurity firm status"
+                  class="w-full max-w-[340px] h-auto object-contain relative z-10 rounded-t-[16px] drop-shadow-2xl translate-y-2"
+                />
+              </div>
+
+              <!-- Card 2 (Center - Two Colleagues in Discussion) -->
+              <div class="md:col-span-5 rounded-[20px] md:rounded-[24px] overflow-hidden relative min-h-[360px] md:min-h-[440px] bg-[#161A18] border border-[#2F3126]/40">
+                <img
+                  src="/images/framer/lxIpRAPB2GyzWXqCsmI4Lt1Bu4.webp"
+                  alt="ValidMVPs Technical Team"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+
+              <!-- Card 3 (Right - Artistic Motion Flower) -->
+              <div class="md:col-span-3 rounded-[20px] md:rounded-[24px] overflow-hidden relative min-h-[360px] md:min-h-[440px] bg-[#161A18] border border-[#2F3126]/40">
+                <img
+                  src="/images/framer/d512t4V6VrGb1hhvxUjbODGCXCk.jpg"
+                  alt="Creative Execution"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+
+            <!-- Feature Sub-Bar directly below 3 cards -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 w-full pt-1 px-1">
+              <p class="text-[#A9AD9B] text-[13px] md:text-[14px] font-normal m-0 text-left">
+                Technical depth across product needs
+              </p>
+              <p class="text-[#F3FFC9] text-[13px] md:text-[14px] font-medium m-0 text-right tracking-tight">
+                Full-stack builds &nbsp;/&nbsp; Replit migration &nbsp;/&nbsp; AI integration &nbsp;/&nbsp; Refactoring &nbsp;/&nbsp; CI/CD &nbsp;/&nbsp; Scale planning
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           02. NARRATIVE & STATS BENTO
+           ========================================== -->
+      <section class="site-section bg-black py-20 md:py-28">
+        <div class="site-container flex flex-col items-center">
+          <!-- Centered Headline Statement -->
+          <div class="max-w-[980px] text-center mb-12 md:mb-16">
+            <h2 class="text-[#F3FFC9] text-[20px] sm:text-[26px] md:text-[32px] font-normal leading-[1.4] tracking-[-0.015em] m-0">
+              We are a fast-execution software development studio dedicated to helping founders turn early product concepts and prototypes into scalable, investor-ready MVPs. With a team of experienced full-stack engineers, AI specialists, and product architects, we blend technical rigor with rapid delivery to launch products in weeks, not quarters. Our approach is simple: we validate, we architect, and we ship.
+            </h2>
+          </div>
+
+          <!-- Video & Stats Bento Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5 items-stretch w-full max-w-[1100px] mx-auto">
+            <!-- Left: Ambient Gradient Video Card -->
+            <div class="bg-[#161A18] border border-[#2F3126]/60 rounded-[20px] overflow-hidden relative min-h-[320px] sm:min-h-[380px] h-full">
+              <video
+                src="/videos/hero-ribbon.mp4"
+                poster="/images/framer/rXXqURyPvaQVkVvDsgRUf27I82E.jpg"
+                autoplay
+                loop
+                muted
+                playsinline
+                class="absolute inset-0 w-full h-full object-cover"
+              ></video>
+            </div>
+
+            <!-- Right Column: 3 Stat Cards on Top + Callout Banner on Bottom -->
+            <div class="flex flex-col justify-between gap-3.5 h-full">
+              <!-- Top Tier: 3 Stat Cards in a row -->
+              <div class="grid grid-cols-3 gap-3.5 flex-1">
+                <!-- Stat 1 -->
+                <div class="bg-[#161A18] border border-[#2F3126]/60 rounded-[20px] p-5 sm:p-6 flex flex-col justify-between min-h-[180px] sm:min-h-[190px]">
+                  <span class="text-[#F3FFC9] text-[32px] sm:text-[40px] md:text-[44px] font-normal leading-none tracking-tight">
+                    14
+                  </span>
+                  <p class="text-[#A9AD9B] text-[13px] sm:text-[14px] leading-tight m-0">
+                    Products<br />shipped
+                  </p>
+                </div>
+
+                <!-- Stat 2 -->
+                <div class="bg-[#161A18] border border-[#2F3126]/60 rounded-[20px] p-5 sm:p-6 flex flex-col justify-between min-h-[180px] sm:min-h-[190px]">
+                  <span class="text-[#F3FFC9] text-[32px] sm:text-[40px] md:text-[44px] font-normal leading-none tracking-tight">
+                    5+
+                  </span>
+                  <p class="text-[#A9AD9B] text-[13px] sm:text-[14px] leading-tight m-0">
+                    Countries<br />served globally
+                  </p>
+                </div>
+
+                <!-- Stat 3 -->
+                <div class="bg-[#161A18] border border-[#2F3126]/60 rounded-[20px] p-5 sm:p-6 flex flex-col justify-between min-h-[180px] sm:min-h-[190px]">
+                  <span class="text-[#F3FFC9] text-[32px] sm:text-[40px] md:text-[44px] font-normal leading-none tracking-tight">
+                    4–8
+                  </span>
+                  <p class="text-[#A9AD9B] text-[13px] sm:text-[14px] leading-tight m-0">
+                    Weeks per<br />MVP build
+                  </p>
+                </div>
+              </div>
+
+              <!-- Bottom Tier: Full-Width Consultation Banner Link -->
+              <a
+                href="/contact/"
+                class="bg-[#161A18] border border-[#2F3126]/60 hover:border-[#F3FFC9]/30 rounded-[20px] p-5 sm:p-6 flex items-center justify-between gap-4 transition-all duration-300 group no-underline"
+              >
+                <div class="flex items-center gap-4">
+                  <!-- 4-Petal Flower Symbol -->
+                  <svg class="w-8 h-8 text-[#F3FFC9] shrink-0" viewBox="0 0 36 36" fill="currentColor" aria-hidden="true">
+                    <circle cx="18" cy="11" r="5.5" />
+                    <circle cx="18" cy="25" r="5.5" />
+                    <circle cx="11" cy="18" r="5.5" />
+                    <circle cx="25" cy="18" r="5.5" />
+                  </svg>
+                  <div class="flex flex-col text-left">
+                    <span class="text-[#F3FFC9] text-[15px] sm:text-[17px] font-medium leading-tight group-hover:text-white transition-colors">
+                      It’s time to validate and build your MVP
+                    </span>
+                    <span class="text-[#A9AD9B] text-[12px] sm:text-[13px] font-normal mt-1 leading-tight">
+                      Schedule a free consultation
+                    </span>
+                  </div>
+                </div>
+
+                <svg class="w-4 h-4 text-[#F3FFC9] group-hover:translate-x-1 transition-transform shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 3l5 5-5 5" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      <!-- ==========================================
+           03. VISION & MISSION BENTO
+           ========================================== -->
+      <section class="site-section bg-black py-16 md:py-24 border-t border-[#2F3126]/50">
+        <div class="site-container">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch max-w-[1100px] mx-auto">
+            
+            <!-- Left Column: Abstract Fiber Graphic Card -->
+            <div class="rounded-[24px] overflow-hidden relative min-h-[340px] sm:min-h-[400px] bg-[#161A18] border border-[#2F3126]/60">
+              <img
+                src="/images/framer/ssle2Ob2kE3q97SLsLFaNwznQ.webp"
+                alt="ValidMVPs Vision & Architecture"
+                class="w-full h-full object-cover"
+              />
+            </div>
+
+            <!-- Right Column: Stacked Accordion Cards -->
+            <div class="flex flex-col justify-between gap-3.5 h-full">
+              
+              <!-- Card 1: Our Vision (Expanded) -->
+              <div class="bg-[#161A18] border border-[#2F3126]/60 rounded-[24px] p-6 sm:p-8 flex flex-col justify-between transition-all duration-300">
+                <div>
+                  <div class="flex items-center justify-between cursor-pointer vision-toggle" data-target="vision-details">
+                    <div class="flex items-center gap-3.5">
+                      <!-- 4-Petal Flower Symbol -->
+                      <svg class="w-7 h-7 text-[#F3FFC9] shrink-0" viewBox="0 0 36 36" fill="currentColor" aria-hidden="true">
+                        <circle cx="18" cy="11" r="5" />
+                        <circle cx="18" cy="25" r="5" />
+                        <circle cx="11" cy="18" r="5" />
+                        <circle cx="25" cy="18" r="5" />
+                      </svg>
+                      <h3 class="text-[#F3FFC9] text-[22px] sm:text-[26px] font-normal tracking-tight m-0">
+                        Our vision
+                      </h3>
+                    </div>
+                    <span class="text-[#F3FFC9] text-2xl font-light switcher-icon-vision leading-none">
+                      −
+                    </span>
+                  </div>
+
+                  <div id="vision-details" class="mt-5 flex flex-col gap-5">
+                    <p class="text-[#A9AD9B] text-[14px] sm:text-[15px] leading-relaxed m-0">
+                      We envision a tech ecosystem where ambitious founders validate product hypotheses through real, working software rather than speculative pitch decks and fragile prototypes.
+                    </p>
+
+                    <!-- Pill tags -->
+                    <div class="flex flex-wrap gap-2.5">
+                      <span class="px-3.5 py-1.5 rounded-[6px] border border-[#2F3126] text-[#A9AD9B] text-[13px] bg-black/40">
+                        Global partnerships
+                      </span>
+                      <span class="px-3.5 py-1.5 rounded-[6px] border border-[#2F3126] text-[#A9AD9B] text-[13px] bg-black/40">
+                        Strategic execution
+                      </span>
+                      <span class="px-3.5 py-1.5 rounded-[6px] border border-[#2F3126] text-[#A9AD9B] text-[13px] bg-black/40">
+                        Digital leadership
+                      </span>
+                      <span class="px-3.5 py-1.5 rounded-[6px] border border-[#2F3126] text-[#A9AD9B] text-[13px] bg-black/40">
+                        Client empowerment
+                      </span>
+                      <span class="px-3.5 py-1.5 rounded-[6px] border border-[#2F3126] text-[#A9AD9B] text-[13px] bg-black/40">
+                        People-First culture
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card 2: Our Mission (Interactive) -->
+              <div class="bg-[#161A18] border border-[#2F3126]/60 rounded-[24px] p-6 sm:p-8 flex flex-col justify-between transition-all duration-300">
+                <div>
+                  <div class="flex items-center justify-between cursor-pointer mission-toggle" data-target="mission-details">
+                    <div class="flex items-center gap-3.5">
+                      <!-- Atomic Ring Symbol -->
+                      <svg class="w-7 h-7 text-[#F3FFC9] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3" />
+                        <ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(30 12 12)" />
+                        <ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(-30 12 12)" />
+                      </svg>
+                      <h3 class="text-[#F3FFC9] text-[22px] sm:text-[26px] font-normal tracking-tight m-0">
+                        Our mission
+                      </h3>
+                    </div>
+                    <span class="text-[#F3FFC9] text-2xl font-light switcher-icon-mission leading-none">
+                      +
+                    </span>
+                  </div>
+
+                  <div id="mission-details" class="mt-5 flex flex-col gap-5 hidden">
+                    <p class="text-[#A9AD9B] text-[14px] sm:text-[15px] leading-relaxed m-0">
+                      Our mission is to empower founders and modern enterprises with high-speed, production-grade technical execution that converts early momentum into enduring market leadership.
+                    </p>
+
+                    <div class="flex flex-wrap gap-2.5">
+                      <span class="px-3.5 py-1.5 rounded-[6px] border border-[#2F3126] text-[#A9AD9B] text-[13px] bg-black/40">
+                        Rapid delivery
+                      </span>
+                      <span class="px-3.5 py-1.5 rounded-[6px] border border-[#2F3126] text-[#A9AD9B] text-[13px] bg-black/40">
+                        Clean architecture
+                      </span>
+                      <span class="px-3.5 py-1.5 rounded-[6px] border border-[#2F3126] text-[#A9AD9B] text-[13px] bg-black/40">
+                        Zero lock-in
+                      </span>
+                      <span class="px-3.5 py-1.5 rounded-[6px] border border-[#2F3126] text-[#A9AD9B] text-[13px] bg-black/40">
+                        Investor readiness
+                      </span>
+                      <span class="px-3.5 py-1.5 rounded-[6px] border border-[#2F3126] text-[#A9AD9B] text-[13px] bg-black/40">
+                        Continuous support
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           04. TEAM SECTION
+           ========================================== -->
+      <Team />
+
+      <!-- ==========================================
+           05. FOUNDER QUESTIONS (FAQS)
+           ========================================== -->
+      <section class="site-section bg-black py-20 md:py-28 border-t border-[#2F3126]/50">
+        <div class="site-container">
+          <div class="text-center max-w-[700px] mx-auto mb-12 md:mb-16">
+            <h2 class="text-[#F3FFC9] text-[32px] sm:text-[44px] md:text-[52px] font-normal tracking-[-0.02em] leading-tight m-0">
+              Founder questions
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch max-w-[1150px] mx-auto">
+            <!-- Left Column: Accordions -->
+            <div class="flex flex-col gap-3 faq-accordion-group">
+              {faqs.map((faq, idx) => (
+                <div class:list={["faq-card bg-[#161A18] border border-[#2F3126]/60 rounded-[20px] p-5 sm:p-6 transition-all duration-300", idx === 0 && "is-open"]} data-index={idx}>
+                  <div class="flex items-center justify-between cursor-pointer faq-header select-none">
+                    <h3 class="text-[#F3FFC9] text-[15px] sm:text-[17px] font-medium m-0 tracking-tight leading-snug">
+                      {String(idx + 1).padStart(2, "0")}. {faq.q}
+                    </h3>
+                    <span class="text-[#F3FFC9] text-xl font-light faq-icon shrink-0 ml-3 leading-none">
+                      {idx === 0 ? "−" : "+"}
+                    </span>
+                  </div>
+                  <div class:list={["faq-body mt-3", idx !== 0 && "hidden"]}>
+                    <p class="text-[#A9AD9B] text-[14px] leading-relaxed m-0">
+                      {faq.a}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <!-- Right Column: Prism Photo Card -->
+            <div class="rounded-[24px] overflow-hidden relative min-h-[360px] sm:min-h-[440px] bg-[#161A18] border border-[#2F3126]/60">
+              <img
+                src="/images/framer/agp5L5NvwPTrMeFhJswm3uqUqNI.webp"
+                alt="ValidMVPs Founder Questions"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           06. RECENT FOUNDER RESOURCES
+           ========================================== -->
+      <ContentAngles />
+
+      <!-- ==========================================
+           07. SITE-WIDE CTA BAND & FOOTER
+           ========================================== -->
+      <CtaBand />
+    </main>
+
+    <Footer />
+  </div>
+</Layout>
+
+<script is:inline>
+  document.addEventListener("DOMContentLoaded", () => {
+    // Vision & Mission Toggle
+    const visionToggle = document.querySelector(".vision-toggle");
+    const visionDetails = document.getElementById("vision-details");
+    const visionIcon = document.querySelector(".switcher-icon-vision");
+
+    const missionToggle = document.querySelector(".mission-toggle");
+    const missionDetails = document.getElementById("mission-details");
+    const missionIcon = document.querySelector(".switcher-icon-mission");
+
+    if (visionToggle && visionDetails && visionIcon) {
+      visionToggle.addEventListener("click", () => {
+        const isHidden = visionDetails.classList.toggle("hidden");
+        visionIcon.textContent = isHidden ? "+" : "−";
+      });
+    }
+
+    if (missionToggle && missionDetails && missionIcon) {
+      missionToggle.addEventListener("click", () => {
+        const isHidden = missionDetails.classList.toggle("hidden");
+        missionIcon.textContent = isHidden ? "+" : "−";
+      });
+    }
+
+    // FAQ Single-Open Accordion Logic
+    const faqCards = document.querySelectorAll(".faq-accordion-group .faq-card");
+    faqCards.forEach((card) => {
+      const header = card.querySelector(".faq-header");
+      if (header) {
+        header.addEventListener("click", () => {
+          const isOpen = card.classList.contains("is-open");
+          if (isOpen) {
+            // Minimum one must always stay open
+            return;
+          }
+          // Close all cards
+          faqCards.forEach((c) => {
+            c.classList.remove("is-open");
+            const body = c.querySelector(".faq-body");
+            const icon = c.querySelector(".faq-icon");
+            if (body) body.classList.add("hidden");
+            if (icon) icon.textContent = "+";
+          });
+          // Open clicked card
+          card.classList.add("is-open");
+          const curBody = card.querySelector(".faq-body");
+          const curIcon = card.querySelector(".faq-icon");
+          if (curBody) curBody.classList.remove("hidden");
+          if (curIcon) curIcon.textContent = "−";
+        });
+      }
+    });
+  });
+</script>

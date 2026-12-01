@@ -1,0 +1,76 @@
+---
+const industries = [
+  { name: "Financial services", img: "/images/framer/industry-finance.webp" },
+  { name: "Healthcare", img: "/images/framer/industry-health.jpg" },
+  { name: "Technology", img: "/images/framer/industry-tech.jpg" },
+  { name: "Manufacturing", img: "/images/framer/industry-mfg.jpg" },
+  { name: "Logistics & supply chain", img: "/images/framer/industry-logistics.webp" },
+];
+---
+
+<section class="site-section bg-black overflow-hidden">
+  <div class="site-container mb-10">
+    <h2 class="m-0 text-[clamp(28px,3.4vw,44px)] font-medium tracking-[-0.03em] max-w-[640px] text-[#e0e3e0]">
+      Shipping real software for founders across markets
+    </h2>
+  </div>
+  <div class="industry-marquee">
+    <div class="industry-track">
+      {[...industries, ...industries].map((item) => (
+        <article class="industry-card">
+          <img src={item.img} alt="" />
+          <span>{item.name}</span>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .industry-marquee {
+    overflow: hidden;
+    padding-left: 6vw;
+  }
+  .industry-track {
+    display: flex;
+    gap: 16px;
+    width: max-content;
+    animation: industry 42s linear infinite;
+  }
+  .industry-card {
+    position: relative;
+    width: 280px;
+    height: 360px;
+    border-radius: 20px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .industry-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.9);
+  }
+  .industry-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 45%, rgba(0, 0, 0, 0.72) 100%);
+  }
+  .industry-card span {
+    position: absolute;
+    left: 20px;
+    bottom: 20px;
+    z-index: 1;
+    color: #f3ffc9;
+    font-size: 16px;
+    font-weight: 400;
+  }
+  @keyframes industry {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .industry-track { animation: none; }
+  }
+</style>

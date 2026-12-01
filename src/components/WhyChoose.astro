@@ -1,0 +1,94 @@
+---
+const reasons = [
+  {
+    title: "B2B execution that matters",
+    body: "We ship the architecture, auth, and multi-tenancy seed diligence actually checks — not another AI demo.",
+    icon: "/images/framer/why-1.svg",
+  },
+  {
+    title: "End-to-end product work",
+    body: "From scoping a 4-week MVP to exporting Lovable or Replit into production. One team, one codebase you own.",
+    icon: "/images/framer/why-2.svg",
+  },
+  {
+    title: "Decisions that survive fundraising",
+    body: "Stack, security, and AI depth chosen so the product can take users and a term sheet without a rewrite.",
+    icon: "/images/framer/why-3.svg",
+  },
+];
+---
+
+<section class="site-section bg-black">
+  <div class="site-container">
+    <h2 class="m-0 text-center text-[clamp(28px,3.6vw,48px)] font-medium tracking-[-0.03em] text-[#e0e3e0]">
+      Why founders choose ValidMVPs
+    </h2>
+    <p class="m-0 mx-auto mt-4 max-w-[560px] text-center text-[#bbc1a7] text-[16px] leading-relaxed">
+      Choosing the right technical partner can define the product. We prioritize the core build, pick the stack, and launch with confidence.
+    </p>
+
+    <div class="why-grid mt-12">
+      {reasons.map((item) => (
+        <article class="why-card">
+          <div class="why-card__head">
+            <img src={item.icon} alt="" width="48" height="48" />
+            <h3>{item.title}</h3>
+          </div>
+          <p>{item.body}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .why-card {
+    background: #161a18;
+    border: 1px solid rgba(187, 193, 167, 0.14);
+    border-radius: 20px;
+    padding: 28px 24px;
+    min-height: 182px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .why-card__head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .why-card__head img {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+  }
+
+  .why-card h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: #e0e3e0;
+  }
+
+  .why-card p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.55;
+    color: #bbc1a7;
+  }
+
+  @media (min-width: 900px) {
+    .why-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

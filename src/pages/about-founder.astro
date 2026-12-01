@@ -1,0 +1,670 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import CtaBand from "../components/CtaBand.astro";
+import Footer from "../components/Footer.astro";
+import { personProfiles } from "../data/site";
+
+const pageUrl = "https://www.validmvps.studio/about-founder/";
+
+const facts = [
+  { value: "15", label: "Age he started learning web design" },
+  { value: "Self-taught", label: "No CS degree, learned by building" },
+  { value: "~5", label: "Developers on the core team" },
+  { value: "US · UK · GCC", label: "Where our founders are based" },
+];
+
+const transitions = [
+  {
+    step: "01",
+    title: "Designer to engineer",
+    body: "Started with how websites looked, then wanted to understand the systems behind them.",
+  },
+  {
+    step: "02",
+    title: "Engineer to founder",
+    body: "Stopped thinking only in tasks and started thinking in clients, pricing, teams and contracts.",
+  },
+  {
+    step: "03",
+    title: "Freelancer to company",
+    body: "Coordinating developers, international projects and a specialised offer around MVPs.",
+  },
+];
+
+const chapters = [
+  { id: "web-design", title: "It started with web design" },
+  { id: "building", title: "From learning to building" },
+  { id: "validmvps", title: "Why ValidMVPs exists" },
+  { id: "founder", title: "Founder, not just developer" },
+  { id: "team", title: "Building a team" },
+  { id: "international", title: "Founders beyond Pakistan" },
+  { id: "the-work", title: "The work (under NDA)" },
+  { id: "business", title: "The business behind the code" },
+  { id: "ai-shift", title: "The AI development shift" },
+  { id: "lovable", title: "The Lovable opportunity" },
+  { id: "when-things-break", title: "When things break" },
+  { id: "brand", title: "Building in public" },
+  { id: "young", title: "Running an agency young" },
+  { id: "next", title: "What he's building next" },
+  { id: "today", title: "Where things stand" },
+];
+
+const stack = [
+  { area: "Frontend", tech: "React, Next.js, TypeScript" },
+  { area: "Backend", tech: "Node.js, Express, .NET" },
+  { area: "Databases", tech: "MongoDB, PostgreSQL" },
+  { area: "Database tooling", tech: "Drizzle, Convex, Supabase" },
+  { area: "Infrastructure", tech: "AWS, Vercel, Railway" },
+  { area: "UI development", tech: "Tailwind CSS, shadcn/ui" },
+  { area: "AI development", tech: "Claude Code, Gemini CLI, Cursor" },
+];
+
+const roles = [
+  {
+    title: "The Engineer",
+    body: "A self-taught developer who started with web design, learned full-stack development, and keeps pushing into AI and harder engineering problems.",
+  },
+  {
+    title: "The Founder",
+    body: "Responsible for building ValidMVPs: finding clients, negotiating contracts and deciding where the business goes next.",
+  },
+  {
+    title: "The Technical Lead",
+    body: "Coordinates developers, makes architectural decisions, reviews implementation and stays hands-on in the actual engineering.",
+  },
+  {
+    title: "The Builder",
+    body: "Wants to ship products of his own, not spend an entire career building software only for other people.",
+  },
+];
+
+const personSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: pageUrl,
+  mainEntity: {
+    "@type": "Person",
+    "@id": "https://www.validmvps.studio/about-founder/#person",
+    name: "Ahmed Zulfiqar",
+    jobTitle: "Founder",
+    url: pageUrl,
+    image: "https://www.validmvps.studio/images/team/ahmed.jpg",
+    worksFor: { "@id": "https://www.validmvps.studio/#organization" },
+    knowsAbout: [
+      "MVP development",
+      "SaaS development",
+      "Full-stack engineering",
+      "AI-assisted software development",
+      "Lovable export to production",
+    ],
+    sameAs: [personProfiles.linkedin, personProfiles.x],
+  },
+});
+---
+
+<Layout
+  title="Ahmed Zulfiqar | Founder of ValidMVPs"
+  description="The story of Ahmed Zulfiqar: from learning web design at 15 to teaching himself full-stack engineering and founding ValidMVPs, a studio that turns founder ideas and prototypes into production software."
+>
+  <script type="application/ld+json" slot="head" set:html={personSchema} />
+
+  <div class="flex flex-col min-h-screen bg-black text-[#E0E3E0] font-sans selection:bg-[#F3FFC9] selection:text-black">
+    <Navbar />
+
+    <main id="main-content" class="w-full flex flex-col">
+      <!-- ==========================================
+           01. HERO
+           ========================================== -->
+      <section class="site-section pt-32 sm:pt-40 md:pt-48 relative overflow-hidden">
+        <div class="absolute top-1/4 right-0 w-[520px] h-[320px] bg-[#F3FFC9]/5 rounded-full blur-[140px] pointer-events-none -z-10"></div>
+
+        <div class="site-container grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-end">
+          <div class="lg:col-span-7 flex flex-col">
+            <p class="kicker">Founder story</p>
+            <h1 class="text-[#F3FFC9] text-[44px] sm:text-[60px] md:text-[76px] font-normal leading-[1.02] tracking-[-0.04em] mt-5 mb-0">
+              Ahmed Zulfiqar
+            </h1>
+            <p class="text-[#E0E3E0] text-[20px] sm:text-[24px] leading-[1.4] tracking-[-0.015em] max-w-[620px] mt-6 mb-0">
+              From a 15-year-old learning web design to running a software development studio for founders.
+            </p>
+            <p class="text-[#A9AD9B] text-[16px] leading-[1.7] max-w-[580px] mt-5 mb-0">
+              This isn't a story about someone who had everything figured out. It's about starting early, learning by building, taking on real projects, making mistakes, and slowly moving from individual developer to running a business.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 mt-9">
+              <a href="/contact/" class="btn-solid">Work with Ahmed</a>
+              <a
+                href={personProfiles.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-pill"
+              >LinkedIn</a>
+              <a
+                href={personProfiles.x}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-pill"
+              >X / Twitter</a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <figure class="m-0 rounded-[24px] overflow-hidden bg-[#161A18] border border-[#2F3126]/60 aspect-[4/5] max-w-[460px] lg:ml-auto">
+              <img
+                src="/images/team/ahmed.jpg"
+                alt="Ahmed Zulfiqar, founder of ValidMVPs"
+                width="666"
+                height="816"
+                class="w-full h-full object-cover"
+                fetchpriority="high"
+              />
+            </figure>
+          </div>
+        </div>
+
+        <div class="site-container mt-14 md:mt-20">
+          <dl class="grid grid-cols-2 lg:grid-cols-4 gap-3 m-0">
+            {facts.map((fact) => (
+              <div class="rounded-[20px] bg-[#161A18] border border-[#2F3126]/60 p-5 md:p-6 flex flex-col gap-2">
+                <dt class="text-[#A9AD9B] text-[13px] md:text-[14px] leading-[1.4] order-2">{fact.label}</dt>
+                <dd class="text-[#F3FFC9] text-[24px] md:text-[30px] tracking-[-0.03em] leading-none m-0 order-1">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           02. THREE TRANSITIONS
+           ========================================== -->
+      <section class="site-section border-t border-[#2F3126]/50">
+        <div class="site-container">
+          <p class="kicker">The short version</p>
+          <h2 class="text-[#F3FFC9] text-[28px] sm:text-[36px] md:text-[44px] font-normal leading-[1.15] tracking-[-0.03em] max-w-[760px] mt-4 mb-10 md:mb-14">
+            Three transitions, one direction: from making websites to building a company that ships real products.
+          </h2>
+          <ol class="grid grid-cols-1 md:grid-cols-3 gap-3 list-none p-0 m-0">
+            {transitions.map((t) => (
+              <li class="rounded-[20px] bg-[#161A18] border border-[#2F3126]/60 p-6 md:p-8 flex flex-col gap-4">
+                <span class="font-mono text-[12px] text-[#BBC1A7] tracking-[0.05em]">{t.step}</span>
+                <h3 class="text-[#E0E3E0] text-[22px] font-normal leading-[1.25] tracking-[-0.02em] m-0">{t.title}</h3>
+                <p class="text-[#A9AD9B] text-[15px] leading-[1.6] m-0">{t.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           03. THE STORY (chapters)
+           ========================================== -->
+      <section class="site-section border-t border-[#2F3126]/50">
+        <div class="site-container grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
+          <aside class="hidden lg:block lg:col-span-4 xl:col-span-3">
+            <nav class="sticky top-28" aria-label="Story chapters">
+              <p class="kicker mb-5">Chapters</p>
+              <ol class="list-none p-0 m-0 flex flex-col gap-1">
+                {chapters.map((c, i) => (
+                  <li>
+                    <a href={`#${c.id}`} class="toc-link">
+                      <span class="font-mono text-[11px] text-[#6F7466] w-6 shrink-0">{String(i + 1).padStart(2, "0")}</span>
+                      <span>{c.title}</span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          </aside>
+
+          <article class="story lg:col-span-8 xl:col-span-8 xl:col-start-5">
+            <!-- 01 -->
+            <section id="web-design" class="chapter">
+              <p class="chapter-num">Chapter 01</p>
+              <h2>It started with web design</h2>
+              <p>Ahmed didn't begin with a computer science degree, a software engineering job, or a fully planned business. He started with curiosity about the internet and how websites were built.</p>
+              <p>At around 15, he began learning web design: layouts, interfaces, and how the websites he used every day actually worked. Web design was his way into technology.</p>
+              <p>Eventually, designing the surface wasn't enough. How did authentication work? Where did websites store information? How did the different parts of an application talk to each other? How could someone build an actual product instead of just its appearance?</p>
+              <p>That curiosity pushed him into programming. He taught himself the MERN stack (MongoDB, Express.js, React and Node.js), then expanded into PostgreSQL, .NET and more.</p>
+              <blockquote>He wasn't interested in only turning a design into a website. He wanted to build complete software products.</blockquote>
+            </section>
+
+            <!-- 02 -->
+            <section id="building" class="chapter">
+              <p class="chapter-num">Chapter 02</p>
+              <h2>From learning to building</h2>
+              <p>As he got comfortable with development, the projects got harder, and he learned that a product is never just a frontend and a backend. It needs database architecture, authentication and authorization, API integrations, business logic, onboarding, payments, error handling, deployment, testing, security, and maintenance long after launch.</p>
+              <p>His toolkit grew with the work:</p>
+              <div class="stack-table" role="table" aria-label="Technologies Ahmed works with">
+                {stack.map((row) => (
+                  <div class="stack-row" role="row">
+                    <span role="cell" class="stack-area">{row.area}</span>
+                    <span role="cell" class="stack-tech">{row.tech}</span>
+                  </div>
+                ))}
+              </div>
+              <p>He also started bringing AI into his workflow, not as a replacement for engineering knowledge but as an accelerator: exploring architecture, drafting product specs, and generating first implementations.</p>
+              <p>It also taught him a lesson that still shapes how ValidMVPs works: <strong>generated code still needs engineering judgment.</strong> Authentication, database relationships, permissions, backend logic and deployment config have to be checked, not blindly trusted.</p>
+            </section>
+
+            <!-- 03 -->
+            <section id="validmvps" class="chapter">
+              <p class="chapter-num">Chapter 03</p>
+              <h2>Why ValidMVPs exists</h2>
+              <p>At some point his ambition moved beyond becoming a better developer. He didn't just want to work on projects someone else assigned. He wanted to find clients, understand their products, manage development, build a team, and eventually build products of his own.</p>
+              <p>That became ValidMVPs, and the name describes the gap he saw.</p>
+              <p>Plenty of founders have ideas but no technical way to build them. Others have already built something with Lovable, Replit, Bubble, Base44 or v0. The prototype works, but it isn't ready for real customers. The database, auth, backend architecture, security, scalability or integrations usually need serious work.</p>
+              <p>So instead of becoming another generic web agency, ValidMVPs focuses on getting founders from an idea or early prototype to a real product:</p>
+              <ol class="numbered">
+                <li>MVP development from scratch</li>
+                <li>Turning AI-generated and no-code prototypes into production software</li>
+                <li>SaaS development</li>
+                <li>Custom software development</li>
+                <li>Backend architecture and integrations</li>
+                <li>Application rebuilds and technical improvements</li>
+                <li>Production readiness, deployment and ongoing technical support</li>
+              </ol>
+            </section>
+
+            <!-- 04 -->
+            <section id="founder" class="chapter">
+              <p class="chapter-num">Chapter 04</p>
+              <h2>Becoming a founder, not just a developer</h2>
+              <p>As a developer, the job is to build software. As the founder of an agency, building software is only one part of it. Ahmed now had to find clients, run discovery calls, write proposals, negotiate budgets, manage contracts and payments, assign work, review implementations, communicate with clients, hold deadlines, and handle production problems nobody saw coming.</p>
+              <p>Every founder arrives differently. One has an idea and no specification. Another has a half-working app and doesn't know why the architecture is a problem. Another has a team but needs more engineering capacity. Each one needs a different approach.</p>
+              <blockquote>He was no longer just learning how to write code. He was learning how to deliver software as a business.</blockquote>
+              <p>That meant acting like a technical partner rather than someone working through a task list: understanding what the client is trying to achieve, what really needs to be built, what could go wrong, and how to deliver it within an agreed budget and timeline.</p>
+            </section>
+
+            <!-- 05 -->
+            <section id="team" class="chapter">
+              <p class="chapter-num">Chapter 05</p>
+              <h2>Building a team</h2>
+              <p>One of the biggest shifts was moving beyond working alone. ValidMVPs grew into a team of around five developers, with additional capacity brought in when a project needs it, plus dedicated UI design support.</p>
+              <p>Ahmed's role became deciding who works on what, which technologies to use, how work is divided and reviewed, what has to be true before delivery, and which decisions need his direct involvement.</p>
+              <p>He deliberately didn't become a founder who only sells and delegates everything technical. He still reviews architecture, understands the implementation, and owns the quality of what ships. Balancing that against clients, sales, the team and the business itself is a constant juggling act.</p>
+            </section>
+
+            <!-- 06 -->
+            <section id="international" class="chapter">
+              <p class="chapter-num">Chapter 06</p>
+              <h2>Finding founders beyond Pakistan</h2>
+              <p>Early on, ValidMVPs worked mostly with founders from the Gulf. Over time, Ahmed focused more on the US and UK, which brought different clients, expectations, communication styles and product requirements.</p>
+              <p>He also became active in online founder communities. Platforms like Boardy connected him with founders across the startup ecosystem, and several of those conversations turned into real product-build opportunities, including an invitation to step in as a technical co-founder.</p>
+              <p>The lesson: networking isn't asking people whether they need developers. It's understanding what someone is building, what problems they have, and where technical execution fits into their plans.</p>
+              <p>Even when CTO roles or equity offers came up, the question stayed the same: is this worth the attention it takes away from building ValidMVPs?</p>
+            </section>
+
+            <!-- 07 -->
+            <section id="the-work" class="chapter">
+              <p class="chapter-num">Chapter 07</p>
+              <h2>The work that shaped ValidMVPs</h2>
+              <p>Most of what we build is under NDA, so we don't name clients or products here. What we can share is the kind of work that shaped the studio:</p>
+              <div class="work-grid">
+                <div class="work-card">
+                  <h3>AI features on real business data</h3>
+                  <p>Platforms where AI has to interpret external data, score it against a customer's profile, and decide when a result can be reused and when it needs to be re-run.</p>
+                </div>
+                <div class="work-card">
+                  <h3>Products that already have users</h3>
+                  <p>Live apps with integrations, monitoring and notifications, where a bug isn't a dev inconvenience but something that hits the business directly.</p>
+                </div>
+                <div class="work-card">
+                  <h3>Environments and infrastructure</h3>
+                  <p>Isolated demo environments with their own data, rate limiting and bot protection, third-party platform reviews, and payment infrastructure.</p>
+                </div>
+                <div class="work-card">
+                  <h3>Longer engagements with bigger teams</h3>
+                  <p>Multi-month builds alongside other developers, where coordination, documentation and integrations matter as much as the code.</p>
+                </div>
+              </div>
+              <p>Together, these projects pushed ValidMVPs toward the work it does best: actual business software with complex workflows, external data, AI functionality and real customer requirements.</p>
+            </section>
+
+            <!-- 08 -->
+            <section id="business" class="chapter">
+              <p class="chapter-num">Chapter 08</p>
+              <h2>The business behind the code</h2>
+              <p>Running ValidMVPs also meant learning to structure commercial relationships. For fixed-price projects, the approach is simple: agree a defined scope, set a timeline, take 50% upfront and 50% on completion. For longer engagements, monthly contracts and ongoing technical partnerships make more sense.</p>
+              <p>Project delivery and commercial management turn out to be the same problem. A poorly defined scope leads to endless revisions. An unclear payment arrangement creates cash-flow problems. A client who expects unlimited work eats into capacity meant for other projects.</p>
+              <blockquote>These are business problems, not programming problems, and learning to manage them is part of the job.</blockquote>
+            </section>
+
+            <!-- 09 -->
+            <section id="ai-shift" class="chapter">
+              <p class="chapter-num">Chapter 09</p>
+              <h2>The AI development shift</h2>
+              <p>The rapid growth of AI coding tools changed how Ahmed works. Claude Code, Cursor, Gemini CLI, OpenCode, Google Stitch and Perplexity became part of a more structured process:</p>
+              <ol class="numbered">
+                <li>Understand the product</li>
+                <li>Write a proper specification</li>
+                <li>Define the architecture</li>
+                <li>Break down the implementation</li>
+                <li>Use AI agents to accelerate the build</li>
+                <li>Review the generated code</li>
+                <li>Test the actual application, including backend behaviour, auth, database operations and permissions</li>
+                <li>Deploy and monitor</li>
+              </ol>
+              <p>He has also been experimenting with MCP-based workflows that let AI agents work directly with design and development tools. The goal: more development capacity without compromising the quality of what ships.</p>
+            </section>
+
+            <!-- 10 -->
+            <section id="lovable" class="chapter">
+              <p class="chapter-num">Chapter 10</p>
+              <h2>The Lovable opportunity</h2>
+              <p>Tools like Lovable and Replit made it easy for founders to build a first version. Getting that version ready for real customers often takes significant engineering, and some founders were burning through credits on every small change.</p>
+              <p>Ahmed wrote a Lovable Export Guide and shared it with a Lovable community. Around 160 founders signed up for it in the first wave, which became the start of a real lead funnel for services like:</p>
+              <ul class="bulleted">
+                <li>Exporting apps and moving them to self-hosted infrastructure</li>
+                <li>Fixing backend and database problems</li>
+                <li>Reducing dependency on ongoing AI-builder credits</li>
+                <li>Turning prototypes into maintainable SaaS products</li>
+                <li>Building features beyond the original prototype</li>
+              </ul>
+              <p>It changed how he thinks about sales: instead of waiting to be discovered, create useful content for a specific audience and talk to them directly. That work now lives on as the <a href="/services/lovable-export/">Lovable Export service</a>.</p>
+            </section>
+
+            <!-- 11 -->
+            <section id="when-things-break" class="chapter">
+              <p class="chapter-num">Chapter 11</p>
+              <h2>Learning from things that go wrong</h2>
+              <p>Running an agency isn't only about successful launches. Some of the most important lessons come from things breaking.</p>
+              <p>When a hosting provider that some apps depended on had an outage, production went down and customers started asking for fixes. The root cause wasn't ours, but from the client's side, the app was down, and they expected the team that built it to bring it back.</p>
+              <p>That changed how Ahmed approaches infrastructure: hosting choices, database availability, backups, deployment architecture, monitoring, recovery procedures, and how much to depend on any single vendor.</p>
+              <blockquote>A product that works in a demo isn't necessarily production-ready. Delivering an app and taking responsibility for running it are two different things.</blockquote>
+            </section>
+
+            <!-- 12 -->
+            <section id="brand" class="chapter">
+              <p class="chapter-num">Chapter 12</p>
+              <h2>Building in public</h2>
+              <p>A business needs visibility, so Ahmed started building his personal brand across X, LinkedIn, Threads and Instagram as a founder and full-stack/AI engineer who helps founders launch software. ValidMVPs' own channels became more active in April 2026, with his sister helping run social media and grow the LinkedIn page.</p>
+              <p>He isn't interested in generic motivational posts. The content stays tied to the actual work: building SaaS, AI-assisted development, MVPs, turning Lovable apps into production software, architecture decisions, lessons from client work, and what it's really like to run a development agency.</p>
+              <p>The goal is simple: be the person founders think of when they need someone technical to build their product.</p>
+            </section>
+
+            <!-- 13 -->
+            <section id="young" class="chapter">
+              <p class="chapter-num">Chapter 13</p>
+              <h2>The reality of running an agency young</h2>
+              <p>Ahmed started learning web design at 15, taught himself full-stack development, started an agency and began working with international founders, all while still pursuing his education. University sits alongside client meetings, business development and agency operations.</p>
+              <p>Along the way come the decisions every early agency owner faces: take another project when the team is already busy? Hire more developers? Accept an equity offer? Invest in marketing or tooling? Focus on client services or build a SaaS?</p>
+              <p>Word of mouth got to the point where founder inquiries arrived regularly, and he turned down a project because the team was fully booked, offering to start the following month instead.</p>
+              <p>That's a better problem than finding a first client, but demand alone doesn't make a business scale. That takes predictable delivery, reliable developers, clear processes, healthy margins, and capacity that doesn't depend entirely on one person.</p>
+            </section>
+
+            <!-- 14 -->
+            <section id="next" class="chapter">
+              <p class="chapter-num">Chapter 14</p>
+              <h2>What he's building next</h2>
+              <p>The goal isn't only a bigger agency. Ahmed wants to build SaaS products he owns, with recurring revenue.</p>
+              <p>One idea he's exploring: <strong>add an AI chatbot to your website in minutes.</strong> A non-technical business owner uploads documents, links and FAQs, and the platform turns them into a chatbot they can embed on their site, built on knowledge-base ingestion, vector search, retrieval-augmented generation, per-business data isolation, and lead capture.</p>
+              <p>ValidMVPs is the engine for that: experience, revenue, relationships and engineering capacity, while he explores products of his own. The long-term ambition is to be recognised as a serious technical founder, running a company that can take on increasingly complex work for founders around the world.</p>
+            </section>
+
+            <!-- 15 -->
+            <section id="today" class="chapter">
+              <p class="chapter-num">Chapter 15</p>
+              <h2>Where things stand: October 2026</h2>
+              <p>Ahmed is no longer a self-taught developer looking for freelance work. He runs ValidMVPs as a development studio with a growing team, international client relationships, and several product builds in progress. His work sits at the intersection of five areas:</p>
+              <ol class="numbered">
+                <li><strong>Software engineering:</strong> frontend and backend systems, databases, APIs and complete applications.</li>
+                <li><strong>AI engineering:</strong> integrating AI into products and using coding agents to build faster.</li>
+                <li><strong>Product development:</strong> requirements, architecture, and taking products from prototype to production.</li>
+                <li><strong>Business development:</strong> finding clients, negotiating projects and building partnerships.</li>
+                <li><strong>Agency operations:</strong> managing developers, delivery, timelines and technical quality.</li>
+              </ol>
+              <p>The founders he wants to work with have an idea, an early MVP, or an existing app that needs serious engineering, increasingly in the US and UK. The next stage is a studio that runs reliably without every decision, conversation and technical problem passing through its founder.</p>
+            </section>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           04. THE PERSON BEHIND VALIDMVPS
+           ========================================== -->
+      <section class="site-section border-t border-[#2F3126]/50">
+        <div class="site-container">
+          <p class="kicker">The person behind ValidMVPs</p>
+          <h2 class="text-[#F3FFC9] text-[28px] sm:text-[36px] md:text-[44px] font-normal leading-[1.15] tracking-[-0.03em] max-w-[720px] mt-4 mb-10 md:mb-14">
+            Four roles, one person.
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {roles.map((role) => (
+              <div class="rounded-[20px] bg-[#161A18] border border-[#2F3126]/60 p-6 md:p-7 flex flex-col gap-3">
+                <h3 class="text-[#E0E3E0] text-[20px] font-normal tracking-[-0.02em] m-0">{role.title}</h3>
+                <p class="text-[#A9AD9B] text-[15px] leading-[1.6] m-0">{role.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           05. CLOSING STATEMENT
+           ========================================== -->
+      <section class="site-section border-t border-[#2F3126]/50">
+        <div class="site-container flex flex-col items-center text-center">
+          <p class="text-[#F3FFC9] text-[24px] sm:text-[30px] md:text-[38px] font-normal leading-[1.3] tracking-[-0.025em] max-w-[960px] m-0">
+            At its core, this is the story of someone who learned how to make websites, taught himself how to engineer software, and then built a business around helping other people turn their ideas into real products.
+          </p>
+          <p class="text-[#A9AD9B] text-[15px] mt-6 mb-0">Ahmed Zulfiqar, Founder of ValidMVPs</p>
+        </div>
+      </section>
+
+      <CtaBand />
+    </main>
+
+    <Footer />
+  </div>
+</Layout>
+
+<style>
+  .social-pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: 100px;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-size: 13px;
+    text-decoration: none;
+    transition: border-color var(--dur-normal) var(--ease-out), color var(--dur-normal) var(--ease-out);
+  }
+
+  .social-pill:hover {
+    border-color: var(--lime);
+    color: var(--lime);
+  }
+
+  .toc-link {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 7px 0;
+    color: #a9ad9b;
+    font-size: 14px;
+    line-height: 1.35;
+    text-decoration: none;
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+
+  .toc-link:hover {
+    color: var(--lime);
+  }
+
+  .chapter {
+    scroll-margin-top: 110px;
+    padding-bottom: 56px;
+    margin-bottom: 56px;
+    border-bottom: 1px solid rgba(47, 49, 38, 0.6);
+  }
+
+  .chapter:last-child {
+    border-bottom: 0;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .chapter-num {
+    margin: 0 0 12px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .story h2 {
+    margin: 0 0 24px;
+    color: var(--lime);
+    font-size: clamp(26px, 3.2vw, 36px);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+  }
+
+  .story p {
+    margin: 0 0 18px;
+    color: #c9ccc3;
+    font-size: 17px;
+    line-height: 1.75;
+  }
+
+  .story strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .story a {
+    color: var(--lime);
+    text-underline-offset: 3px;
+  }
+
+  .story blockquote {
+    margin: 28px 0;
+    padding: 4px 0 4px 22px;
+    border-left: 2px solid var(--lime);
+    color: var(--ink);
+    font-size: clamp(19px, 2vw, 22px);
+    line-height: 1.5;
+    letter-spacing: -0.015em;
+  }
+
+  .numbered,
+  .bulleted {
+    margin: 4px 0 22px;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .numbered {
+    counter-reset: step;
+  }
+
+  .numbered li,
+  .bulleted li {
+    position: relative;
+    padding-left: 36px;
+    color: #c9ccc3;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .numbered li {
+    counter-increment: step;
+  }
+
+  .numbered li::before {
+    content: counter(step, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 3px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .bulleted li::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 11px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--lime);
+  }
+
+  .stack-table {
+    margin: 4px 0 24px;
+    border: 1px solid rgba(47, 49, 38, 0.6);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .stack-row {
+    display: grid;
+    grid-template-columns: minmax(120px, 0.8fr) 1.6fr;
+    gap: 16px;
+    padding: 14px 20px;
+    background: #101412;
+  }
+
+  .stack-row + .stack-row {
+    border-top: 1px solid rgba(47, 49, 38, 0.6);
+  }
+
+  .stack-area {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-top: 2px;
+  }
+
+  .stack-tech {
+    color: var(--ink);
+    font-size: 15px;
+  }
+
+  .work-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin: 8px 0 24px;
+  }
+
+  @media (min-width: 640px) {
+    .work-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .work-card {
+    padding: 22px;
+    border-radius: 18px;
+    background: #161a18;
+    border: 1px solid rgba(47, 49, 38, 0.6);
+  }
+
+  .work-card h3 {
+    margin: 0 0 8px;
+    color: var(--ink);
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+
+  .story .work-card p {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: #a9ad9b;
+  }
+</style>

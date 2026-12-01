@@ -1,7 +1,6 @@
 ---
 import "../styles/global.css";
-import ClickSpark from "../components/ClickSpark.jsx";
-import Analytics from "@vercel/analytics/astro";
+import { organizationProfiles } from "../data/site";
 
 interface Props {
   title?: string;
@@ -9,66 +8,116 @@ interface Props {
   ogImage?: string;
   ogType?: "website" | "article";
   canonicalUrl?: string;
+  datePublished?: string;
+  dateModified?: string;
+  robots?: string;
+  lang?: "en" | "ar";
 }
 
 const {
-  title = "ValidMVPs | Fast-Execution Development Partner for Founders",
-  description = "Turn ideas into investor-ready products in record time. We build scalable MVPs with MERN stack, AI integration, and production-ready architecture.",
-  ogImage = "/images/og-image.png", // Default OG image
+  title = "ValidMVPs | Turn Your Idea Into an Investor-Ready Product",
+  description = "Turn your idea into an investor-ready product. ValidMVPs builds SaaS in 4–8 weeks: end-to-end MVPs, Replit and Lovable exports, and AI integration with 100% code ownership.",
+  ogImage = "/images/og-image.jpg",
   ogType = "website",
   canonicalUrl = new URL(Astro.url.pathname.replace(/\/$/, "") + "/", Astro.site)
     .href,
+  datePublished,
+  dateModified,
+  robots = "index, follow",
+  lang = "en",
 } = Astro.props;
 
 // Dynamic Breadcrumb Generation
+const ACRONYMS: Record<string, string> = {
+  mvp: "MVP", mvps: "MVPs", ai: "AI", saas: "SaaS", pdpl: "PDPL", qstp: "QSTP", sama: "SAMA", ntdp: "NTDP",
+  mvplab: "MVPLab", rls: "RLS", seo: "SEO", ssr: "SSR", llm: "LLM", vc: "VC", gcc: "GCC", mern: "MERN",
+  api: "API", ui: "UI", ios: "iOS", aws: "AWS", nextjs: "Next.js", github: "GitHub", uk: "UK", usa: "USA",
+  ar: "Arabic", courierdf: "CourierDF", esgeniusai: "EsGeniusAI", pfpavatars: "PfpAvatars",
+};
 const pathSegments = Astro.url.pathname.split('/').filter(Boolean);
 const breadcrumbs = [
   {
     "@type": "ListItem",
     "position": 1,
     "name": "Home",
-    "item": Astro.site ? new URL("/", Astro.site).href : "https://validmvps.vercel.app/"
+    "item": Astro.site ? new URL("/", Astro.site).href : "https://www.validmvps.studio/"
   }
 ];
 
 let currentPath = "";
-pathSegments.forEach((segment, index) => {
+pathSegments.forEach((segment) => {
   currentPath += `/${segment}`;
-  const name = segment.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+  // These parent paths have no page of their own, so they can't be breadcrumb targets.
+  if (["/author", "/solutions", "/ar", "/ar/blog", "/abu-dhabi", "/london", "/uk"].includes(currentPath)) return;
+  const name = segment.split('-').map(word => ACRONYMS[word] ?? word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
   breadcrumbs.push({
     "@type": "ListItem",
-    "position": index + 2,
+    "position": breadcrumbs.length + 1,
     "name": name,
-    "item": Astro.site ? new URL(currentPath + "/", Astro.site).href : `https://validmvps.vercel.app${currentPath}/`
+    "item": Astro.site ? new URL(currentPath + "/", Astro.site).href : `https://www.validmvps.studio${currentPath}/`
   });
+});
+
+const organizationSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://www.validmvps.studio/#organization",
+  name: "ValidMVPs",
+  alternateName: "Valid MVPs",
+  url: "https://www.validmvps.studio/",
+  logo: "https://www.validmvps.studio/images/LOGO.png",
+  founder: { "@id": "https://www.validmvps.studio/about-founder/#person" },
+  sameAs: [
+    organizationProfiles.linkedin,
+    organizationProfiles.instagram,
+    organizationProfiles.x,
+  ],
+  areaServed: [
+    { "@type": "Country", name: "Qatar" },
+    { "@type": "Country", name: "Saudi Arabia" },
+    { "@type": "Country", name: "Pakistan" },
+  ],
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Karachi",
+    addressRegion: "Sindh",
+    addressCountry: "PK",
+  },
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: "+92-318-0325800",
+    email: "ahmedzulfiqar.dev@gmail.com",
+    contactType: "sales",
+    availableLanguage: ["English", "Arabic"],
+  },
+  description:
+    "ValidMVPs turns ideas, Bubble builds, and Replit or Lovable exports into investor-ready SaaS in 4–8 weeks. 100% code ownership. Next.js, Supabase, MERN.",
 });
 
 const breadcrumbSchema = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  "itemListElement": breadcrumbs
+  itemListElement: breadcrumbs,
 });
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#0D1B15" />
     <meta name="generator" content={Astro.generator} />
 
     <!-- SEO Meta Tags -->
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta
-      name="keywords"
-      content="MVP development agency, startup technical partner, fast software execution, Replit to production, MERN stack developers, AI startup MVP, functional prototype to product, scalable MVP architecture"
-    />
     <meta name="author" content="ValidMVPs" />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={robots} />
     <link rel="canonical" href={canonicalUrl} />
 
     <!-- Open Graph / Facebook -->
@@ -78,13 +127,18 @@ const breadcrumbSchema = JSON.stringify({
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={new URL(ogImage, Astro.url)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    {datePublished && <meta property="article:published_time" content={datePublished} />}
+    {dateModified && <meta property="article:modified_time" content={dateModified} />}
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content={canonicalUrl} />
-    <meta property="twitter:title" content={title} />
-    <meta property="twitter:description" content={description} />
-    <meta property="twitter:image" content={new URL(ogImage, Astro.url)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@AhmedZulfiqr" />
+    <meta name="twitter:url" content={canonicalUrl} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL(ogImage, Astro.url)} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -92,92 +146,46 @@ const breadcrumbSchema = JSON.stringify({
     <link
       rel="preload"
       as="style"
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Jost:ital,wght@0,100..900;1,100..900&family=Gilda+Display&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:wght@400;500;600&display=swap"
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Jost:ital,wght@0,100..900;1,100..900&family=Gilda+Display&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
       media="print"
       onload="this.media='all'"
     />
     <noscript>
       <link
-        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Jost:ital,wght@0,100..900;1,100..900&family=Gilda+Display&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:wght@400;500;600&display=swap"
         rel="stylesheet"
       />
     </noscript>
 
     <!-- JSON-LD Structured Data -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "ValidMVPs",
-        "alternateName": "Valid MVPs",
-        "url": "https://validmvps.vercel.app",
-        "logo": "https://validmvps.vercel.app/images/LOGO.png",
-        "sameAs": [
-          "https://www.linkedin.com/company/validmvps",
-          "https://www.instagram.com/validmvps",
-          "https://x.com/validmvps"
-        ],
-        "contactPoint": {
-          "@type": "ContactPoint",
-          "telephone": "+92-321-9473647",
-          "contactType": "Technical Support",
-          "availableLanguage": ["English"]
-        },
-        "description": "ValidMVPs is a fast-execution technical partner for founders. we transform hand-drawn ideas and loose prototypes into scalable, investor-ready MVPs using production-grade architecture and AI integration."
-      }
-    </script>
+    <script type="application/ld+json" set:html={organizationSchema} />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "WebSite",
+        "@id": "https://www.validmvps.studio/#website",
         "name": "ValidMVPs",
-        "url": "https://validmvps.vercel.app",
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": "https://validmvps.vercel.app/search?q={search_term_string}",
-          "query-input": "required name=search_term_string"
-        }
+        "url": "https://www.validmvps.studio/",
+        "publisher": { "@id": "https://www.validmvps.studio/#organization" },
+        "inLanguage": "en"
       }
     </script>
-    <script type="application/ld+json" set:html={breadcrumbSchema} />
-    <meta name="google-site-verification" content="lP5cYOD4ohFYk02IhvRJ3cmApwBnBSxSJBf1Ag6Egg4" />
+    {pathSegments.length > 0 && (
+      <script type="application/ld+json" set:html={breadcrumbSchema} />
+    )}
+    <meta name="google-site-verification" content="iEDHTTam4romawafu8DwGOzNcK1StwmZGlx15FcWaf0" />
     <slot name="head" />
   </head>
   <body>
     <a href="#main-content" class="skip-to-content">Skip to content</a>
-    <ClickSpark
-      client:idle
-      sparkColor="#D1FC71"
-      sparkSize={15}
-      sparkRadius={20}
-      sparkCount={10}
-      duration={500}
-    >
-      <slot />
-    </ClickSpark>
+    <slot />
 
     <script>
-      import Lenis from "lenis";
 
-      // Initialize Lenis with optimized settings
-      const lenis = new Lenis({
-        duration: 1.0, // Snappier duration
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        lerp: 0.12, // More responsive lerp
-        wheelMultiplier: 1.0,
-        smoothWheel: true,
-      });
-
-      function raf(time: number) {
-        lenis.raf(time);
-        requestAnimationFrame(raf);
-      }
-
-      requestAnimationFrame(raf);
 
       /* Optimized IntersectionObserver for Scroll Reveal */
       const revealObserver = new IntersectionObserver((entries) => {
@@ -193,70 +201,9 @@ const breadcrumbSchema = JSON.stringify({
         threshold: 0.05,
       });
 
-      /* IntersectionObserver for Premium Button Initialization (Lazy Init) */
-      const buttonObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const el = entry.target as HTMLElement;
-            initSingleButton(el);
-            buttonObserver.unobserve(el);
-          }
-        });
-      }, {
-        root: null,
-        rootMargin: "100px", // Init slightly before they enter the viewport
-      });
-
-      const initSingleButton = (el: HTMLElement) => {
-        if (el.classList.contains("premium-init-done")) return;
-        
-        // Re-apply the base class if missing
-        if (!el.classList.contains("btn-premium-morph")) {
-          el.classList.add("btn-premium-morph");
-        }
-        
-        // Robust color detection (only if not already specified)
-        if (!el.classList.contains("btn-green-bg")) {
-          const style = window.getComputedStyle(el);
-          const bgColor = style.backgroundColor;
-          if (
-            bgColor &&
-            (bgColor.includes("209, 252, 113") ||
-              bgColor.includes("rgb(209, 252, 113)") ||
-              el.classList.contains('bg-[#D1FC71]'))
-          ) {
-            el.classList.add("btn-green-bg");
-          }
-        }
-
-        // WRAP RAW TEXT NODES - Only if needed
-        const nodes = Array.from(el.childNodes);
-        const hasUnwrappedText = nodes.some(node => 
-          node.nodeType === Node.TEXT_NODE && node.textContent?.trim()
-        );
-
-        if (hasUnwrappedText) {
-          const span = document.createElement("span");
-          span.style.cssText = "z-index: 10; position: relative; pointer-events: none;";
-          while (el.firstChild) {
-            span.appendChild(el.firstChild);
-          }
-          el.appendChild(span);
-        }
-        
-        el.classList.add("premium-init-done");
-      };
-
       const initUI = () => {
-        // Scroll Reveal
         document.querySelectorAll(".reveal-on-scroll:not(.is-visible)").forEach((el) => {
           revealObserver.observe(el);
-        });
-
-        // Lazy Button Init — scoped to explicit classes only, avoids querying all buttons
-        const buttonSelectors = '.btn-premium-morph, .btn-primary, .hover-lift';
-        document.querySelectorAll(buttonSelectors).forEach((el) => {
-          buttonObserver.observe(el);
         });
       };
 
@@ -270,7 +217,35 @@ const breadcrumbSchema = JSON.stringify({
       // Re-run after page transitions
       document.addEventListener("astro:after-swap", initUI);
     </script>
-    <Analytics />
+    <script>
+      import Lenis from "lenis";
+      import "lenis/dist/lenis.css";
+
+      let lenis: Lenis | null = null;
+      let rafId: number | null = null;
+
+      const startLenis = () => {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        lenis?.destroy();
+        lenis = new Lenis({
+          duration: 1.05,
+          easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true,
+        });
+        const raf = (time: number) => {
+          lenis?.raf(time);
+          rafId = requestAnimationFrame(raf);
+        };
+        rafId = requestAnimationFrame(raf);
+      };
+
+      startLenis();
+      document.addEventListener("astro:after-swap", startLenis);
+    </script>
   </body>
 </html>
 

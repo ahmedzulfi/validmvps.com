@@ -1,0 +1,281 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "./Navbar.astro";
+import CtaBand from "./CtaBand.astro";
+import Footer from "./Footer.astro";
+import type { GeoLandingContent } from "../data/geo-landings";
+
+interface Props {
+  content: GeoLandingContent;
+}
+
+const { content } = Astro.props;
+const canonicalPath = Astro.url.pathname.replace(/\/$/, "") + "/";
+
+const serviceSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: content.h1,
+  description: content.description,
+  provider: {
+    "@type": "Organization",
+    name: "ValidMVPs",
+    url: "https://www.validmvps.studio",
+  },
+  serviceType: content.serviceType,
+  areaServed: {
+    "@type": "Country",
+    name: content.country,
+  },
+  url: `https://www.validmvps.studio${canonicalPath}`,
+  offers: {
+    "@type": "Offer",
+    url: "https://www.validmvps.studio/pricing/",
+  },
+});
+
+const faqSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: content.faqs.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.a,
+    },
+  })),
+});
+---
+
+<Layout title={content.title} description={content.description}>
+  <script type="application/ld+json" slot="head" set:html={serviceSchema} />
+  <script type="application/ld+json" slot="head" set:html={faqSchema} />
+
+  <div class="flex flex-col min-h-screen bg-black">
+    <Navbar />
+    <div id="main-content" class="sr-only">Main Content Starts Here</div>
+
+    <!-- ==========================================
+         01. HERO SECTION
+         ========================================== -->
+    <section class="site-section pt-32 sm:pt-40 md:pt-48 pb-16 md:pb-24 overflow-hidden relative">
+      <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-[#F3FFC9]/5 rounded-full blur-[140px] pointer-events-none -z-10"></div>
+      
+      <div class="site-container flex flex-col items-center text-center">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#161A18] border border-[#2F3126] text-[#F3FFC9] text-[13px] font-mono mb-6">
+          <span>{content.country === "Saudi Arabia" ? "🇸🇦" : "🇶🇦"}</span>
+          <span>{content.eyebrow}</span>
+        </div>
+
+        <h1 class="text-[#F3FFC9] text-[40px] sm:text-[54px] md:text-[68px] font-normal leading-[1.1] tracking-[-0.03em] max-w-[950px] m-0">
+          {content.h1}
+        </h1>
+
+        <p class="text-[#A9AD9B] text-[16px] sm:text-[18px] md:text-[19px] font-normal leading-[1.6] max-w-[760px] mt-6 mb-8">
+          {content.intro}
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <a href="#quote-form" class="btn-solid">
+            Book a {content.country} consult
+          </a>
+          <a href="#offerings" class="px-6 py-3.5 rounded-full bg-[#161A18] border border-[#2F3126] text-[#F3FFC9] hover:border-[#F3FFC9]/40 text-[14px] font-medium transition-all no-underline">
+            View deliverables ↓
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         02. RELATED SERVICES IN REGION
+         ========================================== -->
+    <section class="site-section bg-black py-16 md:py-24 border-t border-[#2F3126]/50">
+      <div class="site-container">
+        <div class="max-w-[700px] mb-10 md:mb-12">
+          <span class="text-[#BBC1A7] text-[13px] uppercase tracking-widest font-mono font-medium">
+            Also in {content.country}
+          </span>
+          <h2 class="text-[#F3FFC9] text-[28px] sm:text-[36px] md:text-[42px] font-normal tracking-[-0.02em] leading-tight m-0 mt-2">
+            Related execution services
+          </h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {content.related.map((link) => (
+            <a href={link.href} class="p-7 bg-[#161A18] rounded-[24px] border border-[#2F3126] hover:border-[#F3FFC9]/40 transition-all duration-300 no-underline text-inherit flex flex-col justify-between group">
+              <div>
+                <h3 class="m-0 text-[#F3FFC9] text-[20px] font-medium mb-3 group-hover:text-white transition-colors">{link.label}</h3>
+                <p class="m-0 text-[#A9AD9B] text-[14px] leading-relaxed">{link.desc}</p>
+              </div>
+              <span class="text-[#F3FFC9] text-[13px] font-medium mt-6 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                Open page →
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         03. CORE OFFERINGS / DELIVERABLES
+         ========================================== -->
+    <section id="offerings" class="site-section bg-black py-20 md:py-28 border-t border-[#2F3126]/50">
+      <div class="site-container">
+        <div class="max-w-[750px] mb-12 md:mb-16">
+          <span class="text-[#BBC1A7] text-[13px] uppercase tracking-widest font-mono font-medium">
+            Deliverables
+          </span>
+          <h2 class="text-[#F3FFC9] text-[32px] sm:text-[44px] md:text-[52px] font-normal tracking-[-0.02em] leading-tight m-0 mt-3">
+            {content.offeringsHeading}
+          </h2>
+          <p class="text-[#A9AD9B] text-[16px] sm:text-[18px] font-normal leading-[1.6] mt-4 m-0">
+            {content.offeringsIntro}
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {content.offerings.map((item, idx) => (
+            <div class="p-8 bg-[#161A18] rounded-[24px] border border-[#2F3126] hover:border-[#F3FFC9]/30 transition-all duration-300 flex flex-col justify-between">
+              <div>
+                <span class="text-xs font-mono text-[#F3FFC9] bg-[#2F3126] px-3 py-1 rounded-full w-fit mb-4 inline-block">
+                  0{idx + 1}
+                </span>
+                <h3 class="m-0 text-[#F3FFC9] text-[20px] font-medium mb-3">{item.title}</h3>
+                <p class="m-0 text-[#A9AD9B] text-[14px] leading-relaxed">{item.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         04. REGULATORY PROOF & ARCHITECTURE
+         ========================================== -->
+    <section class="site-section bg-black py-20 md:py-28 border-t border-[#2F3126]/50">
+      <div class="site-container">
+        <div class="max-w-[750px] mb-12 md:mb-16">
+          <span class="text-[#BBC1A7] text-[13px] uppercase tracking-widest font-mono font-medium">
+            Institutional Rigor
+          </span>
+          <h2 class="text-[#F3FFC9] text-[32px] sm:text-[44px] md:text-[52px] font-normal tracking-[-0.02em] leading-tight m-0 mt-3">
+            {content.proofHeading}
+          </h2>
+          <p class="text-[#A9AD9B] text-[16px] sm:text-[18px] font-normal leading-[1.6] mt-4 m-0">
+            {content.proofIntro}
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {content.proof.map((item) => (
+            <div class="p-8 bg-[#161A18] rounded-[24px] border border-[#2F3126] hover:border-[#F3FFC9]/30 transition-all duration-300">
+              <h3 class="m-0 text-[#F3FFC9] text-[20px] font-medium mb-3">{item.title}</h3>
+              <p class="m-0 text-[#A9AD9B] text-[15px] leading-relaxed">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+        {content.citations.length > 0 && (
+          <div class="mt-8 pt-6 border-t border-[#2F3126]/60 text-sm text-[#A9AD9B]">
+            <span>Sources & references: </span>
+            {content.citations.map((cite, i) => (
+              <span>
+                {i > 0 && " · "}
+                <a href={cite.href} class="text-[#F3FFC9] hover:underline" rel={cite.href.startsWith("http") ? "noopener noreferrer" : undefined} target={cite.href.startsWith("http") ? "_blank" : undefined}>{cite.label}</a>
+              </span>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+
+    <!-- ==========================================
+         05. INDUSTRY SPECIALIZATIONS (IF ANY)
+         ========================================== -->
+    {content.industries && content.industriesHeading && (
+      <section class="site-section bg-black py-20 md:py-28 border-t border-[#2F3126]/50">
+        <div class="site-container">
+          <div class="max-w-[750px] mb-12 md:mb-16">
+            <h2 class="text-[#F3FFC9] text-[32px] sm:text-[44px] md:text-[52px] font-normal tracking-[-0.02em] leading-tight m-0">
+              {content.industriesHeading}
+            </h2>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {content.industries.map((item) => (
+              <div class="p-8 bg-[#161A18] rounded-[24px] border border-[#2F3126] hover:border-[#F3FFC9]/30 transition-all duration-300">
+                <h3 class="m-0 text-[#F3FFC9] text-[20px] font-medium mb-3">{item.title}</h3>
+                <p class="m-0 text-[#A9AD9B] text-[14px] leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- ==========================================
+         06. FREQUENTLY ASKED QUESTIONS
+         ========================================== -->
+    <section class="site-section bg-black py-20 md:py-28 border-t border-[#2F3126]/50">
+      <div class="site-container">
+        <div class="max-w-[700px] mb-12 md:mb-16">
+          <span class="text-[#BBC1A7] text-[13px] uppercase tracking-widest font-mono font-medium">
+            Got Questions?
+          </span>
+          <h2 class="text-[#F3FFC9] text-[32px] sm:text-[44px] md:text-[52px] font-normal tracking-[-0.02em] leading-tight m-0 mt-3">
+            {content.country} FAQs
+          </h2>
+        </div>
+        <div class="flex flex-col gap-4 max-w-[900px]">
+          {content.faqs.map((faq) => (
+            <details class="group bg-[#161A18] border border-[#2F3126] hover:border-[#F3FFC9]/30 rounded-[20px] p-6 transition-all">
+              <summary class="flex items-center justify-between cursor-pointer list-none text-[#F3FFC9] text-[17px] sm:text-[18px] font-medium">
+                <span>{faq.q}</span>
+                <span class="w-8 h-8 rounded-full bg-[#2F3126] text-[#F3FFC9] flex items-center justify-center text-lg transition-transform group-open:rotate-45 shrink-0 ml-4">
+                  +
+                </span>
+              </summary>
+              <p class="text-[#A9AD9B] text-[15px] leading-relaxed m-0 mt-4 pt-4 border-t border-[#2F3126]/60">
+                {faq.a}
+              </p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         07. CONSULTATION FORM & BRIEF
+         ========================================== -->
+    <section id="quote-form" class="site-section bg-black py-20 md:py-28 border-t border-[#2F3126]/50 scroll-mt-20">
+      <div class="site-container">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+          <div class="lg:col-span-6 flex flex-col gap-4">
+            <span class="text-[#BBC1A7] text-[13px] uppercase tracking-widest font-mono font-medium">
+              Start Your Build
+            </span>
+            <h2 class="text-[#F3FFC9] text-[32px] sm:text-[44px] md:text-[52px] font-normal leading-tight tracking-tight m-0">
+              {content.ctaHeading}
+            </h2>
+            <p class="text-[#A9AD9B] text-[16px] sm:text-[18px] leading-relaxed m-0 mt-2">
+              {content.ctaBody}
+            </p>
+          </div>
+          <div class="lg:col-span-6 bg-[#161A18] p-8 md:p-10 rounded-[28px] border border-[#2F3126] flex flex-col gap-6">
+            <h3 class="text-[#F3FFC9] text-[22px] sm:text-[24px] font-medium m-0">
+              {content.serviceType} · {content.country}
+            </h3>
+            <p class="text-[#A9AD9B] text-[14px] leading-relaxed m-0">
+              Typical reply window is one business day on {content.country === "Qatar" ? "Asia/Qatar" : "Asia/Riyadh"} time. Connect directly or send your project brief.
+            </p>
+            <a
+              href={`/contact/?market=${encodeURIComponent(content.country)}&service=${content.defaultService}`}
+              class="btn-solid w-full text-center"
+            >
+              Open the project brief →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <CtaBand />
+    <Footer />
+  </div>
+</Layout>

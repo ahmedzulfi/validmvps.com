@@ -1,0 +1,65 @@
+---
+import ServiceDetailTemplate from "../../components/ServiceDetailTemplate.astro";
+
+const details = [
+  "Our specialized SaaS Application Development service is engineered to help startup founders and enterprise teams build secure, multi-tenant software platforms. Whether you are launching a B2B SaaS target for enterprise clients or a high-volume B2C consumer application, we design your database architecture, authentication gates, and API workflows to support institutional growth from day one.",
+  "Setting up the plumbing of a modern SaaS is a repetitive and time-consuming engineering challenge. We handle all core infrastructure prerequisites including multi-tenant database routing, role-based access control (RBAC), subscription payment systems (Stripe, Paddle, or local gateways), webhook event processing, and admin management dashboards. This ensures you can focus entirely on your unique value proposition, marketing, and customer acquisition rather than reinventing the wheel.",
+  "At ValidMVPs, we build codebases that you own. Unlike traditional agencies that build proprietary locked portals, we guarantee 100% intellectual property and repository ownership from the very first commit. All builds use clean, modern, and production-grade technologies (like Next.js, Node.js, Prisma, and PostgreSQL), allowing you to raise venture funding and hand over a professional, well-documented product to your internal engineering team seamlessly.",
+  "We serve startup ecosystems globally. If you are targeting localized compliance and regional hosting, check out our dedicated pages for SaaS development in <a href=\"/abu-dhabi/saas-development/\" class=\"underline\">Abu Dhabi (UAE)</a>, the <a href=\"/uk/saas-development/\" class=\"underline\">United Kingdom</a>, and <a href=\"/london/saas-development/\" class=\"underline\">London</a>."
+];
+
+const benefits = [
+  "Multi-Tenant Database Separation",
+  "Stripe Subscription Billing Built-In",
+  "Granular Role-Based Access Gateways",
+  "100% GitHub Repository & IP Ownership"
+];
+
+const specs = [
+  { label: "Core Stack", value: "React / Next.js, TypeScript, Node.js, PostgreSQL" },
+  { label: "Infrastructure Setup", value: "Vercel Serverless or AWS Container Hosting" },
+  { label: "Critical SaaS APIs", value: "Clerk, Supabase, Stripe, Segment & Resend" },
+  { label: "Delivery Speed", value: "4 to 8 Weeks Interactive Sprints" }
+];
+
+const saasSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What are SaaS application development services?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SaaS application development services cover the end-to-end design, architecture, and engineering of subscription-based web applications. This includes building multi-tenant databases, integrating payment processors like Stripe, implementing secure user authentication, and preparing the infrastructure for growth."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why should startups use a specialized SaaS development agency rather than hire in-house initially?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hiring a full in-house team takes months and costs significant capital before any code is written. A specialized agency like ValidMVPs provides an experienced, coordinated engineering team that can deliver a production-ready, investor-ready SaaS MVP in 4 to 8 weeks, helping you validate the product quickly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who owns the code and intellectual property of the SaaS product?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You retain 100% ownership of the repository, codebase, designs, and database setups. We grant complete IP ownership to you from day one, ensuring no vendor lock-in and allowing your internal developers to easily take over when ready."
+      }
+    }
+  ]
+});
+---
+
+<ServiceDetailTemplate
+  title="SaaS App Development Services"
+  description="Build and launch high-performance, multi-tenant subscription software. We design secure, investor-ready SaaS products in weeks, not months."
+  heroImage="/images/blog/developer-coding.jpg"
+  details={details}
+  benefits={benefits}
+  specs={specs}
+  customSchema={saasSchema}
+/>

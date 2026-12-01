@@ -1,14 +1,83 @@
 ---
 /**
- * Services Page
- * Detailed list of fast-execution development services.
+ * Services Page — ValidMVPs
+ * Exact 1:1 match of Framer Template (https://validmvpanecy.framer.website/service)
  */
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
-import ServicesHero from '../components/ServicesHero.astro';
-import ServicesSection from '../components/Services.astro';
-import FAQ from '../components/FAQ.astro';
 import Footer from '../components/Footer.astro';
+import ServiceLinks from '../components/ServiceLinks.astro';
+
+const topServices = [
+  {
+    image: "/images/blog/developer-coding.jpg",
+    title: "End-to-End MVP Development",
+    desc: "We build functional, usable products that can onboard real users and collect feedback. From auth systems to dashboards, we handle it all.",
+    tags: ["Full-Stack Development", "Authentication Systems", "Database Architecture", "Investor-Ready UI/UX"],
+    href: "/services/mvp-development/"
+  },
+  {
+    image: "/images/blog/developer-focus.jpg",
+    title: "Prototypes to Production",
+    desc: "Bridging the gap for founders using Replit or no-code tools. We turn rough prototypes into structured, scalable production systems.",
+    tags: ["Replit Migration", "Code Refactoring", "Scalability Optimization", "CI/CD Setup"],
+    href: "/replit-to-production/"
+  },
+  {
+    image: "/images/blog/ai-tech.jpg",
+    title: "AI & Emerging Tech Integration",
+    desc: "Differentiate early by incorporating AI-driven features like automation, data processing, and intelligent workflows into your MVP.",
+    tags: ["LLM Integration", "AI-Driven Automation", "Intelligent Workflows", "Data Processing"],
+    href: "/services/ai-integration/"
+  },
+];
+
+const bottomServices = [
+  {
+    image: "/images/blog/code-screen.jpg",
+    title: "Modern Tech Stacks",
+    desc: "Build on a solid foundation. We use widely adopted technologies like MERN, PostgreSQL, and Cloud services for maximum longevity.",
+    tags: ["MERN (React/Node)", "PostgreSQL / MongoDB", "Cloud Deployment", "API Development"],
+    href: "/services/tech-stack/"
+  },
+  {
+    image: "/images/blog/team-meeting.webp",
+    title: "Rapid Iteration & Delivery",
+    desc: "Direct communication and continuous delivery. See progress weekly and refine your product direction in real time.",
+    tags: ["Weekly Sprints", "Direct Founder Access", "Rapid Prototyping", "Continuous Feedback"],
+    href: "/services/rapid-iteration/"
+  },
+  {
+    image: "/images/blog/team-collaboration.jpg",
+    title: "Technical Strategy & Partnership",
+    desc: "We act as your technical co-founder, translating business ideas into software that meets market trends and user expectations.",
+    tags: ["Strategic Consulting", "Roadmap Planning", "Founder-Led Design", "Growth Ready Architecture"],
+    href: "/services/technical-partnership/"
+  },
+];
+
+const statistics = [
+  {
+    value: "14",
+    desc: "Products shipped for real operators",
+    icon: "/images/services/stat-roi.svg"
+  },
+  {
+    value: "5",
+    desc: "Countries served",
+    icon: "/images/services/stat-countries.svg"
+  },
+  {
+    value: "100%",
+    desc: "Code and IP ownership on every project",
+    icon: "/images/services/stat-success.svg"
+  },
+  {
+    value: "4–8",
+    desc: "Weeks to a production MVP",
+    icon: "/images/services/stat-projects.svg"
+  }
+];
 ---
 
 <Layout 
@@ -21,24 +90,168 @@ import Footer from '../components/Footer.astro';
 			"@type": "WebPage",
 			"name": "Fast-Execution Development & MVP Construction",
 			"description": "We focus on delivering complete MVPs that are usable products. From technical strategy to AI integration and scalable tech stacks.",
-			"url": "https://validmvps.vercel.app/services"
+			"url": "https://www.validmvps.studio/services/"
 		}
 	</script>
-	<main class="min-h-screen bg-[#F6F7FF]">
+
+	<main class="min-h-screen bg-black text-[#E0E3E0] overflow-x-hidden selection:bg-[#F3FFC9] selection:text-black flex flex-col justify-between">
 		<Navbar />
 		
 		<div id="main-content" class="sr-only">Main Content Starts Here</div>
 		
-		<ServicesHero />
+		<!-- ==========================================
+		     01. MAIN BENTO CONTAINER (HERO + 6 SERVICES)
+		     ========================================== -->
+		<div class="w-full px-2 sm:px-3.5 pt-2 sm:pt-3">
+			<section class="bg-[#161A18] rounded-[24px] sm:rounded-[36px] pt-32 sm:pt-40 md:pt-48 pb-16 sm:pb-24 px-4 sm:px-8 relative overflow-hidden w-full">
+				
+				<!-- Hero Top Header -->
+				<div class="max-w-[760px] mx-auto text-center mb-12 sm:mb-16">
+					<h1 class="text-[#F3FFC9] text-[38px] sm:text-[50px] md:text-[62px] font-normal leading-[1.1] tracking-[-0.03em] m-0">
+						Fast-Execution Development
+					</h1>
+					<p class="text-[#A9AD9B] text-[15px] sm:text-[16px] md:text-[17px] font-normal leading-[1.45] max-w-[700px] mx-auto mt-4 mb-0">
+						Helping founders launch faster and scale further with technical execution that prioritizes speed, clarity, and practicality.
+					</p>
+				</div>
 
-		<ServicesSection />
+				<!-- Row 1: 3 Equal Large Bento Cards -->
+				<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 max-w-[1200px] mx-auto">
+					{topServices.map((item) => (
+						<a 
+							href={item.href}
+							class="bg-black rounded-[24px] sm:rounded-[30px] p-5 sm:p-6 flex flex-col justify-between border border-transparent hover:border-[#2F3126] transition-all duration-300 group no-underline"
+						>
+							<div>
+								<!-- Square Image Container -->
+								<div class="rounded-[20px] overflow-hidden aspect-square w-full mb-5 bg-[#0E100F]">
+									<img
+										src={item.image}
+										alt={item.title}
+										class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+										loading="lazy"
+									/>
+								</div>
 
-		<FAQ />
+								<!-- Card Title -->
+								<h2 class="text-[#F3FFC9] text-[22px] sm:text-[25px] font-normal leading-[1.25] tracking-[-0.01em] m-0 mb-2.5">
+									{item.title}
+								</h2>
 
+								<!-- Card Description -->
+								<p class="text-[#A9AD9B] text-[15px] sm:text-[16px] leading-[1.4] m-0 mb-6">
+									{item.desc}
+								</p>
+							</div>
+
+							<!-- Tag Pills -->
+							<div class="flex flex-wrap gap-2 pt-2">
+								{item.tags.map((tag) => (
+									<span class="px-3.5 py-1.5 rounded-full bg-[#0E100F] text-[#A9AD9B] text-[13px] font-normal border border-white/[0.04]">
+										{tag}
+									</span>
+								))}
+							</div>
+						</a>
+					))}
+				</div>
+
+				<!-- Row 2: 3 Equal Large Bento Cards -->
+				<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 max-w-[1200px] mx-auto mt-5">
+					{bottomServices.map((item) => (
+						<a 
+							href={item.href}
+							class="bg-black rounded-[24px] sm:rounded-[30px] p-5 sm:p-6 flex flex-col justify-between border border-transparent hover:border-[#2F3126] transition-all duration-300 group no-underline"
+						>
+							<div>
+								<!-- Square Image Container -->
+								<div class="rounded-[20px] overflow-hidden aspect-square w-full mb-5 bg-[#0E100F]">
+									<img
+										src={item.image}
+										alt={item.title}
+										class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+										loading="lazy"
+									/>
+								</div>
+
+								<!-- Card Title -->
+								<h2 class="text-[#F3FFC9] text-[22px] sm:text-[25px] font-normal leading-[1.25] tracking-[-0.01em] m-0 mb-2.5">
+									{item.title}
+								</h2>
+
+								<!-- Card Description -->
+								<p class="text-[#A9AD9B] text-[15px] sm:text-[16px] leading-[1.4] m-0 mb-6">
+									{item.desc}
+								</p>
+							</div>
+
+							<!-- Tag Pills -->
+							<div class="flex flex-wrap gap-2 pt-2">
+								{item.tags.map((tag) => (
+									<span class="px-3.5 py-1.5 rounded-full bg-[#0E100F] text-[#A9AD9B] text-[13px] font-normal border border-white/[0.04]">
+										{tag}
+									</span>
+								))}
+							</div>
+						</a>
+					))}
+				</div>
+
+			</section>
+		</div>
+
+		<!-- ==========================================
+		     02. STATISTIC SECTION (EXACT FRAMER MATCH)
+		     ========================================== -->
+		<section class="w-full py-20 sm:py-28 px-4 sm:px-8">
+			<div class="max-w-[1200px] mx-auto">
+				<!-- Stat Cards Grid -->
+				<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-8 sm:mb-12">
+					{statistics.map((stat) => (
+						<div class="border border-[#2F3126] rounded-[24px] sm:rounded-[30px] p-6 sm:p-8 flex flex-col justify-between min-h-[220px] sm:min-h-[260px]">
+							<div>
+								<h3 class="text-[#F3FFC9] text-[34px] sm:text-[44px] font-normal leading-none tracking-tight m-0 mb-3">
+									{stat.value}
+								</h3>
+								<p class="text-[#A9AD9B] text-[14px] sm:text-[16px] leading-[1.3] m-0">
+									{stat.desc}
+								</p>
+							</div>
+							<div class="mt-6 flex items-center">
+								<img 
+									src={stat.icon} 
+									alt="Statistics Icon" 
+									class="w-10 h-10 object-contain"
+									loading="lazy"
+								/>
+							</div>
+						</div>
+					))}
+				</div>
+
+				<!-- Stats Note -->
+				<p class="text-center text-[#A9AD9B] text-[14px] sm:text-[16px] leading-[1.4] max-w-[700px] mx-auto m-0">
+					Our numbers represent focused execution: scoped builds, practical architecture, and reliable product foundations designed for early users and investor conversations.
+				</p>
+			</div>
+		</section>
+
+		<!-- ==========================================
+		     03. UNIFIED SITE FOOTER (SAME AS HOME)
+		     ========================================== -->
+		<ServiceLinks heading="All services" items={[
+		  { href: "/services/mvp-development/", title: "MVP development", desc: "Fixed-price production MVPs in 4–8 weeks, from $3,999." },
+		  { href: "/services/lovable-export/", title: "Lovable export to production", desc: "Move a Lovable prototype to code you own, from $1,499." },
+		  { href: "/services/lovable-export-to-vercel-aws/", title: "Deploy Lovable to Vercel or AWS", desc: "Hosting, environments and CI/CD for an exported Lovable app." },
+		  { href: "/services/lovable-export-to-mobile-apps/", title: "Lovable to iOS and Android", desc: "Wrap a Lovable app for the App Store and Google Play." },
+		  { href: "/replit-to-production/", title: "Replit to production", desc: "Migrate a Replit prototype to cloud infrastructure you own." },
+		  { href: "/services/saas-app-development/", title: "SaaS app development", desc: "Multi-tenant SaaS with auth, billing and dashboards." },
+		  { href: "/services/saas-development-agency-qatar/", title: "SaaS development in Qatar", desc: "SaaS builds for Doha teams, scoped after a short call." },
+		  { href: "/services/ai-integration/", title: "AI integration", desc: "LLM features, RAG and agents added to your product." },
+		  { href: "/services/technical-partnership/", title: "Technical partnership", desc: "Ongoing engineering support after launch." },
+		  { href: "/guide/", title: "Independent deployment guide", desc: "Free guide to owning and deploying AI-built apps." }
+		]} />
 		<Footer />
 	</main>
 </Layout>
 
-<style is:global>
-  /* Page specific transitions or overrides if needed */
-</style>

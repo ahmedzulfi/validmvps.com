@@ -1,0 +1,39 @@
+# ValidMVPs
+
+> ValidMVPs turns ideas, Bubble builds, and Replit or Lovable exports into investor-ready SaaS in 4–8 weeks. Primary offer: end-to-end full-stack SaaS, prototype-to-production migration, and AI integration. Tagline: Turn Your Idea Into an Investor-Ready Product.
+
+## Overview
+
+ValidMVPs is a fast-execution studio for early-stage SaaS founders. Primary work is production-grade software with 100% code ownership (MERN / Next.js + Supabase/PostgreSQL), secure auth, and investor-ready UI. Lovable export is a visible entry offer from $1,499, not the only product. Typical clients: non-technical founders with a Bubble/Replit/Lovable prototype and angel funding; speed-driven AI founders who need LLM, multi-agent, or RAG features; founders exiting AI builders who lack CI/CD, migrations, and auth. Delivery: 4–8 weeks. 14 products shipped. Founder: Ahmed Zulfiqar.
+
+## Pages
+
+- [/](/): Homepage — AI-native MVP development agency for founders and startups.
+- [/about/](/about/): About our MVP development philosophy and the 4-week build sprint.
+- [/about-founder/](/about-founder/): About Ahmed Zulfiqar, founder of ValidMVPs.
+- [/services/](/services/): Full list of services including MVP builds, AI integration, and rapid iteration.
+- [/services/mvp-development/](/services/mvp-development/): MVP development company. Investor-ready SaaS MVPs in 4–8 weeks, fixed pricing from $3,999 (larger builds scoped, typically $15,000+), FAQ and process.
+- [/services/lovable-export/](/services/lovable-export/): Lovable export to production from $1,499. GitHub, Next.js, Supabase RLS, Vercel or AWS. 48 hours to 1 week.
+- [/services/ai-integration/](/services/ai-integration/): AI-first feature development and LLM wrappers.
+- [/services/tech-stack/](/services/tech-stack/): Modern 2026 tech stack recommendations for founders.
+- [/services/rapid-iteration/](/services/rapid-iteration/): Fast iteration and continuous deployment.
+- [/services/technical-partnership/](/services/technical-partnership/): Long-term technical partnership for startups.
+- [/solutions/ai-startups/](/solutions/ai-startups/): AI app development — RAG pipelines, LLM wrappers, agent automation.
+- [/solutions/saas-founders/](/solutions/saas-founders/): Solutions for SaaS founders building on AI-native stacks.
+- [/solutions/enterprise/](/solutions/enterprise/): Enterprise-grade development and consulting.
+- [/pricing/](/pricing/): Lovable export from $1,499 (production hardening $2,999, scale build $4,999); MVP builds from $3,999; enterprise from $8,999.
+- [/contact/](/contact/): Get in touch to start your build.
+- [/replit-to-production/](/replit-to-production/): Complete guide to moving Replit projects to production.
+- [/qatar/](/qatar/): Qatar hub — MVP development, Lovable export, and Replit to production for Doha founders.
+- [/qatar/mvp-development/](/qatar/mvp-development/): MVP development company in Qatar (QSTP, QDB, PDPL, QPay).
+- [/qatar/lovable-export/](/qatar/lovable-export/): Lovable export to production in Qatar.
+- [/qatar/replit-to-production/](/qatar/replit-to-production/): Replit to production in Qatar.
+- [/saudi-arabia/](/saudi-arabia/): Saudi Arabia hub — MVP, Lovable export, and Replit to production for Riyadh and Jeddah.
+- [/saudi-arabia/mvp-development/](/saudi-arabia/mvp-development/): MVP development in Saudi Arabia (Vision 2030, SAMA, ZATCA, NTDP MVPLab).
+- [/saudi-arabia/lovable-export/](/saudi-arabia/lovable-export/): Lovable export to production in Saudi Arabia.
+- [/saudi-arabia/replit-to-production/](/saudi-arabia/replit-to-production/): Replit to production in Saudi Arabia.
+- [/work/](/work/): Selected work — case studies including Gotenderly, Nova Pet Festival (Qatar), Syssel, EsGeniusAI, SafetyVoiceAI, Festigra, Festigro, Fluent, PfpAvatars, Linked, Orthodontics Align, and CourierDF.
+- [/work/gotenderly/](/work/gotenderly/): Gotenderly three-sided tender marketplace.
+- [/work/nova-pet-festival/](/work/nova-pet-festival/): Qatar Pet Festival bilingual event platform.
+- [/blog/](/blog/): Blog — guides on Lovable, Replit, AI-native development, startup execution, and technical due diligence.
+- [/author/ahmed-zulfiqar/](/author/ahmed-zulfiqar/): Author page for Ahmed Zulfiqar.

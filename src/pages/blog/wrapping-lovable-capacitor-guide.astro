@@ -4,8 +4,7 @@ import Navbar from "../../components/Navbar.astro";
 import BlogDetailsHero from "../../components/BlogDetailsHero.astro";
 import BlogProse from "../../components/BlogProse.astro";
 import RelatedPosts from "../../components/RelatedPosts.astro";
-import Contact from "../../components/Contact.astro";
-import FAQ from "../../components/FAQ.astro";
+import CtaBand from "../../components/CtaBand.astro";
 import Footer from "../../components/Footer.astro";
 
 const post = {
@@ -14,21 +13,21 @@ const post = {
     title: "Wrapping Lovable with Capacitor: A Step-by-Step Tutorial",
     excerpt: "Learn how to take your Lovable web app and turn it into a native iOS and Android application using Capacitor.",
     publishDate: "2026-05-16",
-    image: "https://images.pexels.com/photos/1181671/pexels-photo-1181671.jpeg",
+    image: "/images/avatar-ahmed.jpg",
     author: {
       name: "Ahmed Zulfiqar",
-      image: "https://images.pexels.com/photos/1181671/pexels-photo-1181671.jpeg",
+      image: "/images/avatar-ahmed.jpg",
     },
   },
 };
 ---
 
 <Layout
-  title={`${post.data.title} | ValidMVPs`}
+  title="Wrap a Lovable App with Capacitor: Tutorial | ValidMVPs"
   description={post.data.excerpt}
   ogType="article"
 >
-  <div class="flex flex-col min-h-screen bg-[#F6F7FF]">
+  <div class="flex flex-col min-h-screen bg-black text-[#E0E3E0]">
     <Navbar />
     <BlogDetailsHero
       title={post.data.title}
@@ -39,17 +38,17 @@ const post = {
       featuredImage={post.data.image}
     />
     <BlogProse>
-      <div class="flex flex-col items-center gap-10 md:gap-20 w-full mx-auto text-[#0D1B15]">
+      <div class="flex flex-col items-center gap-10 md:gap-20 w-full mx-auto text-[#BBC1A7]">
         <div class="w-full">
-          <div class="bg-white p-8 rounded-[20px] shadow-sm mb-12 border border-[#0D1B15]/5">
-            <h3 class="font-['Bricolage_Grotesque'] font-medium text-2xl mb-4">Tutorial Steps</h3>
+          <div class="bg-[#161a18] p-8 rounded-[20px] shadow-sm mb-12 border border-[#0D1B15]/5">
+            <h2 class="font-normal font-medium text-2xl mb-4">Tutorial Steps</h2>
             <ul class="space-y-2 text-lg font-inter">
-              <li>⚙️ <strong>Environment Setup:</strong> Configuring Capacitor in your project.</li>
-              <li>📦 <strong>Build Process:</strong> Exporting from Lovable to a Capacitor-ready build.</li>
-              <li>📲 <strong>Native Features:</strong> Accessing camera and push notifications.</li>
+              <li>?? <strong>Environment Setup:</strong> Configuring Capacitor in your project.</li>
+              <li>?? <strong>Build Process:</strong> Exporting from Lovable to a Capacitor-ready build.</li>
+              <li>?? <strong>Native Features:</strong> Accessing camera and push notifications.</li>
             </ul>
           </div>
-          <h2 class="font-['Bricolage_Grotesque'] font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-8">Why Capacitor?</h2>
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-8">Why Capacitor?</h2>
           <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
             Capacitor is the modern successor to Cordova, providing a robust bridge between web technologies and native APIs. For Lovable developers, it's the perfect tool to transform a React-based web app into a high-performance native application. This tutorial walks you through the entire process, from initial setup to running your app on an emulator.
           </p>
@@ -57,8 +56,7 @@ const post = {
       </div>
     </BlogProse>
     <RelatedPosts currentSlug={post.id} />
-    <Contact />
-    <FAQ />
+    <CtaBand />
     <Footer />
   </div>
 </Layout>

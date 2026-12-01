@@ -1,77 +1,212 @@
 ---
-/**
- * Blog Prose Component
- * Handles the main article content styling and layout.
- */
 ---
 
-<section class="w-full bg-[#F6F7FF] pb-24">
-  <div
-    class="w-full max-w-[1100px] px-6 md:px-12 mx-auto flex flex-col items-center"
-  >
-    <!-- Main Content Wrapper -->
-    <div class="w-full">
-      <!-- Article Body -->
-      <article class="prose prose-xl max-w-none reveal-on-scroll">
-        <slot />
-      </article>
+<section class="site-section bg-black !pt-4 !pb-20">
+  <div class="site-container max-w-[736px] mx-auto px-4 md:px-0">
+    <!-- Executive Summary / Direct Answer for AEO -->
+    <slot name="summary" />
+    
+    <!-- Article Body -->
+    <article class="prose prose-invert max-w-none text-[#BBC1A7] leading-[1.65] text-[16px]">
+      <slot />
+    </article>
 
-      <!-- Written By Section Expansion -->
-      <div
-        class="mt-20 pt-12 border-t border-[#E2E8F0] w-full flex flex-col md:flex-row items-center justify-between gap-8 h-min relative overflow-visible"
-      >
-        <div
-          class="flex items-center gap-4 flex-none flex-row overflow-visible p-0 h-min relative w-min"
-        >
-          <figure
-            class="m-0 rounded-2xl flex-none h-[68px] w-[68px] relative overflow-hidden"
-          >
-            <div class="rounded-[inherit] inset-0 absolute">
-              <img
-                src={"/images/325e7d76-c141-4a16-9ef2-690d6e75325a.png"}
-                alt="Ahmed Zulfiqar "
-                class="rounded-[inherit] block w-full h-full object-center object-cover"
-              />
-            </div>
-          </figure>
-          <div class="flex flex-col justify-center">
-            <p
-              class="m-0 font-['Inter'] text-[14px] text-[#0A0F1E]/70 leading-[1.2em]"
-            >
-              Written by
-            </p>
-            <p
-              class="m-0 font-['Inter'] text-[20px] font-medium w-[210px] text-[#0A0F1E] leading-[1.2em]"
-            >
-              Ahmed Zulfiqar
-            </p>
-            <p
-              class="m-0 font-['Inter'] text-[14px] text-[#0A0F1E]/70 leading-[1.2em]"
-            >
-              CEO & Founder
-            </p>
-          </div>
-        </div>
-
-        <div
-          class="flex-1 max-w-[450px] outline-none flex flex-col justify-start whitespace-pre-wrap shrink-0 min-h-0 relative break-words"
-        >
-          <p
-            class="m-0 font-['Inter'] text-[16px] text-[#0A0F1E]/70 leading-[1.5]"
-          >
-            Hey! I'm Ahmed Zulfiqar . CEO & Founder of ValidMVPs.
-          </p>
-        </div>
+    <!-- Author Card -->
+    <div class="mt-20 p-8 rounded-[20px] bg-[#161a18] border border-[#BBC1A7]/15 flex flex-col sm:flex-row items-center gap-6">
+      <img
+        src="/images/avatar-ahmed.jpg"
+        alt="Ahmed Zulfiqar"
+        class="w-16 h-16 rounded-full object-cover border border-[#F3FFC9]/30"
+      />
+      <div class="flex flex-col text-center sm:text-left">
+        <span class="text-xs font-mono text-[#BBC1A7] uppercase tracking-wider">Written by</span>
+        <h3 class="m-0 text-lg font-medium text-[#F3FFC9] mt-1">Ahmed Zulfiqar</h3>
+        <p class="m-0 mt-1 text-sm text-[#BBC1A7] leading-normal">
+          Founder & Product Engineer at ValidMVPs. Building investor-ready software in 4–8 weeks with Next.js, Supabase, and AI agents.
+        </p>
       </div>
     </div>
   </div>
 </section>
 
 <style is:global>
-  /* Custom prose overrides for ValidMVPs brand */
-  .prose h2,
+  /* Framer Blog Article Prose Typography & Styling */
+  .prose h1, .prose h2, .prose h3, .prose h4 {
+    font-family: inherit !important;
+  }
+
+  .prose h1 {
+    color: #F3FFC9 !important;
+    font-size: clamp(28px, 3.8vw, 40px) !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.03em !important;
+    margin-top: 2em !important;
+    margin-bottom: 0.8em !important;
+    line-height: 1.2 !important;
+  }
+
+  .prose h2 {
+    color: #F3FFC9 !important;
+    font-size: clamp(24px, 3vw, 32px) !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.02em !important;
+    margin-top: 2.2em !important;
+    margin-bottom: 0.8em !important;
+    line-height: 1.25 !important;
+  }
+
   .prose h3 {
-    margin-top: 2em;
-    margin-bottom: 0.5em;
+    color: #F3FFC9 !important;
+    font-size: clamp(20px, 2.4vw, 24px) !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.01em !important;
+    margin-top: 1.8em !important;
+    margin-bottom: 0.6em !important;
+    line-height: 1.3 !important;
+  }
+
+  .prose h4 {
+    color: #F3FFC9 !important;
+    font-size: 18px !important;
+    font-weight: 500 !important;
+    margin-top: 1.5em !important;
+    margin-bottom: 0.5em !important;
+  }
+
+  .prose p {
+    color: #BBC1A7 !important;
+    line-height: 1.65 !important;
+    font-size: 16px !important;
+    margin-bottom: 1.5em !important;
+  }
+
+  .prose strong, .prose b {
+    color: #FFFFFF !important;
+    font-weight: 600 !important;
+  }
+
+  .prose ul, .prose ol {
+    color: #BBC1A7 !important;
+    padding-left: 1.5em !important;
+    margin-bottom: 1.5em !important;
+  }
+
+  .prose ul {
+    list-style-type: disc !important;
+  }
+
+  .prose ol {
+    list-style-type: decimal !important;
+  }
+
+  .prose li {
+    margin-bottom: 0.6em !important;
+    line-height: 1.65 !important;
+    color: #BBC1A7 !important;
+  }
+
+  .prose li p {
+    margin-bottom: 0.3em !important;
+  }
+
+  .prose a {
+    color: #F3FFC9 !important;
+    text-decoration: underline !important;
+    text-underline-offset: 4px !important;
+    transition: opacity 0.2s ease;
+  }
+
+  .prose a:hover {
+    opacity: 0.8;
+  }
+
+  .prose blockquote {
+    border-left: none !important;
+    background: #161A18 !important;
+    border-radius: 20px !important;
+    padding: 28px 30px !important;
+    color: #FFFFFF !important;
+    font-style: normal !important;
+    font-size: clamp(16px, 2vw, 18px) !important;
+    line-height: 1.65 !important;
+    margin: 2.5em 0 !important;
+    border: 1px solid rgba(187, 193, 167, 0.1) !important;
+  }
+
+  .prose blockquote p {
+    color: #FFFFFF !important;
+    font-weight: 400 !important;
+    margin: 0 !important;
+  }
+
+  .prose pre {
+    background: #0E100F !important;
+    border: 1px solid rgba(187, 193, 167, 0.15) !important;
+    border-radius: 16px !important;
+    padding: 20px !important;
+    overflow-x: auto !important;
+    margin: 2em 0 !important;
+  }
+
+  .prose code {
+    color: #F3FFC9 !important;
+    font-family: var(--font-mono, monospace) !important;
+    font-size: 0.9em !important;
+  }
+
+  .prose img {
+    border-radius: 20px !important;
+    margin: 2em 0 !important;
+    width: 100% !important;
+  }
+
+  .prose iframe {
+    border-radius: 14px !important;
+    width: 100% !important;
+    aspect-ratio: 16 / 9 !important;
+    margin: 2em 0 !important;
+  }
+
+  /* Table styles in prose */
+  .prose table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    background: #161a18 !important;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+    margin: 2em 0 !important;
+    border: 1px solid rgba(187, 193, 167, 0.15) !important;
+  }
+
+  .prose th {
+    background: #0e100f !important;
+    color: #F3FFC9 !important;
+    padding: 14px 18px !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    border-bottom: 1px solid rgba(187, 193, 167, 0.15) !important;
+  }
+
+  .prose td {
+    padding: 14px 18px !important;
+    color: #BBC1A7 !important;
+    font-size: 14px !important;
+    border-bottom: 1px solid rgba(187, 193, 167, 0.08) !important;
+  }
+
+  .prose tr:last-child td {
+    border-bottom: none !important;
+  }
+
+  /* Universal dark override for legacy embedded cards in static pages */
+  .prose [class*="bg-white"] {
+    background-color: #161a18 !important;
+    border-color: rgba(187, 193, 167, 0.15) !important;
+    color: #BBC1A7 !important;
+  }
+
+  .prose [class*="text-[#0D1B15]"],
+  .prose [class*="text-black"] {
+    color: #BBC1A7 !important;
   }
 </style>

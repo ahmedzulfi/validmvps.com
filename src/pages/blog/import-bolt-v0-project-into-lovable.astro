@@ -1,0 +1,153 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import BlogDetailsHero from "../../components/BlogDetailsHero.astro";
+import BlogProse from "../../components/BlogProse.astro";
+import RelatedPosts from "../../components/RelatedPosts.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import Footer from "../../components/Footer.astro";
+
+const post = {
+  id: "import-bolt-v0-project-into-lovable",
+  data: {
+    title: "Moving from Bolt.new or v0 to Lovable: Importing AI-Generated Projects",
+    excerpt: "Already prototyped on Bolt.new or v0 by Vercel and want Lovable's editing loop and Cloud backend? Here's the cleanest path to import a Bolt or v0 export into Lovable.",
+    publishDate: "2026-05-20",
+    image: "/images/blog/developer-work.jpg",
+    author: {
+      name: "Ahmed Zulfiqar",
+      image: "/images/avatar-ahmed.jpg",
+    },
+  },
+};
+---
+
+<Layout
+  title="Import a Bolt.new or v0 Project into Lovable | ValidMVPs"
+  description="Prototyped on Bolt.new or v0 and want Lovable's editing loop and Cloud backend? The cleanest path to import a Bolt or v0 export into Lovable."
+  ogType="article"
+  datePublished={post.data.publishDate}
+  dateModified={post.data.publishDate}
+>
+  <script type="application/ld+json" slot="head" set:html={`{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Moving from Bolt.new or v0 to Lovable: Importing AI-Generated Projects",
+  "image": "https://www.validmvps.studio/images/blog/developer-work.jpg",
+  "author": { "@type": "Person", "@id": "https://www.validmvps.studio/about-founder/#person", "name": "Ahmed Zulfiqar", "url": "https://www.validmvps.studio/author/ahmed-zulfiqar/" },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://www.validmvps.studio/#organization",
+    "name": "ValidMVPs",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.validmvps.studio/images/LOGO.png"
+    }
+  },
+  "datePublished": "2026-05-20",
+  "dateModified": "2026-05-20",
+  "description": "Already prototyped on Bolt.new or v0 by Vercel and want Lovable's editing loop and Cloud backend? Here's the cleanest path to import a Bolt or v0 export into Lovable."
+}`} />
+
+  <div class="flex flex-col min-h-screen bg-black text-[#E0E3E0]">
+    <Navbar />
+
+    <BlogDetailsHero
+      title={post.data.title}
+      excerpt={post.data.excerpt}
+      authorName={post.data.author.name}
+      authorImage={post.data.author.image}
+      publishDate={new Date(post.data.publishDate).toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      })}
+      featuredImage={post.data.image}
+    />
+
+    <BlogProse>
+      <div slot="summary" class="bg-[var(--color-spring-green-8)]/5 border-l-4 border-[var(--color-spring-green-8)] p-8 rounded-r-2xl mb-12">
+        <h2 class="text-xl font-bold mb-2">Executive Summary</h2>
+        <p class="text-lg leading-relaxed opacity-80 italic">
+          Bolt.new and v0 generate React projects you can download as zip or push to GitHub. Once in a GitHub repo, Lovable can import them like any other Vite/React project. The trick is cleaning up tool-specific conventions (v0's shadcn aliases, Bolt's WebContainer assumptions) before the import.
+        </p>
+      </div>
+
+      <div class="flex flex-col items-center gap-10 md:gap-20 w-full mx-auto text-[#BBC1A7]">
+        <div class="w-full">
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-8">
+            Why Founders Move from Bolt or v0 to Lovable
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            Bolt and v0 are excellent for one-shot generation   describe a UI, get code. They're weaker at long-running iteration on a real codebase with a real backend. Lovable's combination of AI agent + Cloud (Postgres, auth, storage, edge functions) is built for that second phase: turning a generated prototype into a shipped product.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            Step 1   Export the Project to GitHub
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            In Bolt.new, use the "Push to GitHub" option. In v0, copy each generated component into a fresh repo or use v0's built-in shadcn project structure and push it. Make sure the repo boots locally with npm install &amp;&amp; npm run dev before you do anything else   debugging in Lovable's sandbox is harder than debugging on your laptop.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            Step 2   Normalize the Project Structure
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            v0 expects a Next.js shadcn project. To import into Lovable's TanStack Start template, you'll either port components into a fresh Lovable project, or keep them as a Vite/React project (v0 supports that too   pick "Vite" in the v0 settings before generating). Bolt projects are usually Vite-ready and need fewer changes.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            Step 3   Import into Lovable
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            Use "New Project" → "Import from GitHub" in Lovable. The agent installs deps and boots the preview. If you're importing a v0 Next.js project, expect failures   convert it to Vite first or scaffold a fresh Lovable project and copy components over.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            Step 4   Replace Mock Data with Lovable Cloud
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            Bolt and v0 typically hardcode mock data. Enable Lovable Cloud, ask the agent to "create a posts table matching the shape of this mock", and have it rewrite the components to query Cloud. This is where the prototype starts becoming an actual product.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            Step 5   Wire Up Auth
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            Add Lovable Cloud auth (email, Google, etc.) instead of hardcoded user objects. Wrap protected routes in the _authenticated layout pattern. The agent can do most of this in one prompt: "Add Supabase email auth with a login page and protect the /dashboard route."
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            Pitfalls Specific to v0
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            v0's shadcn paths sometimes use @/registry/new-york/* aliases that don't exist outside v0's template   search and replace these with @/components/ui/* before importing. v0 also assumes Next.js server actions for forms; convert these to TanStack Start server functions in Lovable.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            Pitfalls Specific to Bolt
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            Bolt projects sometimes ship with a /api directory expecting Node.js APIs. In Lovable, those become server routes under src/routes/api/ with a different signature. The agent can rewrite them, but review each one   auth and webhook routes especially.
+          </p>
+
+          <div class="my-16 p-10 bg-[#2F3126] rounded-[40px] text-[#BBC1A7]">
+            <h3 class="font-normal font-medium text-4xl mb-6">Ready to Ship?</h3>
+            <p class="text-xl mb-8 opacity-80">
+              We help founders consolidate from "5 AI tools and no shipped product" to a single Lovable codebase ready for users.
+            </p>
+            <a href="/contact/" class="inline-block px-8 py-4 bg-[#0D1B15] text-[#D1FC71] rounded-full font-bold hover:scale-105 transition-transform">
+              Book a Call
+            </a>
+          </div>
+        </div>
+      </div>
+    </BlogProse>
+
+    <RelatedPosts currentSlug={post.id} />
+
+    <CtaBand />
+    <Footer />
+  </div>
+</Layout>

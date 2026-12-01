@@ -1,0 +1,217 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "./Navbar.astro";
+import CtaBand from "./CtaBand.astro";
+import Footer from "./Footer.astro";
+import WorkCard from "./WorkCard.astro";
+import { caseStudies, type CaseStudy } from "../data/work";
+
+interface Props {
+  study: CaseStudy;
+}
+
+const { study } = Astro.props;
+const others = caseStudies.filter((item) => item.slug !== study.slug).slice(0, 2);
+const displayTitle = study.headline ?? study.title;
+const meta = [
+  { label: "Client", value: study.client },
+  { label: "Industry", value: study.industry },
+  { label: "Region", value: study.location },
+  { label: "Duration", value: study.duration },
+  { label: "Year", value: study.year },
+].filter((item) => Boolean(item.value));
+
+const schema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": `https://www.validmvps.studio/work/${study.slug}/#article`,
+  headline: study.title,
+  mainEntityOfPage: `https://www.validmvps.studio/work/${study.slug}/`,
+  description: study.seoDescription,
+  url: `https://www.validmvps.studio/work/${study.slug}/`,
+  author: { "@id": "https://www.validmvps.studio/#organization" },
+  publisher: { "@id": "https://www.validmvps.studio/#organization" },
+  about: study.services,
+  image: study.images[0]?.src
+    ? `https://www.validmvps.studio${study.images[0].src}`
+    : undefined,
+});
+---
+
+<Layout title={study.seoTitle} description={study.seoDescription} ogType="article">
+  <script type="application/ld+json" slot="head" set:html={schema} />
+  <div class="flex flex-col min-h-screen bg-black">
+    <Navbar />
+    <div id="main-content" class="sr-only">Main Content Starts Here</div>
+
+    <section class="relative w-full px-3 pt-3">
+      <div class="relative overflow-hidden rounded-[30px] bg-[#0e100f] text-[#e0e3e0] pt-32 md:pt-[160px] pb-16 md:pb-24">
+      <div class="pointer-events-none absolute inset-0" style="background: radial-gradient(ellipse at 20% 0%, rgba(243,255,201,0.08), transparent 50%), radial-gradient(ellipse at 90% 80%, rgba(47,49,38,0.7), transparent 45%);"></div>
+      <div class="relative w-full max-w-[1280px] px-5 md:px-16 mx-auto">
+        <a href="/work/" class="inline-flex items-center gap-2 mb-10 text-[#bbc1a7] font-inter text-sm no-underline hover:text-[#f3ffc9]">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"></path></svg>
+          All case studies
+        </a>
+        <p class="kicker mb-5">
+          {study.category}{study.status ? ` · ${study.status}` : ""}
+        </p>
+        <div class="flex items-start gap-5 mb-8">
+          <img
+            src={`/images/work/avatars/${study.slug}.jpg`}
+            alt=""
+            width="88"
+            height="88"
+            class="w-16 h-16 md:w-[88px] md:h-[88px] rounded-full object-cover border-2 border-white/20 shrink-0"
+          />
+          <h1 class="m-0 font-bricolage text-[40px] md:text-[68px] font-medium tracking-tight max-w-[1100px]">
+            {displayTitle}
+          </h1>
+        </div>
+        <p class="m-0 font-inter text-lg md:text-xl text-white/70 max-w-[720px] leading-relaxed">
+          {study.summary}
+        </p>
+      </div>
+      </div>
+    </section>
+
+    <section class="w-full bg-white py-8 md:py-10 border-b border-black/5">
+      <div class="w-full max-w-[1440px] px-6 md:px-[50px] mx-auto grid grid-cols-2 md:grid-cols-5 gap-6 md:gap-8">
+        {meta.map((item) => (
+          <div>
+            <p class="m-0 mb-1 font-inter text-[11px] uppercase tracking-[0.16em] text-black/40">{item.label}</p>
+            <p class="m-0 font-bricolage text-lg text-[#0D1B15]">{item.value}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="w-full bg-[#F6F7FF] py-10 md:py-16">
+      <div class="w-full max-w-[1440px] px-6 md:px-[50px] mx-auto">
+        <div class="overflow-hidden rounded-[32px] border border-black/5 bg-[#0D1B15] shadow-[0_40px_80px_rgba(13,27,21,0.12)]">
+          <img
+            src={study.images[0].src}
+            alt={study.images[0].alt}
+            class="w-full h-auto block"
+            width="1600"
+            height="900"
+            loading="eager"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="w-full bg-white py-16 md:py-24">
+      <div class="w-full max-w-[1440px] px-6 md:px-[50px] mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-12 lg:gap-20">
+        <div class="flex flex-col gap-12">
+          <div>
+            <h2 class="m-0 font-bricolage text-3xl md:text-4xl text-[#0D1B15] mb-4">Overview</h2>
+            <p class="m-0 font-inter text-lg text-black/70 leading-relaxed">{study.overview}</p>
+          </div>
+
+          {study.approach && study.approach.length > 0 && (
+            <div>
+              <h2 class="m-0 font-bricolage text-3xl md:text-4xl text-[#0D1B15] mb-6">Our approach</h2>
+              <ul class="m-0 p-0 list-none flex flex-col gap-4">
+                {study.approach.map((item) => (
+                  <li class="flex items-start gap-3 font-inter text-base text-black/70 leading-relaxed">
+                    <span class="mt-2 w-1.5 h-1.5 rounded-full bg-[#D1FC71] shrink-0"></span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {study.challenge && (
+              <div class="p-8 rounded-[20px] bg-[#161a18] border border-[#bbc1a7]/20">
+                <p class="m-0 mb-3 font-jost text-xs uppercase tracking-[0.18em] text-black/40">The challenge</p>
+                <p class="m-0 font-inter text-base text-black/70 leading-relaxed">{study.challenge}</p>
+              </div>
+            )}
+            {study.solution && (
+              <div class="p-8 rounded-[28px] bg-[#0D1B15] text-white">
+                <p class="m-0 mb-3 font-jost text-xs uppercase tracking-[0.18em] text-[#D1FC71]">The solution</p>
+                <p class="m-0 font-inter text-base text-white/75 leading-relaxed">{study.solution}</p>
+              </div>
+            )}
+          </div>
+        </div>
+
+        <aside class="lg:sticky lg:top-32 h-fit flex flex-col gap-8">
+          <div class="p-8 rounded-[20px] bg-[#161a18] border border-[#bbc1a7]/20">
+            <h2 class="m-0 font-bricolage text-2xl text-[#0D1B15] mb-5">Services</h2>
+            <ul class="m-0 p-0 list-none flex flex-col gap-3">
+              {study.services.map((s) => (
+                <li class="font-inter text-sm text-black/70 pb-3 border-b border-black/5 last:border-0 last:pb-0">{s}</li>
+              ))}
+            </ul>
+          </div>
+          {study.highlights && (
+            <div class="p-8 rounded-[28px] bg-white border border-black/5">
+              <h2 class="m-0 font-bricolage text-2xl text-[#0D1B15] mb-5">In the product</h2>
+              <ul class="m-0 p-0 list-none flex flex-col gap-3">
+                {study.highlights.map((s) => (
+                  <li class="flex items-start gap-3 font-inter text-sm text-black/70 leading-relaxed">
+                    <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#0D1B15] shrink-0"></span>
+                    {s}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </aside>
+      </div>
+    </section>
+
+    {study.metrics && study.metrics.length > 0 && (
+      <section class="w-full bg-[#0D1B15] text-white py-16 md:py-20">
+        <div class="w-full max-w-[1440px] px-6 md:px-[50px] mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
+          {study.metrics.map((m) => (
+            <div>
+              <p class="m-0 font-bricolage text-4xl md:text-5xl text-[#D1FC71]">{m.value}</p>
+              <p class="m-0 mt-3 font-inter text-sm text-white/60 leading-relaxed">{m.label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {study.images.length > 1 && (
+      <section class="w-full bg-[#F6F7FF] py-12 md:py-20">
+        <div class="w-full max-w-[1440px] px-6 md:px-[50px] mx-auto flex flex-col gap-8">
+          {study.images.slice(1).map((img) => (
+            <div class="overflow-hidden rounded-[32px] border border-black/5 bg-white">
+              <img src={img.src} alt={img.alt} class="w-full h-auto block" width="1600" height="900" loading="lazy" />
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="w-full bg-white py-16 md:py-24">
+      <div class="w-full max-w-[1440px] px-6 md:px-[50px] mx-auto">
+        <div class="flex items-end justify-between gap-6 mb-10">
+          <div>
+            <p class="m-0 font-jost text-sm uppercase tracking-[0.18em] text-[#0D1B15] mb-2">More work</p>
+            <h2 class="m-0 font-bricolage text-3xl md:text-4xl text-[#0D1B15]">Other case studies</h2>
+          </div>
+          <a href="/work/" class="hidden md:inline font-inter text-sm font-semibold text-[#0D1B15] no-underline">See all case studies →</a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {others.map((item) => (
+            <WorkCard study={item} variant="grid" />
+          ))}
+        </div>
+        <a
+          href="/contact/?from=work"
+          class="btn-solid inline-flex mt-12"
+        >
+          <span>Now, tell us about your product</span>
+        </a>
+      </div>
+    </section>
+    <CtaBand />
+    <Footer />
+  </div>
+</Layout>

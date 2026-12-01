@@ -1,0 +1,508 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import BlogDetailsHero from "../../components/BlogDetailsHero.astro";
+import BlogProse from "../../components/BlogProse.astro";
+import RelatedPosts from "../../components/RelatedPosts.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import Footer from "../../components/Footer.astro";
+
+const post = {
+  id: "technical-security-framework-vibe-coding",
+  data: {
+    title: "A Technical Security Framework and Prompt-Based Audit Guide for Low-Code and Vibe-Coded Applications",
+    excerpt: "The emergence of 'vibe coding' introduces critical security risks like CVE-2025-48757. Learn the 5 vulnerability typologies in Lovable and Replit, and use our two unified mega-prompts to audit and secure your app.",
+    publishDate: "2026-06-24",
+    image: "/images/blog/technical-security-framework-vibe-coding.webp",
+    author: {
+      name: "Ahmed Zulfiqar",
+      image: "/images/avatar-ahmed.jpg",
+    },
+  },
+};
+
+const blogSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": post.data.title,
+  "description": post.data.excerpt,
+  "image": `https://www.validmvps.studio${post.data.image}`,
+  "author": { "@type": "Person", "@id": "https://www.validmvps.studio/about-founder/#person", "name": "Ahmed Zulfiqar", "url": "https://www.validmvps.studio/author/ahmed-zulfiqar/" },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://www.validmvps.studio/#organization",
+    "name": "ValidMVPs",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.validmvps.studio/images/LOGO.png"
+    }
+  },
+  "datePublished": post.data.publishDate,
+  "dateModified": post.data.publishDate,
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://www.validmvps.studio/blog/${post.id}/`
+  }
+});
+
+const faqSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What security vulnerabilities are common in vibe-coded applications?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Empirical analyses show common vulnerabilities such as missing Row Level Security (RLS) in 89% of deployed apps, service role key exposure in 34%, direct user table queries in 41%, exposed secrets in client variables in 27%, and missing input validation in 73%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is CVE-2025-48757 and how does it affect Lovable apps?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "CVE-2025-48757 is a critical vulnerability identified in early 2025 that affected over 170 live Lovable applications. It exposed user databases, leaking sensitive personal data, administrative credentials, API tokens, and financial records to the public internet due to missing Row Level Security policies on dynamic tables."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can non-technical builders audit and fix Row Level Security (RLS)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Builders can use natural language prompts to direct their AI coding assistants (like Lovable or Replit) to list all tables, check if RLS is enabled, verify user ID checks (using auth.uid() = id), and automatically apply locking security policies."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the common security risks in Replit environments?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Key security risks in Replit include credentials in public Repls, uncontrolled AI agent database modifications, unprotected environment files (.env), shell command key exposure in logs, and inheriting active secrets during repo forks."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I verify the security posture of my vibe-coded app?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Start by using the ValidMVPs Security Audit Checklist: verify that the RLS Enabled badge is visible on all tables, audit admin key references, check VITE_ prefixes in client-side environment variables, query profile tables rather than auth.users directly, apply Zod validation boundaries, and run automated tools like Lovable's Security Scan or Replit Agent Scans."
+      }
+    }
+  ]
+});
+
+const lovableMegaPrompt = `Please perform a complete security audit and lock down our Lovable application and Supabase backend. Please execute the following security hardening steps:
+
+1. ENABLE ROW LEVEL SECURITY (RLS):
+   - Turn ON Row Level Security (RLS) for every single database table we have created.
+   - For each table, write a strict security policy checking the logged-in user's ID (e.g. auth.uid() = id or user_id).
+   - Ensure a logged-in user can ONLY read (SELECT), insert (INSERT), update (UPDATE), or delete (DELETE) their own records.
+   - Block all public read/write access unless the table is explicitly meant to be public (like a public catalog).
+
+2. AUDIT SECRET CREDENTIALS & API KEYS:
+   - Scan the entire codebase to ensure no API keys or passwords are written directly into our code.
+   - Replace any client-side usage of the administrative "service_role" key with the safe, public "anon" key.
+   - Strip the public "VITE_" prefix from any environment variables containing private secrets (e.g., Stripe secret keys, OpenAI keys) so they remain server-only.
+   - Move any code that makes third-party API calls using private keys to secure backend functions (like Supabase Edge Functions or a server-side route).
+
+3. SECURE USER DIRECTORIES:
+   - Check if we query the private "auth.users" table from the frontend.
+   - If yes, create a safe public "profiles" table with non-sensitive fields (id, display_name, avatar_url) and enable RLS on it.
+   - Write a database trigger to copy basic user details into this "profiles" table upon registration.
+   - Update all frontend screens and queries to fetch data from the safe "profiles" table instead of "auth.users".
+
+4. ADD INPUT VALIDATION:
+   - Integrate strict input verification (e.g., using a library like Zod) for all text areas, inputs, and file upload forms.
+   - Enforce character limits, valid email formats, and sanitize text to prevent cross-site scripting (XSS) or code injection.
+   - Restrict file upload types (e.g., JPEG/PNG only for images) and set maximum file sizes (e.g., 5MB).
+
+Please provide the exact SQL code executed for the database changes, list any files edited, and explain in simple, plain English how you secured our app.`;
+
+const replitMegaPrompt = `Please help me audit, secure, and isolate my Replit workspace from public exposure. Please perform these steps:
+
+1. SCAN FOR EXPOSED SECRETS:
+   - Search all workspace files (including any local ".env" files) for hardcoded passwords, private API keys, or database credentials.
+   - Check if there are credentials saved in terminal history logs or command shell files.
+   - Identify if duplicating (forking) this workspace would inherit active credentials.
+
+2. RELOCATE SECRETS TO THE NATIVE VAULT:
+   - Move all private environment variables and API keys from text files (like ".env") into the official Replit Secrets panel.
+   - Delete local ".env" files containing raw passwords to prevent them from being committed to public directories.
+   - Clear our terminal shell logs to erase any typed passwords or keys.
+
+3. LOCK DOWN WORKSPACE PRIVACY:
+   - Guide me through the steps to change our Replit workspace settings from Public to Private in the sidebar.
+   - Provide a set of rules for the AI Agent Customization dashboard to ensure future edits do not write raw secrets or run unauthorized shell operations.
+   - Outline the cleanup steps needed if we ever duplicate or fork this project.
+
+Explain in plain, non-technical English what you found, what files you sanitized, and where I need to paste my keys in the Replit settings panel.`;
+---
+
+<Layout
+  title="Security Audit Guide for Vibe-Coded Apps | ValidMVPs"
+  description="Vibe coding brings real risks like CVE-2025-48757. The 5 vulnerability types in Lovable and Replit apps, plus two prompts to audit and fix yours."
+  ogType="article"
+  datePublished={post.data.publishDate}
+  dateModified={post.data.publishDate}
+>
+  <script type="application/ld+json" slot="head" set:html={blogSchema} />
+  <script type="application/ld+json" slot="head" set:html={faqSchema} />
+
+  <div class="flex flex-col min-h-screen bg-black text-[#E0E3E0]">
+    <Navbar />
+
+    <BlogDetailsHero
+      title={post.data.title}
+      excerpt={post.data.excerpt}
+      authorName={post.data.author.name}
+      authorImage={post.data.author.image}
+      publishDate={new Date(post.data.publishDate).toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      })}
+      featuredImage={post.data.image}
+    />
+
+    <BlogProse>
+      <div slot="summary" class="bg-[#161A18] border border-[#2F3126] p-8 rounded-[20px] mb-12">
+        <h2 class="text-[#F3FFC9] text-xl font-medium mb-3 m-0">Executive Summary</h2>
+        <p class="text-[#BBC1A7] text-[16px] leading-relaxed m-0">
+          Natural language applications ("vibe coding") build at record speeds but introduce massive security flaws, such as missing Row Level Security and exposed credentials. Utilizing a prompt-based verification framework allows non-technical builders to leverage AI assistants to find, patch, and secure these vulnerabilities before public deployment.
+        </p>
+      </div>
+
+      <p>
+        The emergence of natural language software development—commonly referred to as "vibe coding"—has transformed the software engineering landscape. Platforms such as Lovable, Replit, v0.dev, and Bolt.new allow individuals without formal technical training to design, build, and deploy web applications by simply describing their requirements in plain English. By utilizing advanced artificial intelligence models to convert conversational prompts into working source code, database structures, and cloud deployments, these platforms have significantly lowered the barriers to software creation.
+      </p>
+
+      <p>
+        However, this rapid mode of construction often introduces severe security challenges. AI coding assistants prioritize rapid feature delivery and functional visual feedback over defensive programming and secure architectural design. Consequently, vibe-coded applications are frequently deployed to production with structural vulnerabilities.
+      </p>
+
+      <p>
+        A notable illustration of this systemic risk is <strong>CVE-2025-48757</strong>, a critical security vulnerability identified in early 2025 that affected over 170 live Lovable applications. This vulnerability exposed user databases, leaking sensitive personal data, administrative credentials, API tokens, and financial records to the public internet. Because AI-generated applications share predictable design patterns, automated scanning tools can quickly discover and exploit these flaws shortly after deployment.
+      </p>
+
+      <h2>Vulnerability Typologies in Lovable and Supabase Environments</h2>
+
+      <p>
+        Lovable applications typically utilize a modern frontend framework paired with a Supabase backend, which consists of a PostgreSQL database exposed through an automatic RESTful API layer. In this architecture, the frontend client makes direct database calls using a public, unprivileged anonymous key. Security in this model relies entirely on Row Level Security (RLS) to restrict data access. If database tables are created without explicit access control policies, any remote user can modify web requests to read, edit, or delete all stored data.
+      </p>
+
+      <!-- Lovable Vulnerabilities Table -->
+      <div class="overflow-x-auto my-8 border border-[#2F3126] rounded-[18px] bg-[#161A18]">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-[#2F3126] text-[#F3FFC9] bg-black/40">
+              <th class="p-4 font-medium">Vulnerability Category</th>
+              <th class="p-4 font-medium">Prevalence</th>
+              <th class="p-4 font-medium">Severity</th>
+              <th class="p-4 font-medium">Core Technical Hazard</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#2F3126]/60 text-[#BBC1A7]">
+            <tr>
+              <td class="p-4 font-medium text-[#E0E3E0]">Missing RLS</td>
+              <td class="p-4 text-[#F3FFC9] font-mono font-medium">89%</td>
+              <td class="p-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-500/10 text-red-400 border border-red-500/20">Critical</span></td>
+              <td class="p-4">Public keys executing unrestricted queries without user checks.</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-medium text-[#E0E3E0]">Service Role Key Exposure</td>
+              <td class="p-4 text-[#F3FFC9] font-mono font-medium">34%</td>
+              <td class="p-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-500/10 text-red-400 border border-red-500/20">Critical</span></td>
+              <td class="p-4">Frontend exposing administrative keys that bypass database rules.</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-medium text-[#E0E3E0]">Direct User Table Queries</td>
+              <td class="p-4 text-[#F3FFC9] font-mono font-medium">41%</td>
+              <td class="p-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-300 border border-amber-500/20">High</span></td>
+              <td class="p-4">Exposing private authentication profiles and emails directly client-side.</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-medium text-[#E0E3E0]">Secrets in Client Vars</td>
+              <td class="p-4 text-[#F3FFC9] font-mono font-medium">27%</td>
+              <td class="p-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-300 border border-amber-500/20">High</span></td>
+              <td class="p-4">VITE_ prefix bundling third-party API tokens into browser bundles.</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-medium text-[#E0E3E0]">Absent Input Validation</td>
+              <td class="p-4 text-[#F3FFC9] font-mono font-medium">73%</td>
+              <td class="p-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-yellow-500/10 text-yellow-300 border border-yellow-500/20">Medium</span></td>
+              <td class="p-4">Script injection and database corruption via unvalidated form inputs.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Missing Row Level Security</h3>
+      <p>
+        When Lovable executes database commands to construct tables, it often fails to enable Row Level Security or establish access policies. Without these configurations, Supabase's data access layer permits any user to modify, read, or delete records across tables. Because the public anonymous database key is exposed in the frontend source code by design, anyone who discovers the application's URL can bypass the frontend user interface entirely and interact directly with the database.
+      </p>
+
+      <h3>Service Role Key Exposure in Frontend Code</h3>
+      <p>
+        AI assistants occasionally initialize the Supabase client using the administrative "service_role" token to bypass permissions issues encountered during development. Since the service role token is designed to bypass all RLS policies for backend administrative tasks, hardcoding it within client-side files allows any user to inspect the source code using standard browser developer tools, extract the key, and gain full, unrestricted access to the database.
+      </p>
+
+      <h2>Vulnerability Typologies in Replit Environments</h2>
+
+      <p>
+        Replit provides an active cloud development environment and hosting platform. While Replit deploys applications with standard HTTPS encryption and dependency monitoring, the platform's execution model introduces specific security risks when managed by non-technical creators:
+      </p>
+
+      <!-- Replit Table -->
+      <div class="overflow-x-auto my-8 border border-[#2F3126] rounded-[18px] bg-[#161A18]">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-[#2F3126] text-[#F3FFC9] bg-black/40">
+              <th class="p-4 font-medium">Vulnerability Category</th>
+              <th class="p-4 font-medium">Severity</th>
+              <th class="p-4 font-medium">Technical Threat</th>
+              <th class="p-4 font-medium">Corrective Action</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#2F3126]/60 text-[#BBC1A7]">
+            <tr>
+              <td class="p-4 font-medium text-[#E0E3E0]">Credentials in Public Repls</td>
+              <td class="p-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-500/10 text-red-400 border border-red-500/20">Critical</span></td>
+              <td class="p-4">Exposure of raw credentials in source files.</td>
+              <td class="p-4 text-[#F3FFC9]">Use Replit Secrets and make Repl private.</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-medium text-[#E0E3E0]">Uncontrolled AI Agent DB Ops</td>
+              <td class="p-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-500/10 text-red-400 border border-red-500/20">Critical</span></td>
+              <td class="p-4">Accidental structural deletion or database wipes.</td>
+              <td class="p-4 text-[#F3FFC9]">Use backups and review schema changes.</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-medium text-[#E0E3E0]">Unprotected Env Files</td>
+              <td class="p-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-300 border border-amber-500/20">High</span></td>
+              <td class="p-4">Accidental staging of files to public sandbox.</td>
+              <td class="p-4 text-[#F3FFC9]">Delete .env files and configure Replit Secrets.</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-medium text-[#E0E3E0]">Fork-Inherited Secrets</td>
+              <td class="p-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-300 border border-amber-500/20">High</span></td>
+              <td class="p-4">Subsequent clones inheriting database access.</td>
+              <td class="p-4 text-[#F3FFC9]">Rotate all tokens upon duplicating workspace.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Mega Prompt Console Section -->
+      <h2>The Vibe Coding Security Mega-Prompts</h2>
+      <p>
+        Copy the appropriate audit mega-prompt below and paste it directly into your AI chat window to audit, find, and automatically repair all vulnerabilities in one run.
+      </p>
+
+      <div class="w-full bg-[#161A18] border border-[#2F3126] rounded-[20px] overflow-hidden my-8 shadow-xl">
+        <!-- Tabs Header -->
+        <div class="flex items-center justify-between px-6 py-4 bg-black/60 border-b border-[#2F3126] flex-wrap gap-4">
+          <div class="flex items-center gap-2">
+            <button
+              id="tab-lovable"
+              class="px-4 py-2 rounded-full text-xs font-medium tracking-wide transition-all cursor-pointer bg-[#2F3126] text-[#F3FFC9] border border-[#F3FFC9]/30"
+            >
+              Lovable & Supabase
+            </button>
+            <button
+              id="tab-replit"
+              class="px-4 py-2 rounded-full text-xs font-medium tracking-wide transition-all cursor-pointer text-[#BBC1A7] hover:text-[#E0E3E0] bg-transparent border-0"
+            >
+              Replit Isolation
+            </button>
+          </div>
+
+          <!-- Copy Button -->
+          <button
+            id="copy-console-btn"
+            class="flex items-center gap-2 px-5 py-2 rounded-full bg-[#F3FFC9] hover:bg-[#E0E3E0] text-black border-0 transition-all text-xs font-semibold uppercase tracking-wider cursor-pointer shadow-md active:scale-95"
+          >
+            <svg class="w-3.5 h-3.5 btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 0 1-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 0 1 1.5.124m7.5 10.376A8.965 8.965 0 0 0 12 12.75a8.965 8.965 0 0 0-3.75 1.624M21 12c0-4.97-4.03-9-9-9s-9 4.03-9 9 4.03 9 9 9 9-4.03 9-9Zm-9 6a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z" />
+            </svg>
+            <span class="btn-text">Copy Prompt</span>
+          </button>
+        </div>
+
+        <!-- Code Content Area -->
+        <div class="p-6 font-mono text-xs sm:text-sm leading-relaxed overflow-y-auto max-h-[380px] bg-black/40 text-[#BBC1A7] select-all">
+          <pre id="prompt-content" class="whitespace-pre-wrap border-0 bg-transparent p-0 m-0 text-[#E0E3E0]">{lovableMegaPrompt}</pre>
+        </div>
+      </div>
+
+      <!-- Interactive Verification Checklist Widget -->
+      <h2>Interactive Verification Checklist</h2>
+      <p>
+        Evaluate your app's security posture in real-time. Check off each step below to dynamically calculate your overall security compliance score.
+      </p>
+
+      <div class="border border-[#2F3126] bg-[#161A18] rounded-[24px] p-6 sm:p-8 my-8 shadow-xl">
+        <!-- Compliance Score Progress Bar -->
+        <div class="bg-black/50 border border-[#2F3126] rounded-[18px] p-6 mb-6">
+          <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-[#BBC1A7] mb-2">
+            <span>Compliance Index</span>
+            <span id="score-text" class="text-red-400 font-bold">0% Secured</span>
+          </div>
+          <div class="w-full h-3 bg-[#2F3126] rounded-full overflow-hidden">
+            <div id="progress-bar" class="w-0 h-full bg-[#F3FFC9] transition-all duration-500 ease-out shadow-[0_0_12px_#F3FFC9]"></div>
+          </div>
+          <div id="compliance-badge" class="text-xs font-semibold text-red-400 uppercase tracking-wider mt-3">
+            Status: Vulnerable Prototype
+          </div>
+        </div>
+
+        <!-- Checklist Options -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-[#E0E3E0]">
+          <label class="flex items-start gap-3 p-4 rounded-[14px] bg-black/30 border border-[#2F3126] hover:border-[#F3FFC9]/40 cursor-pointer transition-all duration-200 label-checkbox-container">
+            <input type="checkbox" class="audit-checkbox shrink-0 mt-1 accent-[#F3FFC9]" />
+            <div>
+              <span class="font-medium block text-[#F3FFC9]">Row Level Security Enabled</span>
+              <span class="text-xs text-[#BBC1A7] block mt-1">RLS Enabled badge is visible on all Supabase database tables.</span>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3 p-4 rounded-[14px] bg-black/30 border border-[#2F3126] hover:border-[#F3FFC9]/40 cursor-pointer transition-all duration-200 label-checkbox-container">
+            <input type="checkbox" class="audit-checkbox shrink-0 mt-1 accent-[#F3FFC9]" />
+            <div>
+              <span class="font-medium block text-[#F3FFC9]">Service Role Key Restricted</span>
+              <span class="text-xs text-[#BBC1A7] block mt-1">Administrative token is not used or exposed in client frontend code.</span>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3 p-4 rounded-[14px] bg-black/30 border border-[#2F3126] hover:border-[#F3FFC9]/40 cursor-pointer transition-all duration-200 label-checkbox-container">
+            <input type="checkbox" class="audit-checkbox shrink-0 mt-1 accent-[#F3FFC9]" />
+            <div>
+              <span class="font-medium block text-[#F3FFC9]">Client Prefix Audit Complete</span>
+              <span class="text-xs text-[#BBC1A7] block mt-1">No secret API keys carry the browser-bundled VITE_ prefix.</span>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3 p-4 rounded-[14px] bg-black/30 border border-[#2F3126] hover:border-[#F3FFC9]/40 cursor-pointer transition-all duration-200 label-checkbox-container">
+            <input type="checkbox" class="audit-checkbox shrink-0 mt-1 accent-[#F3FFC9]" />
+            <div>
+              <span class="font-medium block text-[#F3FFC9]">User Account Separation</span>
+              <span class="text-xs text-[#BBC1A7] block mt-1">Frontend queries use public profiles table, not auth.users directly.</span>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3 p-4 rounded-[14px] bg-black/30 border border-[#2F3126] hover:border-[#F3FFC9]/40 cursor-pointer transition-all duration-200 label-checkbox-container">
+            <input type="checkbox" class="audit-checkbox shrink-0 mt-1 accent-[#F3FFC9]" />
+            <div>
+              <span class="font-medium block text-[#F3FFC9]">Strict Form Boundaries</span>
+              <span class="text-xs text-[#BBC1A7] block mt-1">Input validations (e.g. Zod schemas) enforce size and type limits.</span>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3 p-4 rounded-[14px] bg-black/30 border border-[#2F3126] hover:border-[#F3FFC9]/40 cursor-pointer transition-all duration-200 label-checkbox-container">
+            <input type="checkbox" class="audit-checkbox shrink-0 mt-1 accent-[#F3FFC9]" />
+            <div>
+              <span class="font-medium block text-[#F3FFC9]">Automated Scanner Sweep</span>
+              <span class="text-xs text-[#BBC1A7] block mt-1">Automated Lovable Security scans or Replit dependency reports are clean.</span>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <p>
+        Establishing a continuous verification loop ensures that security fixes are not accidentally reverted during subsequent feature updates. By combining clear analogies, simple-language prompts, and native automated auditing tools, non-technical developers can build, deploy, and maintain secure applications with confidence.
+      </p>
+    </BlogProse>
+
+    <RelatedPosts currentSlug={post.id} />
+    <CtaBand />
+    <Footer />
+  </div>
+</Layout>
+
+<script is:inline define:vars={{ lovableMegaPrompt, replitMegaPrompt }}>
+  document.addEventListener("DOMContentLoaded", () => {
+    // --- Console Tab Switching & Copy Functionality ---
+    const tabLovable = document.getElementById("tab-lovable");
+    const tabReplit = document.getElementById("tab-replit");
+    const promptContent = document.getElementById("prompt-content");
+    const copyBtn = document.getElementById("copy-console-btn");
+
+    let currentPromptText = lovableMegaPrompt;
+
+    const selectTab = (activeTab, inactiveTab, text) => {
+      activeTab.classList.add("bg-[#2F3126]", "text-[#F3FFC9]", "border", "border-[#F3FFC9]/30");
+      activeTab.classList.remove("text-[#BBC1A7]", "bg-transparent", "border-0");
+      
+      inactiveTab.classList.remove("bg-[#2F3126]", "text-[#F3FFC9]", "border", "border-[#F3FFC9]/30");
+      inactiveTab.classList.add("text-[#BBC1A7]", "bg-transparent", "border-0");
+      
+      if (promptContent) promptContent.textContent = text;
+      currentPromptText = text;
+    };
+
+    if (tabLovable && tabReplit && promptContent && copyBtn) {
+      tabLovable.addEventListener("click", () => {
+        selectTab(tabLovable, tabReplit, lovableMegaPrompt);
+      });
+
+      tabReplit.addEventListener("click", () => {
+        selectTab(tabReplit, tabLovable, replitMegaPrompt);
+      });
+
+      const originalBtnText = copyBtn.querySelector(".btn-text").textContent;
+
+      copyBtn.addEventListener("click", () => {
+        navigator.clipboard.writeText(currentPromptText).then(() => {
+          copyBtn.querySelector(".btn-text").textContent = "Copied!";
+          setTimeout(() => {
+            copyBtn.querySelector(".btn-text").textContent = originalBtnText;
+          }, 2000);
+        });
+      });
+    }
+
+    // --- Interactive Checklist Progress Calculator ---
+    const checkboxes = document.querySelectorAll(".audit-checkbox");
+    const progressBar = document.getElementById("progress-bar");
+    const scoreText = document.getElementById("score-text");
+    const complianceBadge = document.getElementById("compliance-badge");
+
+    const updateChecklistProgress = () => {
+      if (!checkboxes.length || !progressBar || !scoreText || !complianceBadge) return;
+      
+      const total = checkboxes.length;
+      let checked = 0;
+      checkboxes.forEach(box => {
+        if (box.checked) checked++;
+      });
+
+      const percentage = Math.round((checked / total) * 100);
+      progressBar.style.width = `${percentage}%`;
+      scoreText.textContent = `${percentage}% Secured`;
+
+      if (percentage === 0) {
+        complianceBadge.textContent = "Status: Vulnerable Prototype";
+        scoreText.className = "text-red-400 font-bold";
+        complianceBadge.className = "text-xs font-semibold text-red-400 uppercase tracking-wider transition-colors";
+      } else if (percentage < 50) {
+        complianceBadge.textContent = "Status: Basic Security Safeguards";
+        scoreText.className = "text-amber-300 font-bold";
+        complianceBadge.className = "text-xs font-semibold text-amber-300 uppercase tracking-wider transition-colors";
+      } else if (percentage < 100) {
+        complianceBadge.textContent = "Status: Hardened Staging Environment";
+        scoreText.className = "text-[#BBC1A7] font-bold";
+        complianceBadge.className = "text-xs font-semibold text-[#BBC1A7] uppercase tracking-wider transition-colors";
+      } else {
+        complianceBadge.textContent = "Status: Production Audited & Hardened";
+        scoreText.className = "text-[#F3FFC9] font-bold";
+        complianceBadge.className = "text-xs font-semibold text-[#F3FFC9] uppercase tracking-wider transition-colors";
+      }
+    };
+
+    checkboxes.forEach(box => {
+      box.addEventListener("change", updateChecklistProgress);
+    });
+
+    updateChecklistProgress();
+  });
+</script>

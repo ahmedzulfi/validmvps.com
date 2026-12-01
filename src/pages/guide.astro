@@ -1,0 +1,991 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+
+const vercelJson = `{
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}`;
+---
+
+<Layout
+  title="Independent Deployment & AI-Driven Development Guide | ValidMVPs"
+  description="A founder's migration guide and post-export manual to transition off Lovable Cloud to Vercel/Netlify with autonomous AI coding agents."
+>
+  <script is:inline slot="head">
+    // Immediately check if the guide is already unlocked to prevent flash of gated content
+    if (typeof window !== "undefined" && localStorage.getItem("guide_unlocked") === "true") {
+      document.documentElement.classList.add("guide-unlocked");
+    }
+  </script>
+
+  <div class="flex flex-col min-h-screen bg-[#F6F7FF] text-[#0D1B15] md:pt-0 pt-20">
+    <Navbar />
+
+    <main id="main-content" class="flex-grow w-full flex flex-col items-center">
+      <!-- Normal Responsive Page Header Section -->
+      <header class="w-full max-w-6xl px-4 sm:px-6 md:px-12 pt-28 md:pt-36 pb-8 border-b border-black/5 mx-auto">
+        <div class="flex flex-wrap gap-2 items-center text-[10px] md:text-xs font-['Jost'] uppercase tracking-wider text-[#595E5C] mb-3">
+          <span>Founder Guide</span>
+          <span class="w-1 h-1 rounded-full bg-black/20"></span>
+          <span>Lovable Migration</span>
+          <span class="w-1 h-1 rounded-full bg-black/20"></span>
+          <span class="text-[#0D1B15] font-semibold bg-[#D1FC71]/40 px-2 py-0.5 rounded-md">AI-Driven Scaling</span>
+        </div>
+        
+        <h1 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-['Bricolage_Grotesque'] font-medium text-[#0D1B15] tracking-tight leading-tight mb-4">
+          The Ultimate Beginner-Friendly Founder Guide: Moving Your App Off Lovable and Building with AI
+        </h1>
+        
+        <p class="text-xs sm:text-sm md:text-base lg:text-lg font-['Inter'] text-[#595E5C] leading-relaxed mb-4 max-w-4xl">
+          When you first build an app, platforms like Lovable are amazing for getting a prototype running quickly. However, as your user base grows, you may face rising credit costs, subscription limits, or a desire for total ownership of your product.
+        </p>
+        <p class="text-xs sm:text-sm md:text-base lg:text-lg font-['Inter'] text-[#595E5C] leading-relaxed mb-6 max-w-4xl">
+          This guide is designed for founders, indie hackers, and creators with zero coding knowledge. It will show you how to move your app to your own independent, free hosting accounts, secure your data, and continue building new features using AI assistants without ever hiring an expensive developer.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 text-xs md:text-sm text-[#595E5C] font-['Inter']">
+          <div class="flex items-center gap-2">
+            <span>By <strong>ValidMVPs Team</strong></span>
+          </div>
+          <span class="text-black/10">|</span>
+          <div class="flex items-center gap-2">
+            <span>Last Updated: <strong>June 2026</strong></span>
+          </div>
+          <span class="text-black/10">|</span>
+          <div class="flex items-center gap-2">
+            <span>Read Time: <strong>12 mins</strong></span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Layout Section (Responsive width matching other pages) -->
+      <div class="w-full max-w-6xl px-4 sm:px-6 md:px-12 pb-24 pt-8 mx-auto">
+        
+        <!-- GATED VIEW: Email Submission Form -->
+        <div id="email-gate" class="py-12 md:py-16 flex flex-col items-center text-center max-w-xl mx-auto bg-white rounded-2xl border border-black/5 p-6 sm:p-10 shadow-sm my-8">
+          <div class="w-12 h-12 md:w-16 md:h-16 bg-[#D1FC71]/20 rounded-full flex items-center justify-center mb-4 md:mb-6">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6 text-[#0D1B15]"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" /></svg>
+          </div>
+          <h2 class="text-lg md:text-2xl font-['Bricolage_Grotesque'] font-medium mb-3">
+            Unlock the Founder's Guide
+          </h2>
+          <p class="text-xs sm:text-sm text-[#595E5C] font-['Inter'] mb-6 md:mb-8 leading-relaxed">
+            Enter your email to gain instant, lifetime access to this complete technical guide. The guide will unlock immediately on this page.
+          </p>
+
+          <form id="gate-form" class="w-full flex flex-col sm:flex-row gap-3 items-stretch">
+            <div class="flex-grow relative">
+              <input
+                type="email"
+                id="user-email"
+                placeholder="Enter your email address"
+                required
+                class="w-full h-11 md:h-12 px-4 rounded-xl border border-black/15 bg-white text-sm md:text-base text-[#0D1B15] focus:outline-none focus:ring-2 focus:ring-[#D1FC71] focus:border-transparent transition-all font-['Inter']"
+              />
+            </div>
+            <button
+              type="submit"
+              id="submit-btn"
+              class="h-11 md:h-12 px-6 md:px-8 rounded-xl bg-[#D1FC71] text-[#0D1B15] font-['Jost'] font-semibold uppercase tracking-wider text-xs md:text-sm transition-all hover:bg-black hover:text-white flex items-center justify-center gap-2 cursor-pointer btn-premium-morph animate-all"
+            >
+              <span>Access Blueprint</span>
+              <span class="loading-spinner hidden w-4 h-4 border-2 border-[#0D1B15] border-t-transparent rounded-full animate-spin"></span>
+            </button>
+          </form>
+
+          <p id="error-msg" class="mt-4 text-xs text-[#D32F2F] font-['Inter'] font-medium hidden">
+            Please enter a valid email address.
+          </p>
+        </div>
+
+        <!-- UNLOCKED VIEW: Guide Content -->
+        <div id="guide-content" class="hidden opacity-0 transition-all duration-700">
+          <div class="flex justify-end mb-6 no-print">
+            <button
+              onclick="window.print()"
+              class="flex items-center gap-2 px-4 py-2 bg-[#0D1B15] hover:bg-[#D1FC71] hover:text-[#0D1B15] text-white rounded-xl text-xs sm:text-sm font-['Jost'] font-semibold uppercase tracking-wider transition-all shadow-sm cursor-pointer border border-[#0D1B15]/10 animate-all"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg>
+              <span>Download PDF</span>
+            </button>
+          </div>
+          <!-- Main Article Body (On a clean white card block for documentation look, centered) -->
+          <div class="max-w-full mx-auto space-y-12 md:space-y-24 bg-white rounded-2xl border border-black/5 p-5 sm:p-8 md:p-12 shadow-sm">
+
+                <div class="prose max-w-none font-['Inter'] text-sm md:text-base text-[#0d1b15]/90 leading-relaxed space-y-10">
+                  
+                  <!-- Part 1 -->
+                  <section id="part-1" class="scroll-mt-24 space-y-4">
+                    <h2 class="text-lg sm:text-2xl md:text-3xl font-['Bricolage_Grotesque'] font-medium text-[#0D1B15] flex items-center gap-2">
+                      <span class="text-[#D1FC71] bg-[#0D1B15] px-2 py-0.5 rounded text-[10px] md:text-xs font-['Jost'] uppercase tracking-wider font-bold">Part 1</span> Decide What Type of Project You Have
+                    </h2>
+                    <p class="leading-relaxed text-xs sm:text-sm md:text-base">
+                      Before moving any files, you must identify the structural type of your application. This tells you exactly how to move it safely without breaking anything. Do not worry about code or databases just look at the simple descriptions below to see where your project fits:
+                    </p>
+
+                    <!-- ASCII flow diagram -->
+                    <pre class="font-mono text-[9px] sm:text-xs leading-none bg-[#0D1B15] text-[#D1FC71] p-4 rounded-xl overflow-x-auto my-6 select-none font-semibold shadow-md border border-white/5 py-6">
+                  ┌──────────────────────────────┐
+                  │   What is your project type? │
+                  └──────────────┬───────────────┘
+                                 │
+         ┌───────────────────────┴───────────────────────┐
+         ▼                                               ▼
+┌──────────────────┐                            ┌──────────────────┐
+│ OPTION A:        │                            │ OPTION B:        │
+│ Simple Website   │                            │ Full SaaS / App  │
+├──────────────────┤                            ├──────────────────┤
+│ • No Logins      │                            │ • Has Login/Auth │
+│ • No User Data   │                            │ • Has Database   │
+│ • "Static" Pages │                            │ • Saves Data     │
+└──────────────────┘                            └──────────────────┘</pre>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+                      <!-- Option A Card -->
+                      <div class="bg-white rounded-xl border border-black/10 p-5 shadow-sm">
+                        <h3 class="font-['Bricolage_Grotesque'] text-base md:text-lg font-semibold mb-2 flex items-center gap-1.5">
+                          Option A: Simple Website (Static Site)
+                        </h3>
+                        <p class="text-xs text-[#595E5C] leading-relaxed mb-3">
+                          <strong>What it is:</strong> Think of this as an interactive digital billboard or informational brochure. It includes landing pages, portfolio sites, waitlist pages, or simple marketing layouts.
+                        </p>
+                        <p class="text-xs text-[#595E5C] leading-relaxed mb-3">
+                          <strong>How to identify it:</strong> It has no user login buttons, no signup forms, and no memory. If a visitor leaves the page, nothing is saved. It does not write to a database or require any user accounts.
+                        </p>
+                        <p class="text-xs text-[#595E5C] leading-relaxed">
+                          <strong>The outcome:</strong> This type of project is incredibly cheap and easy to host. You can run it 100% free forever on platforms like Vercel or Netlify.
+                        </p>
+                      </div>
+
+                      <!-- Option B Card -->
+                      <div class="bg-[#0D1B15] text-[#C9CBC5] rounded-xl p-5 shadow-sm premium-noise">
+                        <h3 class="font-['Bricolage_Grotesque'] text-base md:text-lg text-white font-semibold mb-2 flex items-center gap-1.5">
+                          Option B: Full SaaS or Web Application (Dynamic App)
+                        </h3>
+                        <p class="text-xs text-white/70 leading-relaxed mb-3">
+                          <strong>What it is:</strong> This is a fully functional software-as-a-service (SaaS) product.
+                        </p>
+                        <p class="text-xs text-white/70 leading-relaxed mb-3">
+                          <strong>How to identify it:</strong> It includes user registration forms, login screens, personal dashboards, user profiles, interactive search tools, or payment screens like Stripe.
+                        </p>
+                        <p class="text-xs text-white/70 leading-relaxed">
+                          <strong>The outcome:</strong> It requires a digital filing cabinet (a database) to remember user passwords, accounts, and saved items. Moving this requires keeping your visual storefront (the website) connected to your secure backroom filing cabinet (the database).
+                        </p>
+                      </div>
+                    </div>
+                  </section>
+
+                  <hr class="border-t border-black/5 my-8" />
+
+                  <!-- Part 2 -->
+                  <section id="part-2" class="scroll-mt-24 space-y-4">
+                    <h2 class="text-lg sm:text-2xl md:text-3xl font-['Bricolage_Grotesque'] font-medium text-[#0D1B15] flex items-center gap-2">
+                      <span class="text-[#D1FC71] bg-[#0D1B15] px-2 py-0.5 rounded text-[10px] md:text-xs font-['Jost'] uppercase tracking-wider font-bold">Part 2</span> Simple Website (The Easy Path)
+                    </h2>
+                    <p class="leading-relaxed text-xs sm:text-sm md:text-base">
+                      If your project is a simple website (Option A), you can export it and deploy it on a free independent host in less than five minutes.
+                    </p>
+                    
+                    <h3 class="text-base sm:text-lg font-semibold text-[#0D1B15] mt-4">Step-by-Step GitHub Export Walkthrough</h3>
+                    <p class="text-xs sm:text-sm text-[#595E5C] mb-3">
+                      GitHub acts as a secure online folder that holds the master blueprint of your website. You do not need to understand how it works; it simply serves as a transfer folder between Lovable and your new hosting provider.
+                    </p>
+                    <ol class="space-y-3 font-['Inter'] text-[#595E5C] text-xs sm:text-sm md:text-base pl-1">
+                      <li><strong class="text-[#0D1B15]">1. Open Your Project:</strong> Log into Lovable and open the project you want to export.</li>
+                      <li><strong class="text-[#0D1B15]">2. Find the GitHub Button:</strong> Look at the top-right navigation bar of the editor. Locate the button with the cat-like GitHub icon (or click Settings and choose Integrations).</li>
+                      <li><strong class="text-[#0D1B15]">3. Connect Your Account:</strong> Click the blue button that says Connect GitHub or Install. A popup window will appear asking you to log into GitHub. If you do not have an account, click the link to create one for free at <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="text-[#0D1B15] font-semibold underline hover:text-black">github.com</a>.</li>
+                      <li><strong class="text-[#0D1B15]">4. Authorize the Connection:</strong> Click the green button that says Install & Authorize. This gives Lovable permission to safely create a private folder in your GitHub account.</li>
+                      <li><strong class="text-[#0D1B15]">5. Create the Transfer Folder:</strong> Under the GitHub settings in Lovable, click Connect Project or Create Repository. Lovable will instantly build a new private folder in your GitHub account containing every design element, image, and text block from your site.</li>
+                      <li><strong class="text-[#0D1B15]">6. Confirm Successful Export:</strong> Open a new browser tab, go to your GitHub dashboard, and verify that a new folder has been created with your project name. You will see files inside like <code class="font-mono bg-slate-100 px-1 py-0.5 rounded text-[11px]">index.html</code> and a folder named <code class="font-mono bg-slate-100 px-1 py-0.5 rounded text-[11px]">src</code>. Your website files are now safely in your possession.</li>
+                    </ol>
+
+                    <h3 class="text-base sm:text-lg font-semibold text-[#0D1B15] mt-6">Step-by-Step Vercel Setup & Live Launch Guide</h3>
+                    <p class="text-xs sm:text-sm text-[#595E5C] mb-3">
+                      Vercel is a free hosting provider that takes your GitHub folder and publishes it live on the web.
+                    </p>
+
+                    <!-- ASCII flow diagram -->
+                    <pre class="font-mono text-[8px] sm:text-xs leading-none bg-[#0D1B15] text-[#D1FC71] p-4 rounded-xl overflow-x-auto my-6 select-none shadow-md border border-white/5 py-6">
+┌─────────────────┐      Syncs To      ┌──────────────┐      Publishes To      ┌──────────────────┐
+│ Lovable Project ├───────────────────>│ GitHub Folder├───────────────────────>│ Vercel Hosting   │
+│ (Your Designer) │   (Automatic)     │ (Master Copy)│    (1-Click Deploy)    │ (Your Live Site) │
+└─────────────────┘                    └──────────────┘                        └──────────────────┘</pre>
+
+                    <ol class="space-y-3 font-['Inter'] text-[#595E5C] text-xs sm:text-sm md:text-base pl-1">
+                      <li><strong class="text-[#0D1B15]">1. Sign Up for Vercel:</strong> Visit <a href="https://vercel.com" target="_blank" rel="noopener noreferrer" class="text-[#0D1B15] font-semibold underline hover:text-black">vercel.com</a> and click Sign Up. Choose the option to register using your GitHub account. This instantly links Vercel to your master files.</li>
+                      <li><strong class="text-[#0D1B15]">2. Start a New Project:</strong> On your Vercel dashboard, click the blue button that says Add New and select Project.</li>
+                      <li><strong class="text-[#0D1B15]">3. Select Your Site Folder:</strong> You will see a list of your GitHub folders. Find the folder that matches your Lovable project and click the Import button next to it.</li>
+                      <li><strong class="text-[#0D1B15]">4. Skip Configuration Settings:</strong> Vercel is smart. It will automatically recognize that your site is a standard web application. Leave all the settings at their default values you do not need to change any build commands.</li>
+                      <li><strong class="text-[#0D1B15]">5. Click Deploy:</strong> Click the blue Deploy button at the bottom. A screen will appear with an animation of files uploading.</li>
+                      <li><strong class="text-[#0D1B15]">6. Claim Your Live Link:</strong> In less than 60 seconds, confetti will rain down on your screen. Vercel will provide a safe, free public link (ending in <code class="font-mono bg-slate-100 px-1 py-0.5 rounded text-[11px]">.vercel.app</code>) where your website is now live. Every time you change anything in your GitHub folder, Vercel will update your live site automatically.</li>
+                    </ol>
+                  </section>
+
+                  <hr class="border-t border-black/5 my-8" />
+
+                  <!-- Part 3 -->
+                  <section id="part-3" class="scroll-mt-24 space-y-4">
+                    <h2 class="text-lg sm:text-2xl md:text-3xl font-['Bricolage_Grotesque'] font-medium text-[#0D1B15] flex items-center gap-2">
+                      <span class="text-[#D1FC71] bg-[#0D1B15] px-2 py-0.5 rounded text-[10px] md:text-xs font-['Jost'] uppercase tracking-wider font-bold">Part 3</span> Full SaaS App (How to Move Safely)
+                    </h2>
+                    <p class="leading-relaxed text-xs sm:text-sm md:text-base">
+                      Moving an active SaaS app (Option B) requires handling both your visual pages and your database (where accounts, passwords, and billing records are stored).
+                    </p>
+
+                    <h3 class="text-base sm:text-lg font-semibold text-[#0D1B15] mt-4">What is GitHub and Why Do You Own It?</h3>
+                    <p class="text-xs sm:text-sm text-[#595E5C]">
+                      Think of GitHub as your master digital storage drawer. When you connect Lovable to GitHub, every button, screen, and design layout you create is securely saved into this folder.
+                    </p>
+                    <p class="text-xs sm:text-sm text-[#595E5C]">
+                      Having your project connected to GitHub means you have total ownership of your software. Lovable cannot lock you in or restrict your files. Even if your Lovable subscription lapses, your application files remain safe and accessible inside your personal GitHub account.
+                    </p>
+
+                    <p class="text-xs sm:text-sm text-[#595E5C] font-semibold mt-4">
+                      To move your database safely, you must first identify where your database is currently hosted:
+                    </p>
+
+                    <div class="border-l-4 border-[#0D1B15] pl-4 my-6 py-1">
+                      <h3 class="text-base sm:text-lg font-['Bricolage_Grotesque'] font-semibold text-[#0D1B15]">Case 1: Your App Connects to an Independent Supabase Account</h3>
+                      <p class="text-xs sm:text-sm text-[#595E5C] mt-2">
+                        If your app was built by linking your own standalone Supabase account, your migration is incredibly straightforward.
+                      </p>
+                    </div>
+
+                    <h4 class="font-['Bricolage_Grotesque'] font-semibold text-sm text-[#0D1B15]">What is Supabase?</h4>
+                    <p class="text-xs sm:text-sm text-[#595E5C]">
+                      Supabase is your application's memory bank and back-end engine. It is a highly secure, independent platform that safely stores user passwords, runs login portals, handles files, and keeps track of account details.
+                    </p>
+
+                    <h4 class="font-['Bricolage_Grotesque'] font-semibold text-sm text-[#0D1B15] mt-4">Finding Your Connection Keys</h4>
+                    <p class="text-xs sm:text-sm text-[#595E5C]">
+                      To tell your new host (Vercel or Netlify) how to speak to your database memory bank, you must copy two secret connection codes from your Supabase dashboard:
+                    </p>
+                    <ol class="space-y-2 list-decimal list-inside text-xs sm:text-sm text-[#595E5C] pl-2">
+                      <li>Log into your Supabase account and open your active application project.</li>
+                      <li>Locate the gear icon (Settings) at the bottom of the left-hand sidebar and click it.</li>
+                      <li>In the settings menu, click on the API tab.</li>
+                      <li>Look under the Project API keys section:
+                        <ul class="list-disc list-inside pl-4 mt-1 text-[11px] text-[#595E5C]/80">
+                          <li>Copy the Project URL (a link ending in <code class="font-mono bg-slate-100 px-1 py-0.5 rounded text-[10px]">.supabase.co</code>).</li>
+                          <li>Copy the anon public key (a very long string of letters and numbers).</li>
+                        </ul>
+                      </li>
+                    </ol>
+
+                    <div class="bg-amber-50 border border-amber-200 rounded-xl p-5 text-xs text-amber-900 leading-relaxed my-4">
+                      <strong class="block mb-1 text-amber-950 flex items-center gap-1.5">Security Rule:</strong>
+                      Because your app's frontend runs in your users' web browsers, it only needs access to keys starting with the <code class="bg-amber-100 font-mono px-1 py-0.5 rounded">VITE_</code> prefix. The <code class="bg-amber-100 font-mono px-1 py-0.5 rounded">VITE_</code> prefix acts as a safety signal to prevent your master administrative keys (like the <code class="bg-amber-100 font-mono px-1 py-0.5 rounded">service_role</code> key) from being exposed. Never copy or share any key that does not start with <code class="bg-amber-100 font-mono px-1 py-0.5 rounded font-semibold text-amber-950">VITE_</code>.
+                    </div>
+
+                    <div class="border-l-4 border-red-500 pl-4 my-6 py-1">
+                      <h3 class="text-base sm:text-lg font-['Bricolage_Grotesque'] font-semibold text-[#0D1B15]">Case 2: Your App Uses Lovable Cloud</h3>
+                      <p class="text-xs sm:text-sm text-[#595E5C] mt-2">
+                        If your app uses Lovable Cloud, it means your database is hosted on Lovable's shared internal servers, and you do not have direct administrative access.
+                      </p>
+                    </div>
+
+                    <h4 class="font-['Bricolage_Grotesque'] font-semibold text-sm text-red-600">The Danger of Lock-In</h4>
+                    <p class="text-xs sm:text-sm text-[#595E5C]">
+                      If your database is hosted on Lovable Cloud and you cancel your subscription or delete your project, your database will instantly shut down. Your live app will freeze, login screens will crash, and all your saved user data will be permanently lost.
+                    </p>
+
+                    <h4 class="font-['Bricolage_Grotesque'] font-semibold text-sm text-[#0D1B15] mt-4">How to Migrate Your Database Safely</h4>
+                    <p class="text-xs sm:text-sm text-[#595E5C]">
+                      To make a clean break from Lovable Cloud, you must move your database schema, user accounts, and files over to a free, standalone Supabase project.
+                    </p>
+
+                    <!-- Database migration flowchart -->
+                    <pre class="font-mono text-[9px] sm:text-xs leading-none bg-[#0D1B15] text-[#D1FC71] p-4 rounded-xl overflow-x-auto my-6 select-none shadow-md border border-white/5 py-6">
+                     ┌───────────────────┐
+                     │   Lovable Cloud   │
+                     │ (Locked Database) │
+                     └─────────┬─────────┘
+                               │
+               Dreamlit Exporter / LoveMigrate
+              (Creates secure temporary bridge)
+                               │
+                               ▼
+                     ┌───────────────────┐
+                     │ Standalone Free   │
+                     │ Supabase Project  │
+                     └───────────────────┘</pre>
+
+                    <p class="text-xs sm:text-sm text-[#595E5C]">
+                      <strong>The Problem with Manual CSV Exports:</strong> If you follow Lovable's official manual database transfer guides, you have to export tables one by one as CSV files. This process wipes out user password security hashes. This means every single user will be locked out and forced to reset their password.
+                    </p>
+                    <p class="text-xs sm:text-sm text-[#595E5C]">
+                      <strong>The AI-Powered Solution:</strong> To bypass password resets, use a free migration helper like the Dreamlit Exporter or LoveMigrate. These helper tools temporarily create a secure database bridge that safely copies your database schema, active user accounts (keeping original password hashes intact), and storage folders to a new, free Supabase project in about 10 minutes. Your users can continue logging in with their existing passwords as if nothing happened.
+                    </p>
+                  </section>
+
+                  <hr class="border-t border-black/5 my-8" />
+
+                  <!-- Part 4 -->
+                  <section id="part-4" class="scroll-mt-24 space-y-4">
+                    <h2 class="text-lg sm:text-2xl md:text-3xl font-['Bricolage_Grotesque'] font-medium text-[#0D1B15] flex items-center gap-2">
+                      <span class="text-[#D1FC71] bg-[#0D1B15] px-2 py-0.5 rounded text-[10px] md:text-xs font-['Jost'] uppercase tracking-wider font-bold">Part 4</span> Deploying a SaaS App to Vercel
+                    </h2>
+                    <p class="leading-relaxed text-xs sm:text-sm md:text-base">
+                      Once your database is secure, follow this step-by-step checklist to launch your complete SaaS application on Vercel:
+                    </p>
+
+                    <!-- Checklist UI -->
+                    <div class="space-y-4 my-6 font-['Inter'] text-xs sm:text-sm text-[#595E5C]">
+                      <div class="flex items-start gap-3 bg-white p-4 rounded-xl border border-black/5 shadow-sm">
+                        <span class="border-2 border-black/15 bg-white text-transparent rounded w-5 h-5 flex items-center justify-center text-[10px] mt-0.5 shrink-0 font-bold select-none cursor-pointer hover:border-black/30 transition-colors" onclick="this.innerText=this.innerText==='✓'?'':'✓'; this.classList.toggle('text-[#0D1B15]'); this.classList.toggle('bg-[#D1FC71]/30')"></span>
+                        <div><strong class="text-[#0D1B15]">Create Your Vercel Account:</strong> Go to <a href="https://vercel.com" target="_blank" rel="noopener noreferrer" class="font-semibold underline text-[#0D1B15] hover:text-black">vercel.com</a> and sign up for a free Hobby account using your GitHub credentials.</div>
+                      </div>
+
+                      <div class="flex items-start gap-3 bg-white p-4 rounded-xl border border-black/5 shadow-sm">
+                        <span class="border-2 border-black/15 bg-white text-transparent rounded w-5 h-5 flex items-center justify-center text-[10px] mt-0.5 shrink-0 font-bold select-none cursor-pointer hover:border-black/30 transition-colors" onclick="this.innerText=this.innerText==='✓'?'':'✓'; this.classList.toggle('text-[#0D1B15]'); this.classList.toggle('bg-[#D1FC71]/30')"></span>
+                        <div><strong class="text-[#0D1B15]">Import Your Project Folder:</strong> On your Vercel home dashboard, click the blue Add New button, choose Project, and select your app's GitHub folder.</div>
+                      </div>
+
+                      <div class="flex items-start gap-3 bg-white p-4 rounded-xl border border-black/5 shadow-sm">
+                        <span class="border-2 border-black/15 bg-white text-transparent rounded w-5 h-5 flex items-center justify-center text-[10px] mt-0.5 shrink-0 font-bold select-none cursor-pointer hover:border-black/30 transition-colors" onclick="this.innerText=this.innerText==='✓'?'':'✓'; this.classList.toggle('text-[#0D1B15]'); this.classList.toggle('bg-[#D1FC71]/30')"></span>
+                        <div><strong class="text-[#0D1B15]">Locate Environment Variables:</strong> On the configuration screen before deploying, scroll down and look for a section called Environment Variables. Think of this as the secure settings vault where you paste your database connection keys.</div>
+                      </div>
+
+                      <div class="flex items-start gap-3 bg-white p-4 rounded-xl border border-black/5 shadow-sm">
+                        <span class="border-2 border-black/15 bg-white text-transparent rounded w-5 h-5 flex items-center justify-center text-[10px] mt-0.5 shrink-0 font-bold select-none cursor-pointer hover:border-black/30 transition-colors" onclick="this.innerText=this.innerText==='✓'?'':'✓'; this.classList.toggle('text-[#0D1B15]'); this.classList.toggle('bg-[#D1FC71]/30')"></span>
+                        <div>
+                          <strong class="text-[#0D1B15]">Input Your Connection Keys:</strong> In the Key and Value input boxes, add your copied Supabase codes exactly like this:
+                          <ul class="list-disc list-inside mt-2 pl-3 space-y-1.5 text-xs text-[#595E5C]/80">
+                            <li>Key: <code class="font-mono bg-slate-100 px-1 py-0.5 rounded font-semibold text-[10px] text-[#0D1B15]">VITE_SUPABASE_URL</code> | Value: <code class="font-mono bg-slate-100 px-1 py-0.5 rounded text-[10px] text-[#595E5C]">[Paste your Supabase Project URL here]</code></li>
+                            <li>Key: <code class="font-mono bg-slate-100 px-1 py-0.5 rounded font-semibold text-[10px] text-[#0D1B15]">VITE_SUPABASE_ANON_KEY</code> | Value: <code class="font-mono bg-slate-100 px-1 py-0.5 rounded text-[10px] text-[#595E5C]">[Paste your Supabase Anon Key here]</code></li>
+                          </ul>
+                        </div>
+                      </div>
+
+                      <div class="flex items-start gap-3 bg-white p-4 rounded-xl border border-black/5 shadow-sm">
+                        <span class="border-2 border-black/15 bg-white text-transparent rounded w-5 h-5 flex items-center justify-center text-[10px] mt-0.5 shrink-0 font-bold select-none cursor-pointer hover:border-black/30 transition-colors" onclick="this.innerText=this.innerText==='✓'?'':'✓'; this.classList.toggle('text-[#0D1B15]'); this.classList.toggle('bg-[#D1FC71]/30')"></span>
+                        <div>
+                          <strong class="text-[#0D1B15]">Add Your Project ID:</strong> Under the same section, look for your Supabase Project ID (the random string of characters in your URL). Input it as well:
+                          <div class="mt-2 text-xs text-[#595E5C]/80">
+                            Key: <code class="font-mono bg-slate-100 px-1 py-0.5 rounded font-semibold text-[10px] text-[#0D1B15]">VITE_SUPABASE_PROJECT_ID</code> | Value: <code class="font-mono bg-slate-100 px-1 py-0.5 rounded text-[10px] text-[#595E5C]">[Paste your Supabase Project ID here]</code>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="flex items-start gap-3 bg-white p-4 rounded-xl border border-black/5 shadow-sm">
+                        <span class="border-2 border-black/15 bg-white text-transparent rounded w-5 h-5 flex items-center justify-center text-[10px] mt-0.5 shrink-0 font-bold select-none cursor-pointer hover:border-black/30 transition-colors" onclick="this.innerText=this.innerText==='✓'?'':'✓'; this.classList.toggle('text-[#0D1B15]'); this.classList.toggle('bg-[#D1FC71]/30')"></span>
+                        <div><strong class="text-[#0D1B15]">Deploy Your App:</strong> Click the blue Deploy button. Vercel will compile your app and deliver a live web address in under two minutes.</div>
+                      </div>
+
+                      <div class="flex items-start gap-3 bg-white p-4 rounded-xl border border-black/5 shadow-sm">
+                        <span class="border-2 border-black/15 bg-white text-transparent rounded w-5 h-5 flex items-center justify-center text-[10px] mt-0.5 shrink-0 font-bold select-none cursor-pointer hover:border-black/30 transition-colors" onclick="this.innerText=this.innerText==='✓'?'':'✓'; this.classList.toggle('text-[#0D1B15]'); this.classList.toggle('bg-[#D1FC71]/30')"></span>
+                        <div><strong class="text-[#0D1B15]">Update Auth Settings:</strong> If your app uses Google or Apple logins, go to your new Supabase dashboard under Authentication > Providers and paste your new Vercel domain into the redirect settings so logins return to your new site.</div>
+                      </div>
+                    </div>
+                  </section>
+
+                  <hr class="border-t border-black/5 my-8" />
+
+                  <!-- Part 5 -->
+                  <section id="part-5" class="scroll-mt-24 space-y-4">
+                    <h2 class="text-lg sm:text-2xl md:text-3xl font-['Bricolage_Grotesque'] font-medium text-[#0D1B15] flex items-center gap-2">
+                      <span class="text-[#D1FC71] bg-[#0D1B15] px-2 py-0.5 rounded text-[10px] md:text-xs font-['Jost'] uppercase tracking-wider font-bold">Part 5</span> Deploying a SaaS App to Netlify
+                    </h2>
+                    <p class="leading-relaxed text-xs sm:text-sm md:text-base">
+                      Netlify is another excellent, free platform designed to host web applications. If you prefer Netlify over Vercel, use this checklist:
+                    </p>
+
+                    <!-- Checklist UI for Netlify -->
+                    <div class="space-y-4 my-6 font-['Inter'] text-xs sm:text-sm text-[#595E5C]">
+                      <div class="flex items-start gap-3 bg-white p-4 rounded-xl border border-black/5 shadow-sm">
+                        <span class="border-2 border-black/15 bg-white text-transparent rounded w-5 h-5 flex items-center justify-center text-[10px] mt-0.5 shrink-0 font-bold select-none cursor-pointer hover:border-black/30 transition-colors" onclick="this.innerText=this.innerText==='✓'?'':'✓'; this.classList.toggle('text-[#0D1B15]'); this.classList.toggle('bg-[#D1FC71]/30')"></span>
+                        <div><strong class="text-[#0D1B15]">Log Into Netlify:</strong> Go to <a href="https://netlify.com" target="_blank" rel="noopener noreferrer" class="font-semibold underline text-[#0D1B15] hover:text-black">netlify.com</a> and sign up for a free account using your GitHub credentials.</div>
+                      </div>
+
+                      <div class="flex items-start gap-3 bg-white p-4 rounded-xl border border-black/5 shadow-sm">
+                        <span class="border-2 border-black/15 bg-white text-transparent rounded w-5 h-5 flex items-center justify-center text-[10px] mt-0.5 shrink-0 font-bold select-none cursor-pointer hover:border-black/30 transition-colors" onclick="this.innerText=this.innerText==='✓'?'':'✓'; this.classList.toggle('text-[#0D1B15]'); this.classList.toggle('bg-[#D1FC71]/30')"></span>
+                        <div><strong class="text-[#0D1B15]">Connect Your Repository:</strong> Click the button that says Add new site and select Import from Git. Choose GitHub and authorize Netlify to view your code folders.</div>
+                      </div>
+
+                      <div class="flex items-start gap-3 bg-white p-4 rounded-xl border border-black/5 shadow-sm">
+                        <span class="border-2 border-black/15 bg-white text-transparent rounded w-5 h-5 flex items-center justify-center text-[10px] mt-0.5 shrink-0 font-bold select-none cursor-pointer hover:border-black/30 transition-colors" onclick="this.innerText=this.innerText==='✓'?'':'✓'; this.classList.toggle('text-[#0D1B15]'); this.classList.toggle('bg-[#D1FC71]/30')"></span>
+                        <div><strong class="text-[#0D1B15]">Select Your App Folder:</strong> Choose your exported Lovable application folder from the list.</div>
+                      </div>
+
+                      <div class="flex items-start gap-3 bg-white p-4 rounded-xl border border-black/5 shadow-sm">
+                        <span class="border-2 border-black/15 bg-white text-transparent rounded w-5 h-5 flex items-center justify-center text-[10px] mt-0.5 shrink-0 font-bold select-none cursor-pointer hover:border-black/30 transition-colors" onclick="this.innerText=this.innerText==='✓'?'':'✓'; this.classList.toggle('text-[#0D1B15]'); this.classList.toggle('bg-[#D1FC71]/30')"></span>
+                        <div>
+                          <strong class="text-[#0D1B15]">Configure Your Connection Keys:</strong> Scroll down to the Environment Variables panel. Click Add Variable and input your keys:
+                          <ul class="list-disc list-inside mt-2 pl-3 space-y-1.5 text-xs text-[#595E5C]/80">
+                            <li>Key: <code class="font-mono bg-slate-100 px-1 py-0.5 rounded font-semibold text-[10px] text-[#0D1B15]">VITE_SUPABASE_URL</code> | Value: <code class="font-mono bg-slate-100 px-1 py-0.5 rounded text-[10px] text-[#595E5C]">[Your Supabase URL]</code></li>
+                            <li>Key: <code class="font-mono bg-slate-100 px-1 py-0.5 rounded font-semibold text-[10px] text-[#0D1B15]">VITE_SUPABASE_ANON_KEY</code> | Value: <code class="font-mono bg-slate-100 px-1 py-0.5 rounded text-[10px] text-[#595E5C]">[Your Supabase Anon Key]</code></li>
+                            <li>Key: <code class="font-mono bg-slate-100 px-1 py-0.5 rounded font-semibold text-[10px] text-[#0D1B15]">VITE_SUPABASE_PROJECT_ID</code> | Value: <code class="font-mono bg-slate-100 px-1 py-0.5 rounded text-[10px] text-[#595E5C]">[Your Supabase Project ID]</code></li>
+                          </ul>
+                        </div>
+                      </div>
+
+                      <div class="flex items-start gap-3 bg-white p-4 rounded-xl border border-black/5 shadow-sm">
+                        <span class="border-2 border-black/15 bg-white text-transparent rounded w-5 h-5 flex items-center justify-center text-[10px] mt-0.5 shrink-0 font-bold select-none cursor-pointer hover:border-black/30 transition-colors" onclick="this.innerText=this.innerText==='✓'?'':'✓'; this.classList.toggle('text-[#0D1B15]'); this.classList.toggle('bg-[#D1FC71]/30')"></span>
+                        <div><strong class="text-[#0D1B15]">Deploy:</strong> Click the Deploy Site button. Within a minute, your app will be active on a secure public address.</div>
+                      </div>
+                    </div>
+                  </section>
+
+                  <hr class="border-t border-black/5 my-8" />
+
+                  <!-- Part 6 -->
+                  <section id="part-6" class="scroll-mt-24 space-y-4">
+                    <h2 class="text-lg sm:text-2xl md:text-3xl font-['Bricolage_Grotesque'] font-medium text-[#0D1B15] flex items-center gap-2">
+                      <span class="text-[#D1FC71] bg-[#0D1B15] px-2 py-0.5 rounded text-[10px] md:text-xs font-['Jost'] uppercase tracking-wider font-bold">Part 6</span> Continuing Development WITHOUT Coding
+                    </h2>
+                    <p class="leading-relaxed text-xs sm:text-sm md:text-base">
+                      Moving off Lovable hosting does not mean you have to learn to code or hire a developer. Instead, you can use Autonomous AI Agents to build, maintain, and expand your app directly.
+                    </p>
+
+                    <h3 class="text-base sm:text-lg font-semibold text-[#0D1B15] mt-4">What are AI Agents?</h3>
+                    <p class="text-xs sm:text-sm text-[#595E5C]">
+                      Unlike simple chat assistants that output snippets of code for you to manually copy and paste, AI Agents can access and edit your codebase directly. They can open your GitHub folders, diagnose errors, add new features, adjust visual designs, and push updates directly to your live app. You act as the product manager, directing them using plain English instructions.
+                    </p>
+                    <ul class="space-y-3 list-disc list-inside text-xs sm:text-sm text-[#595E5C] pl-1">
+                      <li><strong>Claude Code:</strong> A blazing-fast AI coding agent that runs directly in your computer's terminal window. Created by Anthropic, it behaves like a highly experienced software engineer, analyzing your entire project and resolving complex issues in seconds.</li>
+                      <li><strong>Google Antigravity:</strong> A visual-first desktop application designed specifically for absolute beginners and non-technical founders. It hides complex code structures and terminal interfaces entirely, displaying visual checklists and step-by-step progress reports as it updates your app.</li>
+                    </ul>
+
+                    <h3 class="text-base sm:text-lg font-semibold text-[#0D1B15] mt-6">Step-by-Step AI Setup and Workflow Guide</h3>
+                    <p class="text-xs sm:text-sm text-[#595E5C] mb-3">
+                      To start updating your app using AI, follow this simple process:
+                    </p>
+
+                    <!-- ASCII flow diagram -->
+                    <pre class="font-mono text-[7px] sm:text-xs leading-none bg-[#0D1B15] text-[#D1FC71] p-4 rounded-xl overflow-x-auto my-6 select-none shadow-md border border-white/5 py-6">
+┌──────────────────┐  Syncs  ┌────────────────┐  Opens  ┌───────────────────┐
+│  Your Live App   ├────────>│ Your GitHub    ├────────>│ Google Antigravity│
+│ (Hosted Externally)        │ (Folder Repository)      │  (Or Claude Code) │
+└──────────────────┘         └────────────────┘         └─────────┬─────────┘
+                                                                  │
+                                                                  ▼
+                                                      You type prompts in English!
+                                                      AI edits and deploys changes.</pre>
+
+                    <ol class="space-y-3 font-['Inter'] text-[#595E5C] text-xs sm:text-sm md:text-base pl-1">
+                      <li>
+                        <strong class="text-[#0D1B15]">1. Get the Tools:</strong>
+                        <ul class="list-disc list-inside pl-4 mt-1 space-y-1 text-xs text-[#595E5C]">
+                          <li>For a visual experience, download the desktop application from <a href="https://antigravity.google" target="_blank" rel="noopener noreferrer" class="font-semibold underline text-[#0D1B15] hover:text-black">antigravity.google</a>.</li>
+                          <li>For terminal-based editing, install Claude Code by running <code class="font-mono bg-slate-100 px-1 py-0.5 rounded text-[10px] text-[#0D1B15]">npm install -g @anthropic-ai/claude-code</code> in your terminal.</li>
+                        </ul>
+                      </li>
+                      <li><strong class="text-[#0D1B15]">2. Open Your Project:</strong> Open the AI app and point it at the GitHub folder you downloaded to your computer.</li>
+                      <li><strong class="text-[#0D1B15]">3. Write Your Prompt:</strong> Type an instruction in plain English describing what you want to add, change, or fix.</li>
+                      <li><strong class="text-[#0D1B15]">4. Approve the Plan:</strong> The AI will analyze your folder and present an action plan. Review and click Approve.</li>
+                      <li><strong class="text-[#0D1B15]">5. Let the AI Build:</strong> The AI agent will automatically edit your code files.</li>
+                      <li><strong class="text-[#0D1B15]">6. Deploy Updates:</strong> Once the AI finishes, save your changes and push them back to GitHub. Your hosting platform (Vercel or Netlify) will detect the update and publish your changes to your live site automatically.</li>
+                    </ol>
+
+                    <h3 class="text-base sm:text-lg font-semibold text-[#0D1B15] mt-8 mb-3">Copy-and-Paste Prompts for Your AI Agent</h3>
+                    <p class="text-xs sm:text-sm text-[#595E5C] mb-4">
+                      These prompts are optimized to help you maintain and improve your app using Claude Code or Google Antigravity:
+                    </p>
+
+                    <!-- Click-to-copy Prompt Cards -->
+                    <div class="space-y-4">
+                      <!-- Prompt 1 -->
+                      <div class="bg-[#F6F7FF] rounded-xl border border-black/5 p-4 flex flex-col justify-between">
+                        <div class="flex items-center justify-between mb-2">
+                          <span class="text-[10px] font-bold font-['Jost'] text-[#0D1B15] uppercase tracking-wider">Prompt 1: Fix Setup Issues and Build Errors</span>
+                          <button 
+                            class="text-[10px] bg-white border border-black/10 px-2.5 py-0.5 rounded hover:bg-black hover:text-white transition-all cursor-pointer font-['Jost'] font-semibold"
+                            onclick="navigator.clipboard.writeText('Analyze my app\'s files for any setup errors, broken page paths, or mismatched files. Correct any issues automatically to ensure that my application builds cleanly and runs on external hosting without crashing.'); this.innerText='Copied!'; setTimeout(() => this.innerText='Copy Prompt', 2000)"
+                          >
+                            Copy Prompt
+                          </button>
+                        </div>
+                        <p class="text-[10px] sm:text-xs font-mono text-[#595E5C] bg-white p-2.5 rounded border border-black/5 select-all">
+                          Analyze my app's files for any setup errors, broken page paths, or mismatched files. Correct any issues automatically to ensure that my application builds cleanly and runs on external hosting without crashing.
+                        </p>
+                      </div>
+
+                      <!-- Prompt 2 -->
+                      <div class="bg-[#F6F7FF] rounded-xl border border-black/5 p-4 flex flex-col justify-between">
+                        <div class="flex items-center justify-between mb-2">
+                          <span class="text-[10px] font-bold font-['Jost'] text-[#0D1B15] uppercase tracking-wider">Prompt 2: Prevent 404 Refresh Errors</span>
+                          <button 
+                            class="text-[10px] bg-white border border-black/10 px-2.5 py-0.5 rounded hover:bg-black hover:text-white transition-all cursor-pointer font-['Jost'] font-semibold"
+                            onclick="navigator.clipboard.writeText('Configure my application\'s build settings for Vercel deployment. Make sure that if a user navigates to a dashboard page and hits \"refresh\" in their browser, they are not met with a \"404 - Page Not Found\" error. Configure the fallback routing correctly.'); this.innerText='Copied!'; setTimeout(() => this.innerText='Copy Prompt', 2000)"
+                          >
+                            Copy Prompt
+                          </button>
+                        </div>
+                        <p class="text-[10px] sm:text-xs font-mono text-[#595E5C] bg-white p-2.5 rounded border border-black/5 select-all">
+                          Configure my application's build settings for Vercel deployment. Make sure that if a user navigates to a dashboard page and hits "refresh" in their browser, they are not met with a "404 - Page Not Found" error. Configure the fallback routing correctly.
+                        </p>
+                      </div>
+
+                      <!-- Prompt 3 -->
+                      <div class="bg-[#F6F7FF] rounded-xl border border-black/5 p-4 flex flex-col justify-between">
+                        <div class="flex items-center justify-between mb-2">
+                          <span class="text-[10px] font-bold font-['Jost'] text-[#0D1B15] uppercase tracking-wider">Prompt 3: Link a Standalone Database</span>
+                          <button 
+                            class="text-[10px] bg-white border border-black/10 px-2.5 py-0.5 rounded hover:bg-black hover:text-white transition-all cursor-pointer font-['Jost'] font-semibold"
+                            onclick="navigator.clipboard.writeText('Find the files in my project that handle database connections. Update them to read my standalone Supabase database connection details using the environment variables VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY securely.'); this.innerText='Copied!'; setTimeout(() => this.innerText='Copy Prompt', 2000)"
+                          >
+                            Copy Prompt
+                          </button>
+                        </div>
+                        <p class="text-[10px] sm:text-xs font-mono text-[#595E5C] bg-white p-2.5 rounded border border-black/5 select-all">
+                          Find the files in my project that handle database connections. Update them to read my standalone Supabase database connection details using the environment variables VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY securely.
+                        </p>
+                      </div>
+
+                      <!-- Prompt 4 -->
+                      <div class="bg-[#F6F7FF] rounded-xl border border-black/5 p-4 flex flex-col justify-between">
+                        <div class="flex items-center justify-between mb-2">
+                          <span class="text-[10px] font-bold font-['Jost'] text-[#0D1B15] uppercase tracking-wider">Prompt 4: Run a Security Audit</span>
+                          <button 
+                            class="text-[10px] bg-white border border-black/10 px-2.5 py-0.5 rounded hover:bg-black hover:text-white transition-all cursor-pointer font-['Jost'] font-semibold"
+                            onclick="navigator.clipboard.writeText('Audit my application to ensure it is completely safe and secure for the public. Clean up any leftover test data or debugging tools, optimize page loading speeds, and verify that no administrative master keys are exposed in public client files.'); this.innerText='Copied!'; setTimeout(() => this.innerText='Copy Prompt', 2000)"
+                          >
+                            Copy Prompt
+                          </button>
+                        </div>
+                        <p class="text-[10px] sm:text-xs font-mono text-[#595E5C] bg-white p-2.5 rounded border border-black/5 select-all">
+                          Audit my application to ensure it is completely safe and secure for the public. Clean up any leftover test data or debugging tools, optimize page loading speeds, and verify that no administrative master keys are exposed in public client files.
+                        </p>
+                      </div>
+
+                      <!-- Prompt 5 -->
+                      <div class="bg-[#F6F7FF] rounded-xl border border-black/5 p-4 flex flex-col justify-between">
+                        <div class="flex items-center justify-between mb-2">
+                          <span class="text-[10px] font-bold font-['Jost'] text-[#0D1B15] uppercase tracking-wider">Prompt 5: Polish Layout and Mobile Responsiveness</span>
+                          <button 
+                            class="text-[10px] bg-white border border-black/10 px-2.5 py-0.5 rounded hover:bg-black hover:text-white transition-all cursor-pointer font-['Jost'] font-semibold"
+                            onclick="navigator.clipboard.writeText('Analyze the styling of my user interface. Adjust the main screens so that everything looks beautiful, clear, and perfectly proportioned on mobile screens. Fix any broken buttons, visual misalignments, or overlapping text.'); this.innerText='Copied!'; setTimeout(() => this.innerText='Copy Prompt', 2000)"
+                          >
+                            Copy Prompt
+                          </button>
+                        </div>
+                        <p class="text-[10px] sm:text-xs font-mono text-[#595E5C] bg-white p-2.5 rounded border border-black/5 select-all">
+                          Analyze the styling of my user interface. Adjust the main screens so that everything looks beautiful, clear, and perfectly proportioned on mobile screens. Fix any broken buttons, visual misalignments, or overlapping text.
+                        </p>
+                      </div>
+                    </div>
+                  </section>
+
+                  <hr class="border-t border-black/5 my-8" />
+
+                  <!-- Part 7 -->
+                  <section id="part-7" class="scroll-mt-24 space-y-4">
+                    <h2 class="text-lg sm:text-2xl md:text-3xl font-['Bricolage_Grotesque'] font-medium text-[#0D1B15] flex items-center gap-2">
+                      <span class="text-[#D1FC71] bg-[#0D1B15] px-2 py-0.5 rounded text-[10px] md:text-xs font-['Jost'] uppercase tracking-wider font-bold">Part 7</span> Claude Code vs. Google Antigravity
+                    </h2>
+                    <p class="leading-relaxed text-xs sm:text-sm md:text-base">
+                      This comparison table highlights the practical differences between these two AI development platforms:
+                    </p>
+
+                    <!-- Comparison Table -->
+                    <div class="overflow-x-auto rounded-xl border border-black/5 shadow-sm my-4">
+                      <table class="w-full text-left border-collapse text-[10px] sm:text-xs md:text-sm">
+                        <thead>
+                          <tr class="bg-[#F6F7FF] border-b border-black/5 font-['Jost'] text-[#595E5C] uppercase tracking-wider font-semibold">
+                            <th class="p-3">Feature Category</th>
+                            <th class="p-3">Claude Code</th>
+                            <th class="p-3">Google Antigravity</th>
+                          </tr>
+                        </thead>
+                        <tbody class="divide-y divide-black/5 font-['Inter']">
+                          <tr>
+                            <td class="p-3 font-semibold text-[#0D1B15]">User Interface</td>
+                            <td class="p-3 text-[#595E5C]">Terminal window (text-based commands).</td>
+                            <td class="p-3 text-[#0D1B15] font-semibold">Desktop dashboard (visual buttons).</td>
+                          </tr>
+                          <tr class="bg-[#F6F7FF]/20">
+                            <td class="p-3 font-semibold text-[#0D1B15]">Best For</td>
+                            <td class="p-3 text-[#595E5C]">Fast, direct text interactions.</td>
+                            <td class="p-3 text-[#0D1B15] font-semibold">Absolute beginners who prefer a visual flow.</td>
+                          </tr>
+                          <tr>
+                            <td class="p-3 font-semibold text-[#0D1B15]">Operation Speed</td>
+                            <td class="p-3 text-[#595E5C]">Blazing fast for direct file edits.</td>
+                            <td class="p-3 text-[#0D1B15] font-semibold">Steady; coordinates multiple AI workers in parallel.</td>
+                          </tr>
+                          <tr class="bg-[#F6F7FF]/20">
+                            <td class="p-3 font-semibold text-[#0D1B15]">Core AI Model</td>
+                            <td class="p-3 text-[#595E5C]">Anthropic's Claude 3.7 Sonnet.</td>
+                            <td class="p-3 text-[#0D1B15] font-semibold">Google's Gemini 3.5 Flash & 3.1 Pro.</td>
+                          </tr>
+                          <tr>
+                            <td class="p-3 font-semibold text-[#0D1B15]">Pricing Plan</td>
+                            <td class="p-3 text-[#595E5C]">Pro at $20/month; Max tiers up to $200/month.</td>
+                            <td class="p-3 text-[#0D1B15] font-semibold">Pro at $20/month; Ultra tiers up to $200/month.</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <!-- Final Recommendation Box -->
+                    <div class="bg-[#0D1B15] text-[#C9CBC5] rounded-2xl p-5 md:p-8 mt-6 premium-noise border border-black/10 text-xs sm:text-sm">
+                      <h3 class="text-sm sm:text-base md:text-lg font-['Bricolage_Grotesque'] text-white font-medium mb-1.5">Our Recommendation</h3>
+                      <p class="text-white/80 leading-relaxed mb-2">
+                        If you have zero coding experience and want a clean visual interface, choose <strong>Google Antigravity</strong>. It hides complex terminal operations and lets you build visually.
+                      </p>
+                      <p class="text-white/80 leading-relaxed">
+                        If you want maximum speed, direct terminal control, and deep logical troubleshooting, choose <strong>Claude Code</strong>.
+                      </p>
+                    </div>
+                  </section>
+
+                  <hr class="border-t border-black/5 my-8" />
+
+                  <!-- Part 8 -->
+                  <section id="part-8" class="scroll-mt-24 space-y-4">
+                    <h2 class="text-lg sm:text-2xl md:text-3xl font-['Bricolage_Grotesque'] font-medium text-[#0D1B15] flex items-center gap-2">
+                      <span class="text-[#D1FC71] bg-[#0D1B15] px-2 py-0.5 rounded text-[10px] md:text-xs font-['Jost'] uppercase tracking-wider font-bold">Part 8</span> Frequently Asked Questions
+                    </h2>
+                    
+                    <!-- FAQs Accordion (10 Items) -->
+                    <div class="space-y-3 mt-4 text-xs sm:text-sm">
+                      <!-- FAQ 1 -->
+                      <details class="group border border-black/5 bg-[#F6F7FF] rounded-xl p-4 cursor-pointer select-none">
+                        <summary class="font-['Jost'] font-semibold text-xs sm:text-sm uppercase tracking-wider flex justify-between items-center list-none text-[#0D1B15]">
+                          <span>1. Do I need to learn to code to keep updating my app?</span>
+                          <span class="transition-transform duration-300 group-open:rotate-180 text-[10px]">▼</span>
+                        </summary>
+                        <div class="mt-2 text-xs sm:text-sm text-[#595E5C] font-['Inter'] leading-relaxed pl-1">
+                          No. Using AI agents like Claude Code or Google Antigravity, you can manage, troubleshoot, and build out new features simply by typing instructions in plain English.
+                        </div>
+                      </details>
+
+                      <!-- FAQ 2 -->
+                      <details class="group border border-black/5 bg-[#F6F7FF] rounded-xl p-4 cursor-pointer select-none">
+                        <summary class="font-['Jost'] font-semibold text-xs sm:text-sm uppercase tracking-wider flex justify-between items-center list-none text-[#0D1B15]">
+                          <span>2. Can I leave Lovable completely?</span>
+                          <span class="transition-transform duration-300 group-open:rotate-180 text-[10px]">▼</span>
+                        </summary>
+                        <div class="mt-2 text-xs sm:text-sm text-[#595E5C] font-['Inter'] leading-relaxed pl-1">
+                          Yes. Lovable builds apps using open-source, standard code files. Once you export your files to GitHub, you own the code completely and can run it anywhere you like.
+                        </div>
+                      </details>
+
+                      <!-- FAQ 3 -->
+                      <details class="group border border-black/5 bg-[#F6F7FF] rounded-xl p-4 cursor-pointer select-none">
+                        <summary class="font-['Jost'] font-semibold text-xs sm:text-sm uppercase tracking-wider flex justify-between items-center list-none text-[#0D1B15]">
+                          <span>3. Will my app break if I move it to Vercel or Netlify?</span>
+                          <span class="transition-transform duration-300 group-open:rotate-180 text-[10px]">▼</span>
+                        </summary>
+                        <div class="mt-2 text-xs sm:text-sm text-[#595E5C] font-['Inter'] leading-relaxed pl-1">
+                          If you are connected to a standalone Supabase database, your app will keep running perfectly as long as you copy your connection keys to Vercel or Netlify. If you use Lovable Cloud, you must migrate your database to your own Supabase account first, or your app's database will shut down.
+                        </div>
+                      </details>
+
+                      <!-- FAQ 4 -->
+                      <details class="group border border-black/5 bg-[#F6F7FF] rounded-xl p-4 cursor-pointer select-none">
+                        <summary class="font-['Jost'] font-semibold text-xs sm:text-sm uppercase tracking-wider flex justify-between items-center list-none text-[#0D1B15]">
+                          <span>4. What happens to my database during the move?</span>
+                          <span class="transition-transform duration-300 group-open:rotate-180 text-[10px]">▼</span>
+                        </summary>
+                        <div class="mt-2 text-xs sm:text-sm text-[#595E5C] font-['Inter'] leading-relaxed pl-1">
+                          If you use an independent Supabase account, nothing changes your database remains active and untouched. If your database is on Lovable Cloud, you can use a free migration utility to transfer your data to your own Supabase account.
+                        </div>
+                      </details>
+
+                      <!-- FAQ 5 -->
+                      <details class="group border border-black/5 bg-[#F6F7FF] rounded-xl p-4 cursor-pointer select-none">
+                        <summary class="font-['Jost'] font-semibold text-xs sm:text-sm uppercase tracking-wider flex justify-between items-center list-none text-[#0D1B15]">
+                          <span>5. Do I need a GitHub account?</span>
+                          <span class="transition-transform duration-300 group-open:rotate-180 text-[10px]">▼</span>
+                        </summary>
+                        <div class="mt-2 text-xs sm:text-sm text-[#595E5C] font-['Inter'] leading-relaxed pl-1">
+                          Yes. GitHub is a free online directory that holds your code. It acts as the bridge that connects your app's code to hosting services and AI agents.
+                        </div>
+                      </details>
+
+                      <!-- FAQ 6 -->
+                      <details class="group border border-black/5 bg-[#F6F7FF] rounded-xl p-4 cursor-pointer select-none">
+                        <summary class="font-['Jost'] font-semibold text-xs sm:text-sm uppercase tracking-wider flex justify-between items-center list-none text-[#0D1B15]">
+                          <span>6. Can AI really handle my future development?</span>
+                          <span class="transition-transform duration-300 group-open:rotate-180 text-[10px]">▼</span>
+                        </summary>
+                        <div class="mt-2 text-xs sm:text-sm text-[#595E5C] font-['Inter'] leading-relaxed pl-1">
+                          Yes. For early startups and web prototypes, modern AI agents are highly capable of editing files, fixing setup errors, adding features, and deploying your app.
+                        </div>
+                      </details>
+
+                      <!-- FAQ 7 -->
+                      <details class="group border border-black/5 bg-[#F6F7FF] rounded-xl p-4 cursor-pointer select-none">
+                        <summary class="font-['Jost'] font-semibold text-xs sm:text-sm uppercase tracking-wider flex justify-between items-center list-none text-[#0D1B15]">
+                          <span>7. What if my app gets a lot of traffic on Vercel?</span>
+                          <span class="transition-transform duration-300 group-open:rotate-180 text-[10px]">▼</span>
+                        </summary>
+                        <div class="mt-2 text-xs sm:text-sm text-[#595E5C] font-['Inter'] leading-relaxed pl-1">
+                          Vercel's free tier includes 100 GB of monthly bandwidth, which is more than enough to handle thousands of monthly visitors. If your traffic spikes, you can easily upgrade to their Pro plan for a flat monthly rate.
+                        </div>
+                      </details>
+
+                      <!-- FAQ 8 -->
+                      <details class="group border border-black/5 bg-[#F6F7FF] rounded-xl p-4 cursor-pointer select-none">
+                        <summary class="font-['Jost'] font-semibold text-xs sm:text-sm uppercase tracking-wider flex justify-between items-center list-none text-[#0D1B15]">
+                          <span>8. Is Supabase really free?</span>
+                          <span class="transition-transform duration-300 group-open:rotate-180 text-[10px]">▼</span>
+                        </summary>
+                        <div class="mt-2 text-xs sm:text-sm text-[#595E5C] font-['Inter'] leading-relaxed pl-1">
+                          Yes. Supabase offers a very generous free tier that includes a full PostgreSQL database, secure logins, and file storage, which is perfect for launching early prototypes and early-stage MVPs.
+                        </div>
+                      </details>
+
+                      <!-- FAQ 9 -->
+                      <details class="group border border-black/5 bg-[#F6F7FF] rounded-xl p-4 cursor-pointer select-none">
+                        <summary class="font-['Jost'] font-semibold text-xs sm:text-sm uppercase tracking-wider flex justify-between items-center list-none text-[#0D1B15]">
+                          <span>9. Can I edit my code in both Lovable and my AI tool at the same time?</span>
+                          <span class="transition-transform duration-300 group-open:rotate-180 text-[10px]">▼</span>
+                        </summary>
+                        <div class="mt-2 text-xs sm:text-sm text-[#595E5C] font-['Inter'] leading-relaxed pl-1">
+                          Yes. If you host your app externally but keep your Lovable editor connected, any changes you make in Lovable sync to GitHub automatically, and your host will update the live site.
+                        </div>
+                      </details>
+
+                      <!-- FAQ 10 -->
+                      <details class="group border border-black/5 bg-[#F6F7FF] rounded-xl p-4 cursor-pointer select-none">
+                        <summary class="font-['Jost'] font-semibold text-xs sm:text-sm uppercase tracking-wider flex justify-between items-center list-none text-[#0D1B15]">
+                          <span>10. What is the biggest mistake non-technical founders make?</span>
+                          <span class="transition-transform duration-300 group-open:rotate-180 text-[10px]">▼</span>
+                        </summary>
+                        <div class="mt-2 text-xs sm:text-sm text-[#595E5C] font-['Inter'] leading-relaxed pl-1">
+                          Hardcoding passwords or secret admin keys (like the Supabase service_role key) into browser-exposed folders. Always use environment variables for database keys and ensure your secret admin codes stay server-side.
+                        </div>
+                      </details>
+                    </div>
+                  </section>
+
+                  <hr class="border-t border-black/5 my-8 no-print" />
+
+                  <!-- Part 9 (Coming Soon) -->
+                  <section id="part-9" class="scroll-mt-24 space-y-4 no-print">
+                    <h2 class="text-lg sm:text-2xl md:text-3xl font-['Bricolage_Grotesque'] font-medium text-[#0D1B15] flex items-center gap-2">
+                      <span class="text-[#595E5C] bg-black/5 px-2.5 py-0.5 rounded text-[10px] md:text-xs font-['Jost'] uppercase tracking-wider font-bold">Coming Soon</span> Mobile App Deployment Guide
+                    </h2>
+                    <p class="leading-relaxed text-xs sm:text-sm md:text-base text-[#595E5C]">
+                      We are currently compiling a comprehensive step-by-step blueprint on wrapping your Lovable web application into native iOS and Android packages using Capacitor, handling secure native storage, configuring push notifications, and deploying your application to the Apple App Store and Google Play Store.
+                    </p>
+                  </section>
+
+                  <!-- Final Call To Action (Calendar booking / Support section) -->
+                  <section id="stuck-cta" class="scroll-mt-24 bg-[#0D1B15] text-[#C9CBC5] rounded-2xl md:rounded-3xl p-6 md:p-16 relative overflow-hidden premium-noise border border-black/10 my-8">
+                    <div class="max-w-2xl mx-auto text-center mb-8 md:mb-12">
+                      <span class="text-[10px] md:text-xs font-['Jost'] uppercase tracking-wider text-[#D1FC71] bg-[#D1FC71]/15 px-3 py-1 rounded-full mb-3 inline-block font-semibold">Migration Support</span>
+                      <h3 class="text-xl sm:text-3xl md:text-5xl font-['Bricolage_Grotesque'] text-white font-medium mb-3 md:mb-4 leading-tight">
+                        Still Stuck? Let's Solve It Properly.
+                      </h3>
+                      <p class="text-xs sm:text-sm md:text-base text-[#C9CBC5]/80 font-['Inter'] leading-relaxed">
+                        If you are facing technical errors while migrating off Lovable, setting up database connections, configuring redirections, or aligning your AI agents I'm here to help. Book a session directly on my calendar below and we will get it resolved.
+                      </p>
+                    </div>
+                    
+                    <div class="w-full bg-white/5 rounded-xl border border-white/10 overflow-hidden min-h-[450px] md:min-h-[600px]">
+                      <div style="width:100%;height:700px;overflow:scroll;min-height:450px;" id="my-cal-inline-15min">
+                        <!-- Cal.com inline widget -->
+                      </div>
+                      <div
+                        id="cal-fallback-guide"
+                        class="hidden w-full min-h-[450px] md:min-h-[600px] flex items-center justify-center text-center px-6"
+                      >
+                        <div class="max-w-lg">
+                          <p class="text-white/80 font-['Inter'] text-sm md:text-base mb-6">
+                            The embedded calendar is blocked on this network/browser. Open booking in a new tab.
+                          </p>
+                          <a
+                            href="https://app.cal.com/ahmeddeveloper/15min"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-block btn-premium-morph btn-green-bg px-7 py-3 bg-[#D1FC71] text-[#0D1B15] rounded-[60px] font-inter font-bold no-underline"
+                          >
+                            Open Booking Page
+                          </a>
+                        </div>
+                      </div>
+                      <script is:inline>
+                        (function () {
+                          var target = document.getElementById("my-cal-inline-15min");
+                          var fallback = document.getElementById("cal-fallback-guide");
+                          var scriptSources = [
+                            "https://app.cal.com/embed/embed.js",
+                            "https://cal.com/embed.js",
+                          ];
+
+                          function showFallback() {
+                            if (target) target.style.display = "none";
+                            if (fallback) fallback.classList.remove("hidden");
+                          }
+
+                          function initCalWidget() {
+                            if (typeof window.Cal !== "function") {
+                              showFallback();
+                              return;
+                            }
+
+                            try {
+                              Cal("init", "15min", { origin: "https://app.cal.com" });
+                              Cal.config = Cal.config || {};
+                              Cal.config.forwardQueryParams = true;
+
+                              Cal.ns["15min"]("inline", {
+                                elementOrSelector: "#my-cal-inline-15min",
+                                config: { layout: "month_view", useSlotsViewOnSmallScreen: "true" },
+                                calLink: "ahmeddeveloper/15min",
+                              });
+
+                              Cal.ns["15min"]("ui", {
+                                hideEventTypeDetails: false,
+                                layout: "month_view",
+                              });
+                            } catch (_) {
+                              showFallback();
+                            }
+                          }
+
+                          function loadScriptAt(index) {
+                            if (index >= scriptSources.length) {
+                              showFallback();
+                              return;
+                            }
+
+                            var script = document.createElement("script");
+                            script.src = scriptSources[index];
+                            script.async = true;
+                            script.onload = function () {
+                              if (typeof window.Cal === "function") {
+                                initCalWidget();
+                              } else {
+                                loadScriptAt(index + 1);
+                              }
+                            };
+                            script.onerror = function () {
+                              loadScriptAt(index + 1);
+                            };
+                            document.head.appendChild(script);
+                          }
+
+                          if (!target) return;
+                          if (typeof window.Cal === "function") {
+                            initCalWidget();
+                          } else {
+                            loadScriptAt(0);
+                          }
+                        })();
+                      </script>
+                    </div>
+                  </section>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+    <Footer />
+  </div>
+</Layout>
+
+<style>
+  /* Zero Flash CSS integration */
+  html.guide-unlocked #email-gate {
+    display: none !important;
+  }
+  html.guide-unlocked #guide-content {
+    display: block !important;
+    opacity: 1 !important;
+  }
+
+  /* PDF Print Optimizations */
+  @media print {
+    body {
+      background: white !important;
+      color: black !important;
+    }
+    nav, footer, header, #email-gate, #stuck-cta, .no-print, button, script {
+      display: none !important;
+    }
+    #guide-content {
+      display: block !important;
+      opacity: 1 !important;
+      padding: 0 !important;
+    }
+    .shadow-sm, border {
+      box-shadow: none !important;
+      border: none !important;
+    }
+    pre {
+      white-space: pre-wrap !important;
+      word-wrap: break-word !important;
+      background: #f1f5f9 !important;
+      color: #0f172a !important;
+      border: 1px solid #e2e8f0 !important;
+    }
+  }
+</style>
+
+<script>
+  // Handle form submission, ScrollSpy, and Cal.com lazy-loading on the client side
+  document.addEventListener("DOMContentLoaded", () => {
+    const gate = document.getElementById("email-gate");
+    const content = document.getElementById("guide-content");
+    const form = document.getElementById("gate-form") as HTMLFormElement | null;
+    const emailInput = document.getElementById("user-email") as HTMLInputElement | null;
+    const submitBtn = document.getElementById("submit-btn") as HTMLButtonElement | null;
+    const errorMsg = document.getElementById("error-msg") as HTMLParagraphElement | null;
+    const spinner = document.querySelector(".loading-spinner");
+
+    if (!form || !emailInput || !submitBtn || !errorMsg || !gate || !content) return;
+
+    // 1. Email form submission logic
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      
+      const email = emailInput.value.trim();
+      if (!email || !email.includes("@")) {
+        errorMsg.classList.remove("hidden");
+        return;
+      }
+      
+      errorMsg.classList.add("hidden");
+      submitBtn.disabled = true;
+      if (spinner) spinner.classList.remove("hidden");
+
+      try {
+        const response = await fetch("/api/submit-email/", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ email }),
+        });
+
+        const data = await response.json();
+
+        if (response.ok && data.success) {
+          localStorage.setItem("guide_unlocked", "true");
+          document.documentElement.classList.add("guide-unlocked");
+          
+          gate.style.display = "none";
+          content.classList.remove("hidden");
+          setTimeout(() => {
+            content.classList.add("opacity-100");
+          }, 50);
+          
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          errorMsg.innerText = data.error || "Failed to submit email. Please try again.";
+          errorMsg.classList.remove("hidden");
+        }
+      } catch (err) {
+        console.error("Submit error:", err);
+        errorMsg.innerText = "Network error. Please try again later.";
+        errorMsg.classList.remove("hidden");
+      } finally {
+        submitBtn.disabled = false;
+        if (spinner) spinner.classList.add("hidden");
+      }
+    });
+
+  });
+</script>

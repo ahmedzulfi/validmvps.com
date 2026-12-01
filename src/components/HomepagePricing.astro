@@ -1,0 +1,289 @@
+---
+import { lovableTiers } from "../data/lovable-pricing";
+
+const mvpTiers = [
+  {
+    name: "Starter / Blueprint",
+    price: "1,499",
+    period: "one-time",
+    description: "Export code, harden Supabase RLS, and deploy self-hosted Next.js in 5 days.",
+    features: ["Lovable / Replit code export", "Supabase PostgreSQL setup", "Row-Level Security (RLS) audit", "Vercel / AWS production deploy", "100% IP ownership & GitHub repo"],
+    cta: "Start Blueprint",
+  },
+  {
+    name: "Production MVP",
+    price: "3,999",
+    period: "one-time",
+    description: "A complete full-stack SaaS or marketplace with auth, billing, and AI — ready for real users.",
+    features: ["Next.js 15 + PostgreSQL stack", "Clerk / Supabase authentication", "Stripe Checkout & subscriptions", "AI API / LLM workflow integration", "Weekly sprint demos & 30-day warranty"],
+    cta: "Build Production MVP",
+  },
+  {
+    name: "Scale & Enterprise",
+    price: "8,999+",
+    period: "custom scope",
+    description: "Custom architecture, multi-agent RAG pipelines, enterprise integrations, and SLA guarantees.",
+    features: ["Multi-tenant database architecture", "Custom RAG & autonomous agents", "Enterprise SSO & SAMA/PDPL compliance", "Dedicated senior technical lead", "60-day hypercare support"],
+    cta: "Contact Enterprise",
+  },
+];
+
+const lovable = lovableTiers.map((tier) => ({
+  name: tier.name,
+  price: tier.price,
+  period: tier.period,
+  description: tier.description,
+  features: tier.features.slice(0, 5),
+  cta: tier.linkText,
+}));
+---
+
+<section class="site-section bg-black" id="pricing" data-home-pricing>
+  <div class="site-container">
+    <h2 class="price-heading">Fixed-price execution tiers for your MVP</h2>
+    <div class="price-toggle" role="tablist" aria-label="Pricing type">
+      <button type="button" class="price-pill is-active" data-price-mode="mvp" aria-selected="true">MVP builds</button>
+      <button type="button" class="price-pill" data-price-mode="lovable" aria-selected="false">
+        Lovable export
+        <span class="price-badge">One-time fees</span>
+      </button>
+    </div>
+
+    <div class="price-grid" data-price-grid="mvp">
+      {mvpTiers.map((tier) => (
+        <article class="price-col">
+          <div class="price-card">
+            <p class="price-card__name">
+              <img src="/images/framer/source/price-star.svg" alt="" width="16" height="16" />
+              {tier.name}
+            </p>
+            <p class="price-card__amount"><b>${tier.price}</b><span>{tier.period}</span></p>
+            <p class="price-card__desc">{tier.description}</p>
+            <a href="/contact/?from=pricing-home" class="btn-solid w-full">{tier.cta}</a>
+          </div>
+          <ul>
+            {tier.features.map((feature) => <li>{feature}</li>)}
+          </ul>
+        </article>
+      ))}
+    </div>
+
+    <div class="price-grid is-hidden" hidden data-price-grid="lovable">
+      {lovable.map((tier) => (
+        <article class="price-col">
+          <div class="price-card">
+            <p class="price-card__name">
+              <img src="/images/framer/source/price-star.svg" alt="" width="16" height="16" />
+              {tier.name}
+            </p>
+            <p class="price-card__amount"><b>${tier.price}</b><span>{tier.period}</span></p>
+            <p class="price-card__desc">{tier.description}</p>
+            <a href="/contact/?from=pricing-lovable" class="btn-solid w-full">{tier.cta}</a>
+          </div>
+          <ul>
+            {tier.features.map((feature) => <li>{feature}</li>)}
+          </ul>
+        </article>
+      ))}
+    </div>
+
+    <div class="mt-12 text-center">
+      <a href="/pricing/" class="inline-flex items-center gap-2 text-sm text-[#F3FFC9] hover:underline font-mono">
+        <span>View Full Feature Comparison Table & SLA Matrix</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  #pricing .price-heading {
+    margin: 0 auto;
+    text-align: center;
+    font-size: clamp(28px, 3.6vw, 48px);
+    font-weight: 600 !important;
+    letter-spacing: -0.03em;
+    color: #f3ffc9 !important;
+    max-width: 18ch;
+  }
+
+  #pricing .price-toggle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 28px 0 48px;
+  }
+
+  #pricing .price-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 0;
+    background: #161a18;
+    color: #e0e3e0;
+    padding: 8px 8px 8px 22px;
+    border-radius: 100px;
+    font-size: 14px;
+    cursor: pointer;
+    min-height: 48px;
+  }
+
+  #pricing .price-pill:not(:has(.price-badge)) {
+    padding-right: 22px;
+  }
+
+  #pricing .price-pill.is-active {
+    background: #2f3126;
+    color: #f3ffc9;
+  }
+
+  #pricing .price-badge {
+    padding: 6px 10px;
+    border-radius: 100px;
+    background: #0e100f;
+    color: #bbc1a7;
+    font-size: 12px;
+    line-height: 1.2;
+  }
+
+  #pricing .price-pill.is-active .price-badge {
+    background: #161a18;
+    color: #bbc1a7;
+  }
+
+  #pricing .price-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  #pricing .price-grid[hidden],
+  #pricing .price-grid.is-hidden {
+    display: none;
+  }
+
+  #pricing .price-card {
+    background: #161a18;
+    border-radius: 20px;
+    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  #pricing .price-card__name {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #e0e3e0;
+    font-size: 16px;
+  }
+
+  #pricing .price-card__name img {
+    width: 16px;
+    height: 16px;
+    display: block;
+  }
+
+  #pricing .price-card__amount {
+    margin: 0;
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    color: #ffffff;
+  }
+
+  #pricing .price-card__amount b {
+    font-size: clamp(40px, 4vw, 56px);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 0.9;
+  }
+
+  #pricing .price-card__amount span {
+    color: #bbc1a7;
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+
+  #pricing .price-card__desc {
+    margin: 0;
+    color: #e0e3e0;
+    font-size: 15px;
+    line-height: 1.55;
+    min-height: 3.2em;
+  }
+
+  #pricing .price-col ul {
+    margin: 4px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  #pricing .price-col li {
+    position: relative;
+    padding: 14px 0 14px 16px;
+    border-bottom: 1px solid #2f3126;
+    color: #e0e3e0;
+    font-size: 14px;
+  }
+
+  #pricing .price-col li:last-child {
+    border-bottom: 0;
+  }
+
+  #pricing .price-col li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 21px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #a9ad9b;
+  }
+
+  @media (min-width: 900px) {
+    #pricing .price-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+  }
+</style>
+
+<script>
+  function initHomePricing() {
+    const root = document.querySelector("[data-home-pricing]") as HTMLElement | null;
+    if (!root || root.dataset.bound === "true") return;
+    root.dataset.bound = "true";
+    const buttons = [...root.querySelectorAll("[data-price-mode]")] as HTMLButtonElement[];
+    const grids = {
+      mvp: root.querySelector('[data-price-grid="mvp"]') as HTMLElement | null,
+      lovable: root.querySelector('[data-price-grid="lovable"]') as HTMLElement | null,
+    };
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.dataset.priceMode === "lovable" ? "lovable" : "mvp";
+        buttons.forEach((b) => {
+          const on = b === btn;
+          b.classList.toggle("is-active", on);
+          b.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        if (grids.mvp) {
+          grids.mvp.hidden = mode !== "mvp";
+          grids.mvp.classList.toggle("is-hidden", mode !== "mvp");
+        }
+        if (grids.lovable) {
+          grids.lovable.hidden = mode !== "lovable";
+          grids.lovable.classList.toggle("is-hidden", mode !== "lovable");
+        }
+      });
+    });
+  }
+  initHomePricing();
+  document.addEventListener("astro:after-swap", initHomePricing);
+</script>

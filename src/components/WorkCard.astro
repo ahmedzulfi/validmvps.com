@@ -1,0 +1,266 @@
+---
+import type { CaseStudy } from "../data/work";
+
+interface Props {
+  study: CaseStudy;
+  variant?: "featured" | "grid" | "compact";
+}
+
+const { study, variant = "grid" } = Astro.props;
+const result = study.result ?? study.metrics?.[0];
+const displayTitle = study.headline ?? study.title;
+---
+
+<a
+  href={`/work/${study.slug}/`}
+  class:list={[
+    "work-card group no-underline text-inherit",
+    variant === "featured" && "work-card--featured",
+    variant === "grid" && "work-card--grid",
+    variant === "compact" && "work-card--compact",
+  ]}
+>
+  <div class="work-card__media">
+    <img
+      src={study.images[0].src}
+      alt={study.images[0].alt}
+      width={variant === "featured" ? 1200 : 800}
+      height={variant === "featured" ? 800 : 520}
+      loading={variant === "featured" ? "eager" : "lazy"}
+    />
+    <span class="work-card__chip">{study.category}</span>
+    <img
+      class="work-card__avatar"
+      src={`/images/work/avatars/${study.slug}.jpg`}
+      alt=""
+      width="96"
+      height="96"
+      loading="lazy"
+    />
+  </div>
+
+  <div class="work-card__body">
+    <p class="work-card__meta">
+      {study.client}
+      {study.year ? ` · ${study.year}` : ""}
+      {study.location ? ` · ${study.location}` : ""}
+      {study.status ? ` · ${study.status}` : ""}
+    </p>
+    <h3 class="work-card__title">{displayTitle}</h3>
+    {variant !== "compact" && (
+      <p class="work-card__summary">{study.summary}</p>
+    )}
+    {result && variant !== "compact" && (
+      <div class="work-card__result">
+        <span class="work-card__result-value">{result.value}</span>
+        <span class="work-card__result-label">{result.label}</span>
+      </div>
+    )}
+    <span class="work-card__cta">
+      View case study
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M5 12h14M13 6l6 6-6 6"></path>
+      </svg>
+    </span>
+  </div>
+</a>
+
+<style>
+  .work-card {
+    display: flex;
+    overflow: hidden;
+    background: #161a18;
+    border: 1px solid rgba(187, 193, 167, 0.2);
+    border-radius: 20px;
+    transition:
+      transform var(--dur-normal) var(--ease-out),
+      box-shadow var(--dur-normal) var(--ease-out),
+      border-color var(--dur-normal) var(--ease-out);
+  }
+
+  .work-card--grid,
+  .work-card--compact {
+    flex-direction: column;
+  }
+
+  .work-card--featured {
+    flex-direction: column;
+  }
+
+  .work-card__media {
+    position: relative;
+    overflow: hidden;
+    background: #0d1b15;
+  }
+
+  .work-card--grid .work-card__media,
+  .work-card--compact .work-card__media {
+    aspect-ratio: 16 / 10;
+  }
+
+  .work-card--featured .work-card__media {
+    aspect-ratio: 16 / 9;
+  }
+
+  .work-card__media img:not(.work-card__avatar) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    transition: transform 560ms var(--ease-out);
+  }
+
+  .work-card__chip {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    z-index: 1;
+    padding: 8px 14px;
+    background: rgba(22, 26, 24, 0.78);
+    color: #f3ffc9;
+    backdrop-filter: blur(10px);
+    border-radius: 100px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .work-card__avatar {
+    position: absolute;
+    right: 18px;
+    bottom: 18px;
+    z-index: 2;
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 999px;
+    border: 3px solid #fff;
+    box-shadow: 0 12px 28px rgba(13, 27, 21, 0.28);
+    transition: transform 280ms var(--ease-out);
+  }
+
+  .work-card--featured .work-card__avatar {
+    width: 96px;
+    height: 96px;
+  }
+
+  .work-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+  }
+
+  .work-card--featured .work-card__body {
+    padding: 32px;
+    gap: 16px;
+  }
+
+  .work-card__meta {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #9c9c96;
+  }
+
+  .work-card__title {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 26px;
+    font-weight: 600;
+    color: #e0e3e0;
+  }
+
+  .work-card--featured .work-card__title {
+    font-size: 36px;
+    max-width: 18ch;
+  }
+
+  .work-card__summary {
+    margin: 0;
+    font-family: Inter, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    color: rgba(244, 241, 234, 0.62);
+  }
+
+  .work-card__result {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .work-card__result-value {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 32px;
+    font-weight: 500;
+    color: #f3ffc9;
+  }
+
+  .work-card__result-label {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: #bbc1a7;
+    max-width: 18ch;
+  }
+
+  .work-card__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 8px;
+    font-family: Inter, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #e0e3e0;
+  }
+
+  .work-card__cta svg {
+    transition: transform 200ms var(--ease-out);
+  }
+
+  @media (min-width: 900px) {
+    .work-card--featured {
+      flex-direction: row;
+      min-height: 420px;
+    }
+
+    .work-card--featured .work-card__media {
+      flex: 1.15;
+      aspect-ratio: auto;
+      min-height: 420px;
+    }
+
+    .work-card--featured .work-card__body {
+      flex: 0.85;
+      justify-content: center;
+      padding: 48px;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .work-card:hover {
+      transform: translateY(-4px);
+      border-color: #bbc1a7;
+    }
+
+    .work-card:hover .work-card__media img:not(.work-card__avatar) {
+      transform: scale(1.05);
+    }
+
+    .work-card:hover .work-card__cta svg {
+      transform: translateX(4px);
+    }
+
+    .work-card:hover .work-card__avatar {
+      transform: scale(1.06);
+    }
+  }
+</style>

@@ -1,0 +1,153 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import BlogDetailsHero from "../../components/BlogDetailsHero.astro";
+import BlogProse from "../../components/BlogProse.astro";
+import RelatedPosts from "../../components/RelatedPosts.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import Footer from "../../components/Footer.astro";
+
+const post = {
+  id: "import-replit-project-into-lovable",
+  data: {
+    title: "How to Import a Replit Project into Lovable: 2026 Migration Guide",
+    excerpt: "Move your Replit prototype into Lovable to unlock AI-native editing, a managed Postgres backend, and one-click publishing. Full migration walkthrough with code structure tips.",
+    publishDate: "2026-05-17",
+    image: "/images/blog/code-screen.jpg",
+    author: {
+      name: "Ahmed Zulfiqar",
+      image: "/images/avatar-ahmed.jpg",
+    },
+  },
+};
+---
+
+<Layout
+  title="Import a Replit Project into Lovable (2026) | ValidMVPs"
+  description="Move a Replit prototype into Lovable for AI-native editing, a managed Postgres backend, and one-click publishing. Full migration walkthrough."
+  ogType="article"
+  datePublished={post.data.publishDate}
+  dateModified={post.data.publishDate}
+>
+  <script type="application/ld+json" slot="head" set:html={`{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "How to Import a Replit Project into Lovable: 2026 Migration Guide",
+  "image": "https://www.validmvps.studio/images/blog/code-screen.jpg",
+  "author": { "@type": "Person", "@id": "https://www.validmvps.studio/about-founder/#person", "name": "Ahmed Zulfiqar", "url": "https://www.validmvps.studio/author/ahmed-zulfiqar/" },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://www.validmvps.studio/#organization",
+    "name": "ValidMVPs",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.validmvps.studio/images/LOGO.png"
+    }
+  },
+  "datePublished": "2026-05-17",
+  "dateModified": "2026-05-17",
+  "description": "Move your Replit prototype into Lovable to unlock AI-native editing, a managed Postgres backend, and one-click publishing. Full migration walkthrough with code structure tips."
+}`} />
+
+  <div class="flex flex-col min-h-screen bg-black text-[#E0E3E0]">
+    <Navbar />
+
+    <BlogDetailsHero
+      title={post.data.title}
+      excerpt={post.data.excerpt}
+      authorName={post.data.author.name}
+      authorImage={post.data.author.image}
+      publishDate={new Date(post.data.publishDate).toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      })}
+      featuredImage={post.data.image}
+    />
+
+    <BlogProse>
+      <div slot="summary" class="bg-[var(--color-spring-green-8)]/5 border-l-4 border-[var(--color-spring-green-8)] p-8 rounded-r-2xl mb-12">
+        <h2 class="text-xl font-bold mb-2">Executive Summary</h2>
+        <p class="text-lg leading-relaxed opacity-80 italic">
+          Replit is great for spinning up experiments, but Lovable's AI agent + Cloud is a stronger production environment. The migration path is: export Replit → push to GitHub → import into Lovable → wire up Cloud secrets and database. Most React/Vite Replit projects move in under an hour.
+        </p>
+      </div>
+
+      <div class="flex flex-col items-center gap-10 md:gap-20 w-full mx-auto text-[#BBC1A7]">
+        <div class="w-full">
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-8">
+            Why Move from Replit to Lovable?
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            Replit shines for live collaboration and quick scripts, but its agent works best inside the Replit IDE. Lovable separates "prompt your agent" from "manage your infra"   you get a live preview, integrated Postgres, auth, storage, and edge functions through Lovable Cloud, plus a polished publishing flow. Founders who graduate from prototype to MVP usually need exactly that.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            Step 1   Export Your Replit Project to GitHub
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            In Replit, open the Git pane, create a new GitHub repo, and push. If your Replit project is a Node script or Python notebook, you'll need to scaffold a React/Vite frontend first   Lovable does not run arbitrary Python or long-running Node servers as the primary stack.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            Step 2   Clean Up Replit-Specific Files
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            Delete .replit, replit.nix, and any reference to Replit Secrets in code. Replace process.env reads from Replit Secrets with reads that work both locally (.env.local) and in Lovable Cloud (managed secrets). Make sure package.json scripts use standard names: dev, build, preview.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            Step 3   Import the Repo into Lovable
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            In Lovable, choose "New Project" → "Import from GitHub" and select your freshly-pushed repo. The agent will install dependencies and boot a preview. If you used Replit's built-in database, you'll need to migrate the schema to Lovable Cloud (Postgres) before any data queries will work.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            Step 4   Migrate the Database
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            Export your Replit DB as SQL (or JSON if it's the key-value store). In Lovable Cloud, create the equivalent tables, apply RLS policies, and import the data. The Lovable agent can write the SQL migration for you if you paste your old schema into the chat.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            Step 5   Update External Integrations
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            Any webhooks pointing at your Replit URL need to be repointed at your new Lovable preview or published URL. The published URL (project--&#123;id&#125;.lovable.app) is stable, so use that for production webhooks. Use the preview URL only for testing.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            What Doesn't Migrate Cleanly
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            Long-running background processes, custom Nix packages, persistent file storage in the Replit container, and any code that shells out to system binaries. If your app depends on these, refactor to use Lovable's edge functions + Cloud storage before migrating.
+          </p>
+
+          <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
+            Post-Migration Checklist
+          </h2>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
+            Preview boots green, all env vars set in Cloud, database schema + data migrated, webhooks repointed, auth flows tested end-to-end, and the agent can read your codebase and propose sensible edits. Once all six are true, you're ready to publish.
+          </p>
+
+          <div class="my-16 p-10 bg-[#2F3126] rounded-[40px] text-[#BBC1A7]">
+            <h3 class="font-normal font-medium text-4xl mb-6">Ready to Ship?</h3>
+            <p class="text-xl mb-8 opacity-80">
+              We do Replit-to-Lovable migrations as a fixed-scope service. Get an estimate.
+            </p>
+            <a href="/contact/" class="inline-block px-8 py-4 bg-[#0D1B15] text-[#D1FC71] rounded-full font-bold hover:scale-105 transition-transform">
+              Book a Call
+            </a>
+          </div>
+        </div>
+      </div>
+    </BlogProse>
+
+    <RelatedPosts currentSlug={post.id} />
+
+    <CtaBand />
+    <Footer />
+  </div>
+</Layout>

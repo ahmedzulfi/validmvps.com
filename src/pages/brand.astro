@@ -1,0 +1,651 @@
+---
+/**
+ * Brand Guidelines & Design System Page
+ * Comprehensive brand identity, logo grid construction, color architecture, 
+ * typography matrix, and design tokens for ValidMVPs.
+ */
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import CtaBand from "../components/CtaBand.astro";
+import Footer from "../components/Footer.astro";
+
+const colors = [
+  {
+    name: "Valid Lime",
+    role: "Primary Accent & High-Impact Callouts",
+    hex: "#F3FFC9",
+    rgb: "rgb(243, 255, 201)",
+    variable: "--lime",
+    textColor: "#000000",
+    description: "The electric brand signature. Used for primary CTAs, active highlights, and high-frequency attention triggers.",
+  },
+  {
+    name: "Muted Sage",
+    role: "Secondary Text & Technical Labels",
+    hex: "#BBC1A7",
+    rgb: "rgb(187, 193, 167)",
+    variable: "--muted",
+    textColor: "#000000",
+    description: "Architectural neutral. Used for subheadings, captions, kickers, and structural micro-copy.",
+  },
+  {
+    name: "Surface Dark",
+    role: "Bento Container & Component Canvas",
+    hex: "#161A18",
+    rgb: "rgb(22, 26, 24)",
+    variable: "--surface",
+    textColor: "#FFFFFF",
+    description: "Deep charcoal with a green undertone. The backdrop for all cards, modal trays, and bento tiles.",
+  },
+  {
+    name: "Border High",
+    role: "Structural Outlines & Glass Borders",
+    hex: "#2F3126",
+    rgb: "rgb(47, 49, 38)",
+    variable: "--surface-high",
+    textColor: "#FFFFFF",
+    description: "Tuned outline color for interactive cards, dropdowns, and subtle hover borders.",
+  },
+  {
+    name: "True Black",
+    role: "Deep Space & Canvas Ground",
+    hex: "#000000",
+    rgb: "rgb(0, 0, 0)",
+    variable: "--black",
+    textColor: "#FFFFFF",
+    description: "Foundational viewport background providing maximum contrast for typography and neon accents.",
+  },
+  {
+    name: "Ink Light",
+    role: "High-Contrast Typography",
+    hex: "#E0E3E0",
+    rgb: "rgb(224, 227, 224)",
+    variable: "--ink",
+    textColor: "#000000",
+    description: "Soft white body text engineered for extended reading on OLED and retina displays.",
+  },
+];
+
+const typographyScale = [
+  { level: "Display Hero", size: "64px - 96px", weight: "500", tracking: "-0.04em", usage: "Hero titles, billboard headlines" },
+  { level: "Heading 1", size: "40px - 56px", weight: "500", tracking: "-0.03em", usage: "Section headers, major topics" },
+  { level: "Heading 2", size: "28px - 36px", weight: "500", tracking: "-0.02em", usage: "Bento cards, feature titles" },
+  { level: "Heading 3", size: "20px - 24px", weight: "500", tracking: "-0.01em", usage: "Subsections, card titles" },
+  { level: "Body Regular", size: "16px", weight: "400", tracking: "0", usage: "Standard descriptive copy, articles" },
+  { level: "Technical Label", size: "13px - 14px", weight: "500", tracking: "0", usage: "Navigation, buttons, pills" },
+  { level: "Mono Kicker", size: "11px - 12px", weight: "500", tracking: "0.18em", usage: "Overline tags, metadata, code" },
+];
+
+const designPrinciples = [
+  {
+    number: "01",
+    title: "Direct Engineering",
+    desc: "No account managers, no layers of agency fluff. Founders speak directly with the engineers shipping their codebase.",
+  },
+  {
+    number: "02",
+    title: "4–8 Week Velocity",
+    desc: "We scope the tightest investor-ready slice first. Real software in users' hands beats months of speculative roadmaps.",
+  },
+  {
+    number: "03",
+    title: "100% Code Ownership",
+    desc: "No proprietary platform lock-in. Clean, typed, documented repositories transferred directly to the founder's GitHub.",
+  },
+  {
+    number: "04",
+    title: "Diligence-Ready Craft",
+    desc: "Production auth, PostgreSQL/Supabase RLS, modular APIs, and polished micro-interactions built to pass seed diligence.",
+  },
+];
+---
+
+<Layout
+  title="Brand Guidelines & Design System | ValidMVPs"
+  description="The official design system, typography tokens, color architecture, and brand assets for ValidMVPs — Engineering Studio for Startups."
+>
+  <script type="application/ld+json" slot="head">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "ValidMVPs Brand Guidelines",
+      "description": "The official brand guidelines, logo construction, color palette, and typography system for ValidMVPs.",
+      "url": "https://www.validmvps.studio/brand/"
+    }
+  </script>
+
+  <div class="min-h-screen bg-black text-[#E0E3E0] selection:bg-[#F3FFC9] selection:text-black">
+    <Navbar />
+
+    <main id="main-content" class="pt-28 md:pt-36">
+      <!-- 1. HERO COVER -->
+      <section class="relative w-full px-4 sm:px-6 lg:px-12 py-12 md:py-20 overflow-hidden">
+        <div class="max-w-[1400px] mx-auto">
+          
+          <!-- Presentation Cover Box -->
+          <div class="relative overflow-hidden rounded-[32px] bg-[#0E100F] border border-[#2F3126] p-8 md:p-16 lg:p-24 shadow-2xl">
+            <!-- Glow background overlay -->
+            <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(243,255,201,0.12),transparent_50%),radial-gradient(ellipse_at_bottom_left,rgba(47,49,38,0.4),transparent_60%)]"></div>
+            <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(187,193,167,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(187,193,167,0.03)_1px,transparent_1px)] bg-[size:48px_48px]"></div>
+
+            <div class="relative z-10 flex flex-col justify-between min-h-[420px] md:min-h-[500px]">
+              <!-- Header Top Meta -->
+              <div class="flex flex-wrap items-center justify-between gap-4 pb-8 border-b border-[#2F3126]">
+                <div class="flex items-center gap-3">
+                  <div class="w-3 h-3 rounded-full bg-[#F3FFC9] shadow-[0_0_12px_rgba(243,255,201,0.8)] animate-pulse"></div>
+                  <span class="font-mono text-xs uppercase tracking-[0.2em] text-[#BBC1A7]">ValidMVPs System v2.6</span>
+                </div>
+                <div class="flex items-center gap-2 font-mono text-xs text-[#BBC1A7]/70">
+                  <span>CONFIDENTIAL & PROPRIETARY</span>
+                  <span>·</span>
+                  <span>2026 EDITION</span>
+                </div>
+              </div>
+
+              <!-- Main Hero Title -->
+              <div class="py-12 md:py-20">
+                <p class="font-mono text-xs uppercase tracking-[0.25em] text-[#F3FFC9] mb-4">Design Language & Identity</p>
+                <h1 class="text-[clamp(44px,7vw,100px)] font-medium leading-[1.05] tracking-[-0.04em] text-[#F3FFC9] m-0 max-w-[920px]">
+                  Brand<br />
+                  <span class="text-white">Guidelines.</span>
+                </h1>
+                <p class="mt-6 text-lg md:text-2xl text-[#BBC1A7] max-w-[680px] font-normal leading-relaxed">
+                  The visual, architectural, and communicative foundation of ValidMVPs — turning raw ideas and prototypes into venture-scale software.
+                </p>
+              </div>
+
+              <!-- Jump Nav Pills -->
+              <div class="flex flex-wrap items-center gap-2 pt-6 border-t border-[#2F3126]/60">
+                <a href="#story" class="px-4 py-2 rounded-full bg-[#161A18] border border-[#2F3126] text-xs text-[#BBC1A7] hover:text-[#F3FFC9] hover:border-[#F3FFC9]/50 transition-colors">01 Story & Traits</a>
+                <a href="#logo" class="px-4 py-2 rounded-full bg-[#161A18] border border-[#2F3126] text-xs text-[#BBC1A7] hover:text-[#F3FFC9] hover:border-[#F3FFC9]/50 transition-colors">02 Logo Grid</a>
+                <a href="#colors" class="px-4 py-2 rounded-full bg-[#161A18] border border-[#2F3126] text-xs text-[#BBC1A7] hover:text-[#F3FFC9] hover:border-[#F3FFC9]/50 transition-colors">03 Color Palette</a>
+                <a href="#typography" class="px-4 py-2 rounded-full bg-[#161A18] border border-[#2F3126] text-xs text-[#BBC1A7] hover:text-[#F3FFC9] hover:border-[#F3FFC9]/50 transition-colors">04 Typography</a>
+                <a href="#components" class="px-4 py-2 rounded-full bg-[#161A18] border border-[#2F3126] text-xs text-[#BBC1A7] hover:text-[#F3FFC9] hover:border-[#F3FFC9]/50 transition-colors">05 UI System</a>
+                <a href="#applications" class="px-4 py-2 rounded-full bg-[#161A18] border border-[#2F3126] text-xs text-[#BBC1A7] hover:text-[#F3FFC9] hover:border-[#F3FFC9]/50 transition-colors">06 Applications</a>
+                <a href="#assets" class="px-4 py-2 rounded-full bg-[#F3FFC9] text-black font-semibold text-xs hover:bg-white transition-colors">07 Download Kit ↓</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 2. BRAND PRINCIPLES & STORY -->
+      <section id="story" class="site-section">
+        <div class="site-container">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div>
+              <p class="kicker">01 / Foundation</p>
+              <h2 class="text-3xl md:text-5xl font-medium tracking-tight text-[#F3FFC9] m-0">Core DNA & Positioning</h2>
+            </div>
+            <p class="text-[#BBC1A7] max-w-[480px] m-0 text-base">
+              ValidMVPs was created as the antidote to slow agencies and fragile low-code prototypes. We combine elite design craft with speed.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            {designPrinciples.map((item) => (
+              <div class="rounded-[24px] bg-[#161A18] border border-[#2F3126] p-8 flex flex-col justify-between gap-8 hover:border-[#F3FFC9]/40 transition-colors">
+                <span class="font-mono text-2xl font-bold text-[#F3FFC9]">{item.number}</span>
+                <div>
+                  <h3 class="text-xl font-medium text-white mb-3">{item.title}</h3>
+                  <p class="text-[#BBC1A7] text-sm leading-relaxed m-0">{item.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. LOGO CONSTRUCTION & CLEAR SPACE -->
+      <section id="logo" class="site-section">
+        <div class="site-container">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div>
+              <p class="kicker">02 / Mark & Lockup</p>
+              <h2 class="text-3xl md:text-5xl font-medium tracking-tight text-[#F3FFC9] m-0">Logo Geometry & Construction</h2>
+            </div>
+            <p class="text-[#BBC1A7] max-w-[480px] m-0 text-base">
+              The ValidMVPs logo merges an optimistic smiley spark with architectural sans-serif lettering, representing joy in technical execution.
+            </p>
+          </div>
+
+          <!-- Logo Construction Bento Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            
+            <!-- Main Logo Lockup with Blueprint Grid -->
+            <div class="lg:col-span-8 rounded-[28px] bg-[#161A18] border border-[#2F3126] p-8 md:p-14 relative overflow-hidden flex flex-col justify-between min-h-[380px]">
+              <div class="absolute inset-0 bg-[linear-gradient(to_right,rgba(243,255,201,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(243,255,201,0.06)_1px,transparent_1px)] bg-[size:32px_32px]"></div>
+              
+              <!-- Blueprint Guides -->
+              <div class="relative z-10 flex items-center justify-between text-xs font-mono text-[#BBC1A7]/60">
+                <span>[X-AXIS SAFE BOUNDARY]</span>
+                <span>ASPECT RATIO 4:1</span>
+              </div>
+
+              <div class="relative z-10 my-12 flex items-center justify-center p-8 bg-black/60 rounded-[20px] border border-[#2F3126]/80 backdrop-blur-sm">
+                <img
+                  src="/images/LOGO.png"
+                  alt="ValidMVPs Logo Grid"
+                  class="h-16 md:h-20 w-auto object-contain drop-shadow-[0_0_24px_rgba(243,255,201,0.15)]"
+                />
+              </div>
+
+              <div class="relative z-10 flex flex-wrap items-center justify-between gap-4 font-mono text-xs text-[#BBC1A7]">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-[#F3FFC9]"></span>
+                  <span>Primary Brand Lockup</span>
+                </div>
+                <span>Min Width: 120px (Digital) / 32mm (Print)</span>
+              </div>
+            </div>
+
+            <!-- Standalone Mark / App Icon -->
+            <div class="lg:col-span-4 rounded-[28px] bg-[#0E100F] border border-[#2F3126] p-8 flex flex-col justify-between items-center text-center">
+              <span class="font-mono text-xs text-[#BBC1A7] uppercase tracking-wider">Iconography Mark</span>
+              
+              <div class="relative my-8 group">
+                <div class="w-32 h-32 rounded-[28px] bg-[#161A18] border border-[#2F3126] flex items-center justify-center shadow-2xl group-hover:border-[#F3FFC9] transition-all duration-300 transform group-hover:scale-105">
+                  <div class="w-16 h-16 rounded-[18px] bg-[#F3FFC9] flex items-center justify-center text-black font-bold text-3xl shadow-[0_0_30px_rgba(243,255,201,0.4)]">
+                    :)
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <p class="font-mono text-xs text-[#F3FFC9] m-0">App Icon & Favicon Tile</p>
+                <p class="text-xs text-[#BBC1A7] mt-1 m-0">Square 1:1 format for mobile, webclip & social avatars</p>
+              </div>
+            </div>
+
+            <!-- Clear Space Rules -->
+            <div class="lg:col-span-6 rounded-[28px] bg-[#161A18] border border-[#2F3126] p-8 flex flex-col justify-between">
+              <h3 class="text-xl font-medium text-white mb-2">Clear Space Margin (1X)</h3>
+              <p class="text-sm text-[#BBC1A7] leading-relaxed mb-6">
+                Always maintain a minimum exclusion zone around the logo equal to the height of the smiley mark "X". No text, graphic elements, or borders should intrude into this zone.
+              </p>
+              
+              <div class="p-6 rounded-[18px] bg-black border border-dashed border-[#F3FFC9]/40 flex items-center justify-center relative">
+                <span class="absolute top-2 left-3 font-mono text-[10px] text-[#F3FFC9]">X MARGIN</span>
+                <span class="absolute bottom-2 right-3 font-mono text-[10px] text-[#F3FFC9]">X MARGIN</span>
+                <img src="/images/LOGO.png" alt="ValidMVPs Clear Space" class="h-10 w-auto object-contain opacity-90" />
+              </div>
+            </div>
+
+            <!-- Misuse Examples -->
+            <div class="lg:col-span-6 rounded-[28px] bg-[#161A18] border border-[#2F3126] p-8 flex flex-col justify-between">
+              <h3 class="text-xl font-medium text-white mb-2">Unacceptable Alterations</h3>
+              <p class="text-sm text-[#BBC1A7] leading-relaxed mb-6">
+                To preserve integrity, never distort proportions, apply unauthorized gradients, add heavy drop shadows, or rotate the lockup.
+              </p>
+
+              <div class="grid grid-cols-3 gap-3 text-center font-mono text-[11px]">
+                <div class="p-4 rounded-[14px] bg-black/60 border border-red-500/20 text-red-400 flex flex-col items-center gap-2">
+                  <span class="line-through opacity-70">Skew / Stretch</span>
+                  <span class="text-xs">✕</span>
+                </div>
+                <div class="p-4 rounded-[14px] bg-black/60 border border-red-500/20 text-red-400 flex flex-col items-center gap-2">
+                  <span class="line-through opacity-70">Custom Colors</span>
+                  <span class="text-xs">✕</span>
+                </div>
+                <div class="p-4 rounded-[14px] bg-black/60 border border-red-500/20 text-red-400 flex flex-col items-center gap-2">
+                  <span class="line-through opacity-70">Low Contrast</span>
+                  <span class="text-xs">✕</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. COLOR ARCHITECTURE & TOKENS -->
+      <section id="colors" class="site-section">
+        <div class="site-container">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div>
+              <p class="kicker">03 / Palette Matrix</p>
+              <h2 class="text-3xl md:text-5xl font-medium tracking-tight text-[#F3FFC9] m-0">Chromatic Architecture</h2>
+            </div>
+            <p class="text-[#BBC1A7] max-w-[480px] m-0 text-base">
+              A high-contrast palette anchored by pure pitch black, elevated deep charcoal surfaces, and the unmistakable Valid Lime accent.
+            </p>
+          </div>
+
+          <!-- Color Swatches Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {colors.map((c) => (
+              <div class="rounded-[24px] bg-[#161A18] border border-[#2F3126] overflow-hidden flex flex-col justify-between group hover:border-[#BBC1A7]/40 transition-all">
+                <!-- Color preview block -->
+                <div 
+                  class="h-36 w-full p-6 flex flex-col justify-between transition-transform duration-300 group-hover:scale-[1.02]" 
+                  style={`background-color: ${c.hex}; color: ${c.textColor};`}
+                >
+                  <span class="font-mono text-xs uppercase font-bold tracking-wider">{c.name}</span>
+                  <span class="font-mono text-xl font-bold">{c.hex}</span>
+                </div>
+
+                <!-- Info block -->
+                <div class="p-6 flex flex-col justify-between flex-1">
+                  <div>
+                    <p class="font-mono text-xs text-[#F3FFC9] mb-1">{c.role}</p>
+                    <p class="text-xs text-[#BBC1A7] leading-relaxed m-0 mb-4">{c.description}</p>
+                  </div>
+
+                  <div class="pt-4 border-t border-[#2F3126] flex items-center justify-between text-xs font-mono text-[#BBC1A7]">
+                    <span>{c.variable}</span>
+                    <button 
+                      class="copy-color-btn text-[#F3FFC9] hover:underline cursor-pointer flex items-center gap-1"
+                      data-hex={c.hex}
+                    >
+                      Copy HEX
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. TYPOGRAPHY MATRIX -->
+      <section id="typography" class="site-section">
+        <div class="site-container">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div>
+              <p class="kicker">04 / Typographic Matrix</p>
+              <h2 class="text-3xl md:text-5xl font-medium tracking-tight text-[#F3FFC9] m-0">Type System & Hierarchy</h2>
+            </div>
+            <p class="text-[#BBC1A7] max-w-[480px] m-0 text-base">
+              Dual font pairing: Inter for clear, ergonomic UI and editorial reading; JetBrains Mono for technical kickers and data.
+            </p>
+          </div>
+
+          <!-- Typeface Showcase Bento -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-12">
+            <!-- Primary Font: Inter -->
+            <div class="lg:col-span-8 rounded-[28px] bg-[#161A18] border border-[#2F3126] p-8 md:p-12 flex flex-col justify-between">
+              <div class="flex items-center justify-between border-b border-[#2F3126] pb-6 mb-8">
+                <div>
+                  <span class="font-mono text-xs text-[#F3FFC9] uppercase tracking-wider">Primary System Font</span>
+                  <h3 class="text-3xl md:text-5xl font-medium text-white m-0 mt-1">Inter Display</h3>
+                </div>
+                <span class="font-mono text-xs text-[#BBC1A7]">400 · 500 · 600 · 700</span>
+              </div>
+
+              <!-- Alphabet Specimen -->
+              <p class="text-xl md:text-3xl font-light text-[#E0E3E0] tracking-wide leading-relaxed break-words font-sans mb-8">
+                ABCDEFGHIJKLMNOPQRSTUVWXYZ<br />
+                abcdefghijklmnopqrstuvwxyz<br />
+                0123456789 — !@#$%^&*()_+
+              </p>
+
+              <div class="p-6 rounded-[18px] bg-black/60 border border-[#2F3126] text-sm text-[#BBC1A7] leading-relaxed">
+                "Fast, production-grade MVP development with 100% code ownership. Scoped for investors, engineered for real users."
+              </div>
+            </div>
+
+            <!-- Monospace Font: JetBrains Mono -->
+            <div class="lg:col-span-4 rounded-[28px] bg-[#0E100F] border border-[#2F3126] p-8 flex flex-col justify-between">
+              <div class="border-b border-[#2F3126] pb-6 mb-6">
+                <span class="font-mono text-xs text-[#F3FFC9] uppercase tracking-wider">Technical Monospace</span>
+                <h3 class="text-2xl md:text-3xl font-mono text-white m-0 mt-1">JetBrains Mono</h3>
+              </div>
+
+              <div class="font-mono text-xs md:text-sm text-[#BBC1A7] space-y-4 my-auto">
+                <p class="text-[#F3FFC9]">// Kickers & Overlines</p>
+                <p class="tracking-[0.2em] uppercase text-white font-medium">FOUNDER RESOURCES</p>
+                <p class="tracking-[0.2em] uppercase text-white font-medium">VENTURE DILIGENCE</p>
+                <div class="p-4 rounded-[12px] bg-[#161A18] border border-[#2F3126] text-[11px] text-[#BBC1A7]/80">
+                  <code>stack: ['Next.js', 'PostgreSQL', 'Supabase', 'FastAPI']</code>
+                </div>
+              </div>
+
+              <span class="font-mono text-xs text-[#BBC1A7]/50 pt-4 border-t border-[#2F3126]">Strict 0.18em - 0.25em tracking for all labels</span>
+            </div>
+          </div>
+
+          <!-- Type Scale Table -->
+          <div class="rounded-[24px] bg-[#161A18] border border-[#2F3126] overflow-hidden">
+            <div class="px-8 py-5 border-b border-[#2F3126] bg-[#0E100F] flex items-center justify-between">
+              <span class="font-mono text-xs uppercase tracking-wider text-[#F3FFC9]">Typography Scale Tokens</span>
+              <span class="font-mono text-xs text-[#BBC1A7]">Tailwind CSS Compatible</span>
+            </div>
+            
+            <div class="divide-y divide-[#2F3126]">
+              {typographyScale.map((t) => (
+                <div class="px-8 py-4 flex flex-col md:flex-row md:items-center justify-between gap-2 hover:bg-white/[0.02] transition-colors">
+                  <div class="flex items-center gap-4 min-w-[200px]">
+                    <span class="font-medium text-white text-base">{t.level}</span>
+                  </div>
+                  <div class="flex items-center gap-6 font-mono text-xs text-[#BBC1A7]">
+                    <span class="w-28 text-[#F3FFC9]">{t.size}</span>
+                    <span class="w-20">w: {t.weight}</span>
+                    <span class="w-24">ls: {t.tracking}</span>
+                  </div>
+                  <div class="text-xs text-[#BBC1A7]/80 md:text-right">
+                    {t.usage}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 6. UI SYSTEM & COMPONENT SHOWCASE -->
+      <section id="components" class="site-section">
+        <div class="site-container">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div>
+              <p class="kicker">05 / Component Language</p>
+              <h2 class="text-3xl md:text-5xl font-medium tracking-tight text-[#F3FFC9] m-0">Interface Architecture</h2>
+            </div>
+            <p class="text-[#BBC1A7] max-w-[480px] m-0 text-base">
+              The signature UI elements that make ValidMVPs feel responsive, tactile, and distinct from generic templates.
+            </p>
+          </div>
+
+          <!-- Component Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            <!-- Inverted Ceiling Tab Preview -->
+            <div class="rounded-[24px] bg-[#161A18] border border-[#2F3126] p-8 flex flex-col justify-between">
+              <div>
+                <span class="font-mono text-xs text-[#F3FFC9] uppercase tracking-wider">Ceiling Tab Navigation</span>
+                <h3 class="text-xl font-medium text-white mt-1 mb-3">Inverted Fillet Notch</h3>
+                <p class="text-xs text-[#BBC1A7] leading-relaxed">
+                  Our signature top navigation anchors flush to the window ceiling with SVG concave wings scooping outward.
+                </p>
+              </div>
+
+              <div class="mt-8 p-6 bg-black rounded-[18px] border border-[#2F3126] flex items-center justify-center">
+                <div class="relative px-6 py-2.5 rounded-b-[16px] bg-black border-b border-x border-[#2F3126] flex items-center gap-3">
+                  <span class="text-xs font-medium text-white">Home</span>
+                  <span class="text-xs text-[#F3FFC9] bg-[#2F3126] px-2.5 py-0.5 rounded-full">Pages ▾</span>
+                  <span class="text-xs text-[#BBC1A7]">Services</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="rounded-[24px] bg-[#161A18] border border-[#2F3126] p-8 flex flex-col justify-between">
+              <div>
+                <span class="font-mono text-xs text-[#F3FFC9] uppercase tracking-wider">Interactive States</span>
+                <h3 class="text-xl font-medium text-white mt-1 mb-3">Button Tokens</h3>
+                <p class="text-xs text-[#BBC1A7] leading-relaxed">
+                  Solid high-contrast pills for conversions; subtle ghost borders for secondary actions.
+                </p>
+              </div>
+
+              <div class="mt-8 space-y-3 flex flex-col items-center justify-center">
+                <button class="btn-solid w-full text-center justify-center">
+                  Primary Action (Solid Lime)
+                </button>
+                <button class="btn-ghost w-full text-center justify-center">
+                  Secondary Action (Ghost Border)
+                </button>
+              </div>
+            </div>
+
+            <!-- Bento Card Specimen -->
+            <div class="rounded-[24px] bg-[#161A18] border border-[#2F3126] p-8 flex flex-col justify-between">
+              <div>
+                <span class="font-mono text-xs text-[#F3FFC9] uppercase tracking-wider">Container Surface</span>
+                <h3 class="text-xl font-medium text-white mt-1 mb-3">30px Bento Card</h3>
+                <p class="text-xs text-[#BBC1A7] leading-relaxed">
+                  Curved corners (`border-radius: 30px`), surface tone `#161A18`, and 1px border with `15%` opacity.
+                </p>
+              </div>
+
+              <div class="mt-8 p-5 bg-[#161A18] rounded-[20px] border border-[#BBC1A7]/20 flex items-center justify-between">
+                <div>
+                  <p class="font-medium text-white text-sm m-0">Investor Diligence</p>
+                  <p class="text-xs text-[#BBC1A7] m-0">Seed-ready code audit</p>
+                </div>
+                <span class="w-8 h-8 rounded-full bg-[#2F3126] flex items-center justify-center text-[#F3FFC9]">→</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. BRAND IN ACTION / APPLICATIONS -->
+      <section id="applications" class="site-section">
+        <div class="site-container">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div>
+              <p class="kicker">06 / Live Applications</p>
+              <h2 class="text-3xl md:text-5xl font-medium tracking-tight text-[#F3FFC9] m-0">Brand in the Wild</h2>
+            </div>
+            <p class="text-[#BBC1A7] max-w-[480px] m-0 text-base">
+              Consistent execution across pitch decks, social cards, mobile wrappers, and code repositories.
+            </p>
+          </div>
+
+          <!-- Applications Gallery (Inspired by reference images) -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            
+            <!-- Social / OpenGraph Card Preview -->
+            <div class="lg:col-span-7 rounded-[28px] bg-[#0E100F] border border-[#2F3126] p-8 md:p-12 relative overflow-hidden flex flex-col justify-between min-h-[340px]">
+              <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(243,255,201,0.08),transparent_50%)]"></div>
+              
+              <div class="flex items-center justify-between text-xs font-mono text-[#BBC1A7]">
+                <span>1200 × 630 OG PREVIEW</span>
+                <span>TWITTER / LINKEDIN</span>
+              </div>
+
+              <div class="my-8">
+                <div class="inline-block px-3 py-1 rounded-full bg-[#161A18] border border-[#2F3126] text-[11px] font-mono text-[#F3FFC9] mb-4">
+                  VALIDMVPS.STUDIO
+                </div>
+                <h3 class="text-2xl md:text-4xl font-medium text-white leading-snug m-0">
+                  Investor-Ready SaaS in 4–8 Weeks with 100% Code Ownership.
+                </h3>
+              </div>
+
+              <div class="flex items-center justify-between pt-4 border-t border-[#2F3126]">
+                <img src="/images/LOGO.png" alt="Logo" class="h-6 w-auto" />
+                <span class="text-xs font-mono text-[#BBC1A7]">Doha · Riyadh · London</span>
+              </div>
+            </div>
+
+            <!-- Terminal / Code Repo Preview -->
+            <div class="lg:col-span-5 rounded-[28px] bg-[#0E100F] border border-[#2F3126] p-8 font-mono flex flex-col justify-between">
+              <div class="flex items-center gap-2 pb-4 border-b border-[#2F3126]">
+                <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
+                <div class="w-3 h-3 rounded-full bg-yellow-500/80"></div>
+                <div class="w-3 h-3 rounded-full bg-green-500/80"></div>
+                <span class="text-xs text-[#BBC1A7]/60 ml-2">validmvps / client-repo</span>
+              </div>
+
+              <div class="py-6 text-xs text-[#BBC1A7] space-y-2">
+                <p class="text-[#F3FFC9]">$ git clone git@github.com:validmvps/core.git</p>
+                <p>Cloning into 'client-production'...</p>
+                <p class="text-white">✓ Auth: Supabase SSR + Multi-tenant RLS</p>
+                <p class="text-white">✓ Database: PostgreSQL with typed migrations</p>
+                <p class="text-white">✓ Deploy: Vercel Edge + AWS S3 / Cloudflare</p>
+                <p class="text-[#F3FFC9]">✓ Passed 100% VC Diligence Checklist</p>
+              </div>
+
+              <div class="pt-4 border-t border-[#2F3126] text-[11px] text-[#BBC1A7]/60">
+                100% CLEAN CODE · ZERO PROPRIETARY LOCK-IN
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. DOWNLOAD ASSETS & TOKENS -->
+      <section id="assets" class="site-section pb-24">
+        <div class="site-container">
+          <div class="rounded-[32px] bg-[#161A18] border border-[#F3FFC9]/30 p-8 md:p-16 relative overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-8">
+            <div class="max-w-[640px]">
+              <p class="kicker text-[#F3FFC9]">07 / Asset Vault</p>
+              <h2 class="text-3xl md:text-5xl font-medium tracking-tight text-white mb-4">
+                Download Official Brand Assets
+              </h2>
+              <p class="text-lg text-[#BBC1A7] leading-relaxed m-0">
+                Get vector logos (SVG, PNG), dark & light variations, typography configuration, and Tailwind CSS design tokens.
+              </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center gap-4 shrink-0 w-full lg:w-auto">
+              <a 
+                href="/images/LOGO.png" 
+                download="ValidMVPs_Logo_HD.png" 
+                class="btn-solid w-full sm:w-auto text-center justify-center py-4 px-8 text-base"
+              >
+                Download Logo PNG
+              </a>
+              <a 
+                href="/contact/?from=brand" 
+                class="btn-ghost w-full sm:w-auto text-center justify-center py-4 px-8 text-base"
+              >
+                Request Vector Kit
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Home CTA Section -->
+      <CtaBand />
+    </main>
+
+    <Footer />
+  </div>
+</Layout>
+
+<script>
+  function initColorCopy() {
+    const buttons = document.querySelectorAll(".copy-color-btn");
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const hex = btn.getAttribute("data-hex");
+        if (hex) {
+          navigator.clipboard.writeText(hex).then(() => {
+            const original = btn.textContent;
+            btn.textContent = "Copied!";
+            setTimeout(() => {
+              btn.textContent = original;
+            }, 1800);
+          });
+        }
+      });
+    });
+  }
+
+  initColorCopy();
+  document.addEventListener("astro:after-swap", initColorCopy);
+</script>
+
+<style>
+  .site-section {
+    padding-top: var(--section-y);
+    padding-bottom: var(--section-y);
+  }
+</style>
