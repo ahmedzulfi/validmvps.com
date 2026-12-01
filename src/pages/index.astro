@@ -17,6 +17,7 @@ import CtaBand from "../components/CtaBand.astro";
 import FAQ from "../components/FAQ.astro";
 import Footer from "../components/Footer.astro";
 import { faqs } from "../data/faqs";
+import { BOOKING_URL } from "../data/site";
 
 const faqSchema = JSON.stringify({
   "@context": "https://schema.org",
@@ -30,6 +31,24 @@ const faqSchema = JSON.stringify({
     },
   })),
 });
+
+// Chapters shown in the fixed side column. "key" chapters appear in its menu.
+const chapters = [
+  { id: "home", name: "Home", line: "MVP development company. Production-ready in 4–8 weeks, and every line of code is yours.", key: true },
+  { id: "about", name: "About", line: "Investor-ready MVPs, production-grade code, and foundations that scale." },
+  { id: "markets", name: "Markets", line: "The industries and markets we build for." },
+  { id: "why", name: "Why us", line: "Speed and working software over over-engineered systems." },
+  { id: "services", name: "Services", line: "MVP builds, Lovable and Replit exports, and AI that people use.", key: true },
+  { id: "work", name: "Work", line: "14 production products shipped for real operators.", key: true },
+  { id: "process", name: "Process", line: "How an idea becomes a live product.", key: true },
+  { id: "pricing", name: "Pricing", line: "Fixed prices. MVP builds from $3,999, Lovable exports from $1,499.", key: true },
+  { id: "insights", name: "Insights", line: "What we write about shipping MVPs." },
+  { id: "how", name: "How we work", line: "Weekly demos, daily updates, no surprises." },
+  { id: "team", name: "Team", line: "The people who build your product.", key: true },
+  { id: "gcc", name: "GCC", line: "Founders in Doha, Riyadh and the Gulf." },
+  { id: "faq", name: "FAQ", line: "Straight answers before you book.", key: true },
+  { id: "book", name: "Book a call", line: "A short call with the team. You leave with a clear next step.", key: true },
+];
 ---
 
 <Layout
@@ -37,44 +56,246 @@ const faqSchema = JSON.stringify({
   description="ValidMVPs is an MVP development company turning ideas, Lovable, and Replit prototypes into investor-ready SaaS in 4–8 weeks. 100% code ownership. Remote-first, working with founders in Doha and Riyadh."
 >
   <script type="application/ld+json" slot="head" set:html={faqSchema} />
-  <main class="min-h-screen">
+  <main class="min-h-screen hz-home">
     <Navbar />
 
     <div id="main-content" class="sr-only">Main Content Starts Here</div>
 
-    <Hero
-      title="MVP development company: production-ready in 4–8 weeks."
-      description="Fixed-price MVP builds from $3,999, plus Lovable and Replit exports from $1,499. Every line of code is yours."
-      ctaText="See pricing"
-      ctaHref="/pricing/"
-    />
+    <!-- Fixed side column (desktop only) -->
+    <aside class="hz-col" aria-label="Page sections">
+      <div class="hz-col__top">
+        <a href="/" class="hz-logo"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="6" fill="#D1FC71"/><circle cx="10.5" cy="12" r="2" fill="#0D1B15"/><circle cx="19.5" cy="12" r="2" fill="#0D1B15"/><path d="M8.5 17.5c3.6 4 9.4 4 13 0" stroke="#0D1B15" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><span>ValidMVPs</span></a>
+        <span class="hz-count" data-hz-count>01 / {String(chapters.length).padStart(2, "0")}</span>
+      </div>
+      <div class="hz-col__mid">
+        <p class="hz-chap" data-hz-chap aria-hidden="true"><span>{chapters[0].name}</span></p>
+        <p class="hz-line" data-hz-line>{chapters[0].line}</p>
+        <nav class="hz-toc" aria-label="Jump to section">
+          {chapters.map((c, i) => c.key && (
+            <a href={`#hz-${c.id}`} data-hz-go={i}><span>{c.name}</span><i></i></a>
+          ))}
+        </nav>
+      </div>
+      <div class="hz-bar"><i data-hz-bar></i></div>
+      <div class="hz-col__bot">
+        <a href={BOOKING_URL} class="btn-solid hz-btn" target="_blank" rel="noopener" data-booking-link>Book a call</a>
+        <a href="/audit/" class="btn-ghost hz-btn">Free audit</a>
+      </div>
+    </aside>
 
-    <About />
+    <div class="hz-wrap" data-hz-wrap>
+      <div class="hz-sticky">
+        <div class="hz-track" data-hz-track>
+          <div class="hz-p" id="hz-home" data-hz="0">
+            <Hero
+              title="MVP development company: production-ready in 4–8 weeks."
+              description="Fixed-price MVP builds from $3,999, plus Lovable and Replit exports from $1,499. Every line of code is yours."
+              ctaText="See pricing"
+              ctaHref="/pricing/"
+            />
+          </div>
+          <div class="hz-p" id="hz-about" data-hz="1"><About /></div>
+          <div class="hz-p" id="hz-markets" data-hz="2"><IndustryMarkets /></div>
+          <div class="hz-p" id="hz-why" data-hz="3"><WhyChoose /></div>
+          <div class="hz-p" id="hz-services" data-hz="4"><Services /></div>
+          <div class="hz-p" id="hz-work" data-hz="5"><SelectedWork /></div>
+          <div class="hz-p" id="hz-process" data-hz="6"><Process /></div>
+          <div class="hz-p" id="hz-pricing" data-hz="7"><HomepagePricing /></div>
+          <div class="hz-p" id="hz-insights" data-hz="8"><ContentAngles /></div>
+          <div class="hz-p" id="hz-how" data-hz="9"><HowWeWork /></div>
+          <div class="hz-p" id="hz-team" data-hz="10"><Team /></div>
+          <div class="hz-p" id="hz-gcc" data-hz="11"><GccMarkets /></div>
+          <div class="hz-p" id="hz-faq" data-hz="12"><FAQ /></div>
+          <div class="hz-p" id="hz-book" data-hz="13"><CtaBand /></div>
+        </div>
+      </div>
+    </div>
 
-    <IndustryMarkets />
-
-    <WhyChoose />
-
-    <Services />
-
-    <SelectedWork />
-
-    <Process />
-
-    <HomepagePricing />
-
-    <ContentAngles />
-
-    <HowWeWork />
-
-    <Team />
-
-    <GccMarkets />
-
-    <FAQ />
-
-    <CtaBand />
-
-    <Footer />
+    <div class="hz-foot"><Footer /></div>
   </main>
 </Layout>
+
+<script define:vars={{ chapters }}>
+  (() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const wrap = document.querySelector("[data-hz-wrap]");
+    const track = document.querySelector("[data-hz-track]");
+    if (!wrap || !track) return;
+    const panels = [...track.querySelectorAll(".hz-p")];
+    const chap = document.querySelector("[data-hz-chap]");
+    const line = document.querySelector("[data-hz-line]");
+    const count = document.querySelector("[data-hz-count]");
+    const bar = document.querySelector("[data-hz-bar]");
+    const links = [...document.querySelectorAll("[data-hz-go]")];
+    const total = String(chapters.length).padStart(2, "0");
+    let cur = 0, dist = 0, x = 0, target = 0, raf = 0, on = false;
+
+    const reelWidth = () => track.parentElement.clientWidth;
+
+    // Each section keeps its own design. If it is taller than the screen, give it
+    // more width first, then scale it down just enough to fit.
+    const fit = () => {
+      const R = reelWidth(), H = window.innerHeight;
+      panels.forEach((p) => {
+        const inner = p.firstElementChild;
+        p.style.width = R + "px";
+        p.style.setProperty("--s", 1);
+        inner.style.width = "";
+        let w = R;
+        let h = inner.offsetHeight;
+        if (h > H) {
+          // try a wider panel; keep it only if the section really gets shorter
+          p.style.width = R * 1.6 + "px";
+          const h2 = inner.offsetHeight;
+          if (h2 < h * 0.9) { w = R * 1.6; h = h2; } else p.style.width = R + "px";
+        }
+        const s = Math.min(1, H / h);
+        p.style.setProperty("--s", s.toFixed(3));
+        if (s < 1) inner.style.width = (w / s) + "px";
+      });
+    };
+
+    const setChap = (i) => {
+      if (i === cur) return;
+      const down = i > cur;
+      cur = i;
+      chap.querySelectorAll("span").forEach((o) => {
+        o.className = down ? "out" : "in";
+        setTimeout(() => o.remove(), 650);
+      });
+      const nu = document.createElement("span");
+      nu.textContent = chapters[i].name;
+      nu.className = down ? "in" : "out";
+      chap.appendChild(nu);
+      nu.getBoundingClientRect();
+      requestAnimationFrame(() => (nu.className = ""));
+      line.textContent = chapters[i].line;
+      count.textContent = String(i + 1).padStart(2, "0") + " / " + total;
+      let k = -1;
+      links.forEach((l, j) => { if (+l.dataset.hzGo <= i) k = j; });
+      links.forEach((l, j) => l.classList.toggle("on", j === k));
+    };
+
+    const paint = () => {
+      x += (target - x) * 0.14;
+      if (Math.abs(target - x) < 0.3) x = target;
+      track.style.transform = `translate3d(${-x}px,0,0)`;
+      const edge = x + reelWidth() * 0.4;
+      let ch = 0;
+      panels.forEach((p, i) => { if (p.offsetLeft <= edge) ch = i; });
+      setChap(ch);
+      bar.style.width = (dist ? (x / dist) * 100 : 0) + "%";
+      raf = x === target ? 0 : requestAnimationFrame(paint);
+    };
+
+    const onScroll = () => {
+      if (!on) return;
+      const y = window.scrollY - wrap.offsetTop;
+      target = Math.max(0, Math.min(dist, y));
+      if (!raf) raf = requestAnimationFrame(paint);
+    };
+
+    const layout = () => {
+      on = mq.matches;
+      document.documentElement.classList.toggle("hz-on", on);
+      if (!on) {
+        wrap.style.height = "";
+        track.style.transform = "";
+        panels.forEach((p) => { p.style.width = ""; p.style.removeProperty("--s"); p.firstElementChild.style.width = ""; });
+        return;
+      }
+      fit();
+      dist = Math.max(0, track.scrollWidth - reelWidth());
+      wrap.style.height = dist + window.innerHeight + "px";
+      onScroll();
+    };
+
+    links.forEach((l) => l.addEventListener("click", (e) => {
+      if (!on) return;
+      e.preventDefault();
+      const p = panels[+l.dataset.hzGo];
+      window.scrollTo({ top: wrap.offsetTop + Math.min(dist, p.offsetLeft), behavior: "smooth" });
+    }));
+
+    layout();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    let t;
+    window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(layout, 150); });
+    window.addEventListener("load", layout);
+    if (document.fonts) document.fonts.ready.then(layout);
+  })();
+</script>
+
+<style is:global>
+  /* Sideways homepage: a fixed column on the left, the sections slide past on the right.
+     Only on desktop; phones and tablets keep the normal page. */
+  .hz-col { display: none; }
+
+  @media (min-width: 1024px) {
+    html.hz-on { --hz-l: clamp(360px, 36vw, 560px); }
+    html.hz-on .hz-home > header { display: none; }
+    html.hz-on .marquee-row { display: none; }
+
+    html.hz-on .hz-col {
+      position: fixed; inset: 0 auto 0 0; width: var(--hz-l); z-index: 40;
+      display: grid; grid-template-rows: auto 1fr auto auto;
+      background: #161a18; color: #e0e3e0;
+      border-right: 1px solid rgba(187, 193, 167, 0.2);
+    }
+    .hz-col__top { display: flex; align-items: center; justify-content: space-between; height: 76px; padding: 0 32px; border-bottom: 1px solid rgba(187, 193, 167, 0.2); }
+    .hz-logo { display: flex; align-items: center; gap: 10px; color: #e0e3e0; text-decoration: none; font: 600 18px/1 var(--font-display); letter-spacing: -0.02em; }
+    .hz-logo { display: flex; align-items: center; gap: 10px; color: #e0e3e0; text-decoration: none; font: 600 18px/1 var(--font-display); letter-spacing: -0.02em; }
+    .hz-logo svg { display: block; }
+    .hz-count { font: 500 13px/1 var(--font-mono); color: #bbc1a7; font-variant-numeric: tabular-nums; }
+    .hz-col__mid { padding: 32px; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+    .hz-chap { position: relative; margin: 0; height: clamp(64px, 5.6vw, 96px); overflow: hidden; }
+    .hz-chap span {
+      position: absolute; left: 0; top: 0; white-space: nowrap;
+      font: 500 clamp(56px, 5vw, 86px)/1.1 var(--font-display); letter-spacing: -0.045em; color: #f3ffc9;
+      transition: transform 0.6s var(--ease-out), opacity 0.6s var(--ease-out);
+    }
+    .hz-chap span.out { transform: translateY(-100%); opacity: 0; }
+    .hz-chap span.in { transform: translateY(100%); opacity: 0; }
+    .hz-line { margin: 16px 0 0; max-width: 420px; min-height: 3.4em; font-size: 16px; line-height: 1.6; color: #bbc1a7; }
+    .hz-toc { margin-top: 30px; border-top: 1px solid rgba(187, 193, 167, 0.2); }
+    .hz-toc a {
+      display: flex; align-items: center; justify-content: space-between; padding: 11px 0;
+      border-bottom: 1px solid rgba(187, 193, 167, 0.2); color: #e0e3e0; text-decoration: none; font-size: 15px;
+      transition: color var(--dur-normal) var(--ease-out);
+    }
+    .hz-toc a i { width: 8px; height: 8px; border-radius: 50%; border: 1px solid #bbc1a7; transition: background var(--dur-normal), border-color var(--dur-normal); }
+    .hz-toc a.on { color: #f3ffc9; }
+    .hz-toc a.on i { background: #f3ffc9; border-color: #f3ffc9; }
+    @media (hover: hover) { .hz-toc a:hover { color: #f3ffc9; } }
+    .hz-bar { height: 3px; background: rgba(187, 193, 167, 0.15); }
+    .hz-bar i { display: block; height: 100%; width: 0; background: #f3ffc9; }
+    .hz-col__bot { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 20px 32px 24px; }
+    .hz-btn { justify-content: center; }
+
+    html.hz-on .hz-wrap { position: relative; }
+    html.hz-on .hz-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; margin-left: var(--hz-l); }
+    html.hz-on .hz-track { display: flex; height: 100vh; width: max-content; will-change: transform; }
+    html.hz-on .hz-p {
+      flex: none; height: 100vh; overflow: hidden; position: relative;
+      display: flex; flex-direction: column; justify-content: center;
+      border-right: 1px solid rgba(187, 193, 167, 0.12); background: #000;
+    }
+    html.hz-on .hz-p > * { transform: scale(var(--s, 1)); transform-origin: left center; flex: none; }
+    html.hz-on .hz-p .site-section { padding-top: 56px; padding-bottom: 56px; }
+    html.hz-on #hz-home .hero-frame { min-height: calc(100vh - 20px); }
+    html.hz-on #hz-home .hero { padding: 10px; }
+    /* Tall sections: lay their two halves side by side so they fit the screen */
+    html.hz-on #hz-work .site-container { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 56px; align-items: center; max-width: none; }
+    html.hz-on #hz-work .work-intro { margin: 0; display: block; }
+    html.hz-on #hz-work .globe { display: none; }
+    html.hz-on #hz-services .site-container { display: grid; grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr); gap: 48px; align-items: start; max-width: none; }
+    html.hz-on #hz-services .site-container > :first-child { flex-direction: column; align-items: flex-start; margin: 0; }
+    html.hz-on #hz-pricing .site-container,
+    html.hz-on #hz-faq .site-container { max-width: none; }
+    html.hz-on .hz-foot { margin-left: var(--hz-l); position: relative; z-index: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hz-chap span { transition: none; }
+  }
+</style>
