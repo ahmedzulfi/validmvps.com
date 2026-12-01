@@ -1,0 +1,43 @@
+---
+/**
+ * Booking card: links to Ahmed's booking page (opens in a new tab).
+ * Replaces the old inline Cal.com widget.
+ */
+import { BOOKING_URL } from "../data/site";
+
+interface Props {
+  title?: string;
+  note?: string;
+  variant?: "dark" | "panel";
+}
+
+const {
+  title = "Pick a time for a 20-minute call",
+  note = "Talk to the team about your product. You'll leave with a clear next step, even if we don't work together.",
+  variant = "dark",
+} = Astro.props;
+---
+
+<div
+  class:list={[
+    "w-full rounded-[20px] mt-5 p-8 md:p-12 flex flex-col items-center text-center gap-6",
+    variant === "panel" ? "bg-white/5 border border-white/10" : "bg-[#101412]",
+  ]}
+>
+  <p class="m-0 text-[#e0e3e0] text-xl md:text-2xl font-medium tracking-[-0.02em]">{title}</p>
+  <p class="m-0 text-[#bbc1a7] text-base md:text-lg max-w-xl">{note}</p>
+  <ul class="m-0 p-0 list-none flex flex-wrap justify-center gap-3 text-sm text-[#bbc1a7]">
+    <li class="px-4 py-2 rounded-full border border-white/10">20 minutes</li>
+    <li class="px-4 py-2 rounded-full border border-white/10">Free</li>
+    <li class="px-4 py-2 rounded-full border border-white/10">US, UK and Gulf time zones</li>
+  </ul>
+  <a
+    href={BOOKING_URL}
+    target="_blank"
+    rel="noopener"
+    data-booking-link
+    class="btn-solid inline-block px-8 py-4 rounded-[60px] bg-[#D1FC71] text-[#0D1B15] font-bold no-underline"
+  >
+    Book a call →
+  </a>
+</div>

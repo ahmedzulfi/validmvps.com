@@ -9,3 +9,6 @@ export const organizationProfiles = {
   instagram: "https://www.instagram.com/mvpdevs/",
   x: "https://x.com/AhmedZulfiqr",
 };
+
+/** The one booking link used by every "book a call" button on the site. */
+export const BOOKING_URL = "https://cal.boardy.ai/eea8db4139fb";

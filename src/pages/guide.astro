@@ -1,4 +1,5 @@
 ---
+import BookingCard from "../components/BookingCard.astro";
 import Layout from "../layouts/Layout.astro";
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
@@ -781,99 +782,7 @@ const vercelJson = `{
                       </p>
                     </div>
                     
-                    <div class="w-full bg-white/5 rounded-xl border border-white/10 overflow-hidden min-h-[450px] md:min-h-[600px]">
-                      <div style="width:100%;height:700px;overflow:scroll;min-height:450px;" id="my-cal-inline-15min">
-                        <!-- Cal.com inline widget -->
-                      </div>
-                      <div
-                        id="cal-fallback-guide"
-                        class="hidden w-full min-h-[450px] md:min-h-[600px] flex items-center justify-center text-center px-6"
-                      >
-                        <div class="max-w-lg">
-                          <p class="text-white/80 font-['Inter'] text-sm md:text-base mb-6">
-                            The embedded calendar is blocked on this network/browser. Open booking in a new tab.
-                          </p>
-                          <a
-                            href="https://app.cal.com/ahmeddeveloper/15min"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="inline-block btn-premium-morph btn-green-bg px-7 py-3 bg-[#D1FC71] text-[#0D1B15] rounded-[60px] font-inter font-bold no-underline"
-                          >
-                            Open Booking Page
-                          </a>
-                        </div>
-                      </div>
-                      <script is:inline>
-                        (function () {
-                          var target = document.getElementById("my-cal-inline-15min");
-                          var fallback = document.getElementById("cal-fallback-guide");
-                          var scriptSources = [
-                            "https://app.cal.com/embed/embed.js",
-                            "https://cal.com/embed.js",
-                          ];
-
-                          function showFallback() {
-                            if (target) target.style.display = "none";
-                            if (fallback) fallback.classList.remove("hidden");
-                          }
-
-                          function initCalWidget() {
-                            if (typeof window.Cal !== "function") {
-                              showFallback();
-                              return;
-                            }
-
-                            try {
-                              Cal("init", "15min", { origin: "https://app.cal.com" });
-                              Cal.config = Cal.config || {};
-                              Cal.config.forwardQueryParams = true;
-
-                              Cal.ns["15min"]("inline", {
-                                elementOrSelector: "#my-cal-inline-15min",
-                                config: { layout: "month_view", useSlotsViewOnSmallScreen: "true" },
-                                calLink: "ahmeddeveloper/15min",
-                              });
-
-                              Cal.ns["15min"]("ui", {
-                                hideEventTypeDetails: false,
-                                layout: "month_view",
-                              });
-                            } catch (_) {
-                              showFallback();
-                            }
-                          }
-
-                          function loadScriptAt(index) {
-                            if (index >= scriptSources.length) {
-                              showFallback();
-                              return;
-                            }
-
-                            var script = document.createElement("script");
-                            script.src = scriptSources[index];
-                            script.async = true;
-                            script.onload = function () {
-                              if (typeof window.Cal === "function") {
-                                initCalWidget();
-                              } else {
-                                loadScriptAt(index + 1);
-                              }
-                            };
-                            script.onerror = function () {
-                              loadScriptAt(index + 1);
-                            };
-                            document.head.appendChild(script);
-                          }
-
-                          if (!target) return;
-                          if (typeof window.Cal === "function") {
-                            initCalWidget();
-                          } else {
-                            loadScriptAt(0);
-                          }
-                        })();
-                      </script>
-                    </div>
+                    <BookingCard variant="panel" title="Book a session" note="Stuck migrating off Lovable, wiring up the database or deploying? Grab a time and we will sort it out together." />
                   </section>
 
               </div>
