@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
-import { clientIp, getDb, isRateLimited } from "../../lib/mongo";
+import { saveLead } from "../../lib/leads";
+import { clientIp, isRateLimited } from "../../lib/ratelimit";
 
 export const prerender = false;
 
@@ -63,19 +64,20 @@ export const POST: APIRoute = async ({ request }) => {
       return reply(400, { success: false, error: "Please confirm we can store your brief so we can reply." });
     }
 
-    const db = await getDb();
-    await db.collection("project_briefs").insertOne({
-      name,
+    await saveLead({
+      source: "Site: project-brief",
       email,
-      company,
-      message,
-      stage: pick(body.stage, OPTIONS.stage),
-      service: pick(body.service, OPTIONS.service),
-      market: pick(body.market, OPTIONS.market),
-      budget: pick(body.budget, OPTIONS.budget),
-      source,
-      status: "new",
-      createdAt: new Date(),
+      name,
+      company: company || undefined,
+      need: message,
+      answers: {
+        stage: pick(body.stage, OPTIONS.stage),
+        service: pick(body.service, OPTIONS.service),
+        market: pick(body.market, OPTIONS.market),
+        budget: pick(body.budget, OPTIONS.budget),
+        formSource: source,
+      },
+      country: request.headers.get("x-vercel-ip-country") || undefined,
     });
 
     return reply(200, { success: true });

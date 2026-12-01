@@ -1,26 +1,3 @@
-import { MongoClient, type Db } from "mongodb";
-
-// Shared, pooled MongoDB connection for server-rendered API routes.
-let cachedClient: MongoClient | null = null;
-let cachedDb: Db | null = null;
-
-export async function getDb(): Promise<Db> {
-  if (cachedClient && cachedDb) return cachedDb;
-
-  const uri = import.meta.env.MONGODB_URI || process.env.MONGODB_URI;
-  if (!uri) throw new Error("MONGODB_URI is not defined.");
-
-  const client = new MongoClient(uri, {
-    maxPoolSize: 10,
-    serverSelectionTimeoutMS: 5000,
-  });
-  await client.connect();
-
-  cachedClient = client;
-  cachedDb = client.db("validmvps_db");
-  return cachedDb;
-}
-
 // In-memory sliding-window rate limiter (per serverless instance).
 const hits = new Map<string, number[]>();
 

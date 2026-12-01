@@ -1,0 +1,383 @@
+---
+/**
+ * /audit — The Week-1 Production Audit (lead magnet "week1-audit").
+ * Interactive checklist with a live score, then a "run it for me" form.
+ * Sign-ups go to POST /api/lead (magnet "week1-audit") -> leads store -> Brain CRM.
+ */
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import { BOOKING_URL } from "../data/site";
+
+type Check = { id: string; what: string; why: string; weight: number };
+type Section = { id: string; title: string; intro: string; checks: Check[] };
+
+const sections: Section[] = [
+  {
+    id: "auth",
+    title: "Auth and accounts",
+    intro: "Who can log in, and what happens when something goes wrong with an account.",
+    checks: [
+      { id: "auth-reset", what: "Password reset works from start to finish", why: "If it breaks, users lock themselves out and email you instead of using the app.", weight: 2 },
+      { id: "auth-session", what: "Sessions expire, and logging out really logs you out", why: "A shared or stolen laptop stays logged in to your app forever otherwise.", weight: 2 },
+      { id: "auth-admin", what: "Admin pages can't be opened without an admin login", why: "AI builders often hide admin links in the menu but leave the page itself open.", weight: 3 },
+      { id: "auth-verify", what: "New sign-ups verify their email (or you know why you skip it)", why: "Without it, bots fill your user table and your emails start landing in spam.", weight: 1 },
+    ],
+  },
+  {
+    id: "data",
+    title: "Data access",
+    intro: "The part that breaks most often in AI-built apps, and the most expensive one to get wrong.",
+    checks: [
+      { id: "data-rls", what: "Every table has row-level rules (Supabase RLS or the same thing in your stack)", why: "With RLS off, anyone with your public key can read the whole table from their browser.", weight: 3 },
+      { id: "data-cross", what: "You tested with two accounts: user A can't see user B's data", why: "Rules that look right often still leak through one table or one API route.", weight: 3 },
+      { id: "data-service", what: "No service-role or admin keys in the browser", why: "That key skips every rule you wrote. In the frontend, it's public.", weight: 3 },
+      { id: "data-storage", what: "File storage buckets are private unless they're meant to be public", why: "Uploads like invoices and IDs end up readable by anyone with the link.", weight: 2 },
+    ],
+  },
+  {
+    id: "secrets",
+    title: "Secrets",
+    intro: "API keys and passwords: where they live and who has seen them.",
+    checks: [
+      { id: "sec-bundle", what: "No private API keys in the frontend code users download", why: "Anyone can open dev tools and copy them. Then your OpenAI or Stripe bill is theirs to run up.", weight: 3 },
+      { id: "sec-repo", what: "No keys committed to the GitHub repo, including old commits", why: "Deleting the line doesn't help. The key is still in the history.", weight: 2 },
+      { id: "sec-rotate", what: "Keys you shared with freelancers or pasted into AI tools have been changed", why: "You don't control where those copies went.", weight: 2 },
+      { id: "sec-envs", what: "Development and production use different keys and databases", why: "One test script run against production can wipe real users' data.", weight: 2 },
+    ],
+  },
+  {
+    id: "payments",
+    title: "Payments",
+    intro: "Only if you charge money in the app. Skip the section if you don't.",
+    checks: [
+      { id: "pay-webhook", what: "Stripe (or your provider's) webhooks check the signature", why: "Without it, anyone can send a fake 'payment succeeded' to your server.", weight: 3 },
+      { id: "pay-keys", what: "Test and live payment keys are split by environment", why: "Live charges from a staging site, or test mode in production, both happen more than you'd think.", weight: 2 },
+      { id: "pay-failed", what: "Failed payments and cancelled cards are handled", why: "Otherwise people keep paid features after their card stops working.", weight: 2 },
+      { id: "pay-price", what: "Prices come from your server, not from the browser", why: "If the browser sends the price, a user can change it to $1.", weight: 3 },
+    ],
+  },
+  {
+    id: "deploy",
+    title: "Backups and deploy",
+    intro: "Can you recover from a bad day, and do you actually own your app?",
+    checks: [
+      { id: "dep-backup", what: "The database is backed up daily, and you've tried a restore once", why: "A backup you've never restored is a guess.", weight: 3 },
+      { id: "dep-own", what: "You own the GitHub repo and the hosting account", why: "If a freelancer or a builder platform owns them, they own your product.", weight: 2 },
+      { id: "dep-staging", what: "There's a staging copy where changes are tested first", why: "Without it, every fix is tested on your real users.", weight: 1 },
+      { id: "dep-migrations", what: "Database changes go through migrations, not clicks in a dashboard", why: "Click changes can't be repeated, reviewed or rolled back.", weight: 1 },
+    ],
+  },
+  {
+    id: "monitoring",
+    title: "Monitoring",
+    intro: "Do you find out about problems before your users tell you?",
+    checks: [
+      { id: "mon-errors", what: "Error tracking (Sentry or similar) on frontend and backend", why: "Most users who hit an error leave without telling you.", weight: 2 },
+      { id: "mon-uptime", what: "An uptime alert that reaches your phone", why: "Otherwise you learn the app was down from a tweet the next morning.", weight: 1 },
+      { id: "mon-logs", what: "Logs you can search when something breaks", why: "Without logs, every bug report turns into guesswork.", weight: 1 },
+      { id: "mon-limits", what: "Rate limits on login, sign-up and AI endpoints", why: "One script can brute-force passwords or burn your AI credits overnight.", weight: 2 },
+    ],
+  },
+];
+
+const faqs = [
+  {
+    q: "What is the Week-1 Production Audit?",
+    a: "It's the checklist our team runs in the first week with every new client whose app was built with an AI builder like Lovable, Replit, Bolt, Cursor, Base44 or v0. It covers auth, data access, secrets, payments, backups, deploy and monitoring. You can run it yourself here in about 30 minutes.",
+  },
+  {
+    q: "Is it really free?",
+    a: "Yes. Tick the boxes yourself, or send us your app and we run it for you and send back what we found. No card, no call needed.",
+  },
+  {
+    q: "My app was built with Lovable and Supabase. Does this apply?",
+    a: "Yes, most of all the data access section. Row-level security on Supabase tables and keeping the service-role key out of the browser are the two fixes we make most often.",
+  },
+  {
+    q: "What happens if my score is low?",
+    a: "You get the three things most likely to break first. You can fix them yourself, or book a 20-minute call and we'll tell you what it takes for your app.",
+  },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+
+const totalWeight = sections.flatMap((s) => s.checks).reduce((n, c) => n + c.weight, 0);
+const checkCount = sections.flatMap((s) => s.checks).length;
+---
+
+<Layout
+  title="Free Production Audit for AI-Built Apps (Lovable, Replit, Bolt) | ValidMVPs"
+  description="The checklist our team runs in week 1 with every client: auth, data access, Supabase RLS, secrets, payments, backups and monitoring. Get a score in 30 minutes, or we run it for you free."
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(faqSchema)} />
+
+  <div class="flex flex-col min-h-screen bg-[#101412] text-[#e0e3e0] md:pt-0 pt-20">
+    <Navbar />
+
+    <main id="main-content" class="w-full">
+      <!-- Hero -->
+      <section class="px-5 md:px-10 pt-16 md:pt-40 pb-12">
+        <div class="max-w-[1100px] mx-auto">
+          <span class="inline-block px-3 py-1 rounded-full border border-[#D1FC71]/40 bg-[#D1FC71]/10 text-[#D1FC71] text-xs font-bold uppercase tracking-widest">
+            Free · {checkCount} checks · about 30 minutes
+          </span>
+          <h1 class="mt-6 mb-0 text-[clamp(36px,6vw,76px)] font-medium tracking-[-0.03em] leading-[1.02]">
+            The audit we run in week 1 with every client. <span class="text-[#D1FC71]">Free.</span>
+          </h1>
+          <p class="mt-6 mb-0 text-[#bbc1a7] text-lg md:text-xl max-w-[720px]">
+            Your AI-built app works in the demo. This checklist shows what breaks when real users show up. Tick what's true, get a score, and see the three things most likely to break first.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#checklist" class="btn-solid inline-block px-7 py-3 rounded-[60px] bg-[#D1FC71] text-[#0D1B15] font-bold no-underline">Start the checklist</a>
+            <a href="#run-it" class="inline-block px-7 py-3 rounded-[60px] border border-white/15 text-[#e0e3e0] font-bold no-underline">Or send us your app</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Checklist -->
+      <section id="checklist" class="px-5 md:px-10 pb-10 scroll-mt-28">
+        <div class="max-w-[1100px] mx-auto grid gap-6">
+          {sections.map((s, i) => (
+            <fieldset class="m-0 rounded-[24px] bg-[#161a18] border border-white/5 p-6 md:p-10">
+              <legend class="sr-only">{s.title}</legend>
+              <div class="flex items-baseline gap-4">
+                <span class="text-[#D1FC71] font-mono text-sm">{String(i + 1).padStart(2, "0")}</span>
+                <h2 class="m-0 text-2xl md:text-3xl font-medium tracking-[-0.02em]">{s.title}</h2>
+              </div>
+              <p class="mt-2 mb-6 text-[#bbc1a7]">{s.intro}</p>
+              <ul class="m-0 p-0 list-none grid gap-3">
+                {s.checks.map((c) => (
+                  <li>
+                    <label class="flex gap-4 items-start p-4 rounded-2xl border border-white/5 hover:border-[#D1FC71]/40 cursor-pointer transition-colors">
+                      <input
+                        type="checkbox"
+                        class="audit-check mt-1 w-5 h-5 accent-[#D1FC71] shrink-0"
+                        data-id={c.id}
+                        data-weight={c.weight}
+                        data-label={c.what}
+                        data-why={c.why}
+                      />
+                      <span>
+                        <span class="block text-[#e0e3e0] font-medium">{c.what}</span>
+                        <span class="block text-[#bbc1a7] text-sm mt-1">{c.why}</span>
+                      </span>
+                    </label>
+                  </li>
+                ))}
+              </ul>
+            </fieldset>
+          ))}
+        </div>
+      </section>
+
+      <!-- Result -->
+      <section class="px-5 md:px-10 pb-10" aria-live="polite">
+        <div class="max-w-[1100px] mx-auto rounded-[24px] bg-[#D1FC71] text-[#0D1B15] p-6 md:p-10 grid md:grid-cols-[220px_1fr] gap-8 items-start">
+          <div>
+            <p class="m-0 text-sm font-bold uppercase tracking-widest">Your score</p>
+            <p class="m-0 text-[72px] leading-none font-bold tracking-[-0.04em]"><span id="audit-score">0</span><span class="text-3xl">/100</span></p>
+            <p id="audit-verdict" class="m-0 mt-2 font-medium">Tick what's true for your app.</p>
+          </div>
+          <div>
+            <p class="m-0 text-sm font-bold uppercase tracking-widest">Most likely to break first</p>
+            <ol id="audit-top" class="mt-3 mb-0 pl-5 grid gap-3"></ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- Run it for me -->
+      <section id="run-it" class="px-5 md:px-10 pb-16 scroll-mt-28">
+        <div class="max-w-[1100px] mx-auto rounded-[24px] bg-[#161a18] border border-white/5 p-6 md:p-10">
+          <h2 class="m-0 text-2xl md:text-4xl font-medium tracking-[-0.02em]">Run it for me, free</h2>
+          <p class="mt-3 mb-8 text-[#bbc1a7] max-w-[640px]">
+            Send your app and we'll run the same audit on it and email you what we find. Your score from above is sent with it.
+          </p>
+
+          <form id="audit-form" class="grid md:grid-cols-2 gap-4" novalidate>
+            <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+            <label class="grid gap-2"><span class="text-sm text-[#bbc1a7]">Name</span>
+              <input name="name" required maxlength="120" class="audit-input" /></label>
+            <label class="grid gap-2"><span class="text-sm text-[#bbc1a7]">Email</span>
+              <input name="email" type="email" required maxlength="254" class="audit-input" /></label>
+            <label class="grid gap-2 md:col-span-2"><span class="text-sm text-[#bbc1a7]">App URL</span>
+              <input name="link" type="url" placeholder="https://" maxlength="500" class="audit-input" /></label>
+            <label class="grid gap-2"><span class="text-sm text-[#bbc1a7]">Built with</span>
+              <select name="builtWith" class="audit-input">
+                <option>Lovable</option><option>Replit</option><option>Bolt</option><option>Cursor</option>
+                <option>Base44</option><option>v0</option><option>Claude Code</option><option>Other</option>
+              </select></label>
+            <label class="grid gap-2"><span class="text-sm text-[#bbc1a7]">Code exported to your own GitHub?</span>
+              <select name="repoExported" class="audit-input">
+                <option value="yes">Yes</option><option value="no">No</option><option value="not-sure">Not sure</option>
+              </select></label>
+            <label class="grid gap-2"><span class="text-sm text-[#bbc1a7]">Live users</span>
+              <select name="liveUsers" class="audit-input">
+                <option value="0">None yet</option><option value="<100">Under 100</option>
+                <option value="100-1k">100 to 1,000</option><option value="1k+">Over 1,000</option>
+              </select></label>
+            <label class="grid gap-2 md:col-span-2"><span class="text-sm text-[#bbc1a7]">What worries you most?</span>
+              <textarea name="need" rows="3" maxlength="4000" class="audit-input"></textarea></label>
+            <div class="md:col-span-2 flex flex-wrap items-center gap-4">
+              <button type="submit" class="btn-solid px-8 py-4 rounded-[60px] bg-[#D1FC71] text-[#0D1B15] font-bold border-0 cursor-pointer">Send my app</button>
+              <p id="audit-error" class="m-0 text-[#ff8a80] hidden"></p>
+            </div>
+          </form>
+
+          <div id="audit-thanks" class="hidden">
+            <p class="m-0 text-2xl font-medium">Got it. We'll email your audit soon.</p>
+            <p class="mt-3 mb-6 text-[#bbc1a7]">Want to go through it live? Grab a 20-minute call with the team and get your verdict on the call.</p>
+            <a href={BOOKING_URL} target="_blank" rel="noopener" data-booking-link class="btn-solid inline-block px-8 py-4 rounded-[60px] bg-[#D1FC71] text-[#0D1B15] font-bold no-underline">Book a 20-minute call →</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Proof -->
+      <section class="px-5 md:px-10 pb-16">
+        <div class="max-w-[1100px] mx-auto">
+          <p class="m-0 text-sm font-bold uppercase tracking-widest text-[#bbc1a7]">From the team that shipped</p>
+          <div class="mt-4 grid sm:grid-cols-3 gap-4">
+            <a href="/work/gotenderly/" class="rounded-2xl border border-white/5 bg-[#161a18] p-5 no-underline text-[#e0e3e0] hover:border-[#D1FC71]/40">
+              <span class="block font-medium">Gotenderly</span><span class="block text-sm text-[#bbc1a7] mt-1">Three-sided tender marketplace, Qatar</span></a>
+            <a href="/work/syssel/" class="rounded-2xl border border-white/5 bg-[#161a18] p-5 no-underline text-[#e0e3e0] hover:border-[#D1FC71]/40">
+              <span class="block font-medium">Syssel</span><span class="block text-sm text-[#bbc1a7] mt-1">Local services marketplace, Norway</span></a>
+            <a href="/work/pfp-avatars/" class="rounded-2xl border border-white/5 bg-[#161a18] p-5 no-underline text-[#e0e3e0] hover:border-[#D1FC71]/40">
+              <span class="block font-medium">PfpAvatars</span><span class="block text-sm text-[#bbc1a7] mt-1">AI avatar SaaS</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="px-5 md:px-10 pb-24">
+        <div class="max-w-[1100px] mx-auto">
+          <h2 class="m-0 mb-6 text-2xl md:text-3xl font-medium tracking-[-0.02em]">Questions</h2>
+          <div class="grid gap-3">
+            {faqs.map((f) => (
+              <details class="rounded-2xl bg-[#161a18] border border-white/5 p-5">
+                <summary class="cursor-pointer font-medium">{f.q}</summary>
+                <p class="mt-3 mb-0 text-[#bbc1a7]">{f.a}</p>
+              </details>
+            ))}
+          </div>
+          <p class="mt-12 mb-0 text-[#bbc1a7]">The technical team for founders. We have forward deployed engineers.</p>
+        </div>
+      </section>
+    </main>
+
+    <Footer />
+  </div>
+</Layout>
+
+<style>
+  .audit-input {
+    width: 100%;
+    background: #101412;
+    color: #e0e3e0;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    padding: 12px 14px;
+    font: inherit;
+  }
+  .audit-input:focus {
+    outline: 2px solid #d1fc71;
+    outline-offset: 1px;
+  }
+</style>
+
+<script define:vars={{ totalWeight }}>
+  const checks = Array.from(document.querySelectorAll(".audit-check"));
+  const scoreEl = document.getElementById("audit-score");
+  const verdictEl = document.getElementById("audit-verdict");
+  const topEl = document.getElementById("audit-top");
+
+  function state() {
+    let got = 0;
+    const missing = [];
+    for (const c of checks) {
+      const w = Number(c.dataset.weight || 1);
+      if (c.checked) got += w;
+      else missing.push({ id: c.dataset.id, label: c.dataset.label, why: c.dataset.why, w });
+    }
+    missing.sort((a, b) => b.w - a.w);
+    return { score: Math.round((got / totalWeight) * 100), missing };
+  }
+
+  function render() {
+    const { score, missing } = state();
+    scoreEl.textContent = String(score);
+    verdictEl.textContent =
+      score >= 85 ? "Ready for real users. Nice." :
+      score >= 60 ? "Close. Fix the top three before you scale." :
+      score > 0 ? "Real users will find these before you do." :
+      "Tick what's true for your app.";
+    topEl.innerHTML = "";
+    for (const m of missing.slice(0, 3)) {
+      const li = document.createElement("li");
+      const b = document.createElement("strong");
+      b.textContent = m.label;
+      const p = document.createElement("span");
+      p.className = "block text-sm";
+      p.textContent = m.why;
+      li.append(b, p);
+      topEl.append(li);
+    }
+  }
+  checks.forEach((c) => c.addEventListener("change", render));
+  render();
+
+  const form = document.getElementById("audit-form");
+  const err = document.getElementById("audit-error");
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    err.classList.add("hidden");
+    const fd = new FormData(form);
+    const email = String(fd.get("email") || "").trim();
+    if (!email.includes("@")) {
+      err.textContent = "Please add your email.";
+      err.classList.remove("hidden");
+      return;
+    }
+    const { score, missing } = state();
+    const btn = form.querySelector("button[type=submit]");
+    btn.disabled = true;
+    try {
+      const res = await fetch("/api/lead/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          magnet: "week1-audit",
+          source: "Content: week1-audit",
+          name: fd.get("name"),
+          email,
+          link: fd.get("link"),
+          need: fd.get("need"),
+          website: fd.get("website"),
+          page: location.pathname,
+          answers: {
+            builtWith: fd.get("builtWith"),
+            repoExported: fd.get("repoExported"),
+            liveUsers: fd.get("liveUsers"),
+            score,
+            unticked: missing.map((m) => m.id),
+          },
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success) throw new Error(data.error || "Something went wrong.");
+      form.classList.add("hidden");
+      document.getElementById("audit-thanks").classList.remove("hidden");
+    } catch (x) {
+      err.textContent = x.message || "Something went wrong. Please try again.";
+      err.classList.remove("hidden");
+      btn.disabled = false;
+    }
+  });
+</script>
