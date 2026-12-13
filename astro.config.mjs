@@ -40,12 +40,9 @@ const CANNIBAL_REDIRECTS = {
 
 // Off-market geo pages: kept live but noindexed, so keep them out of the sitemap.
 const NOINDEX_PAGES = new Set([
-  "/services/saas-development-company-usa/",
   "/services/saas-development-company-india/",
   "/services/saas-development-company-bangalore/",
-  "/abu-dhabi/saas-development/",
   "/london/saas-development/",
-  "/uk/saas-development/",
 ]);
 
 /** @param {string} page */

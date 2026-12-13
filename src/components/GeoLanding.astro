@@ -10,6 +10,21 @@ interface Props {
 }
 
 const { content } = Astro.props;
+const market = content.marketLabel ?? content.country;
+const flags: Record<GeoLandingContent["countryCode"], string> = {
+  QA: "🇶🇦",
+  SA: "🇸🇦",
+  US: "🇺🇸",
+  GB: "🇬🇧",
+  AE: "🇦🇪",
+};
+const replyZones: Record<GeoLandingContent["countryCode"], string> = {
+  QA: "Asia/Qatar",
+  SA: "Asia/Riyadh",
+  US: "US Eastern",
+  GB: "UK",
+  AE: "Gulf Standard",
+};
 const canonicalPath = Astro.url.pathname.replace(/\/$/, "") + "/";
 
 const serviceSchema = JSON.stringify({
@@ -64,7 +79,7 @@ const faqSchema = JSON.stringify({
       
       <div class="site-container flex flex-col items-center text-center">
         <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#161A18] border border-[#2F3126] text-[#F3FFC9] text-[13px] font-mono mb-6">
-          <span>{content.country === "Saudi Arabia" ? "🇸🇦" : "🇶🇦"}</span>
+          <span>{flags[content.countryCode]}</span>
           <span>{content.eyebrow}</span>
         </div>
 
@@ -78,7 +93,7 @@ const faqSchema = JSON.stringify({
 
         <div class="flex flex-wrap items-center justify-center gap-4">
           <a href="#quote-form" class="btn-solid">
-            Book a {content.country} consult
+            Book a {market} consult
           </a>
           <a href="#offerings" class="px-6 py-3.5 rounded-full bg-[#161A18] border border-[#2F3126] text-[#F3FFC9] hover:border-[#F3FFC9]/40 text-[14px] font-medium transition-all no-underline">
             View deliverables ↓
@@ -94,7 +109,7 @@ const faqSchema = JSON.stringify({
       <div class="site-container">
         <div class="max-w-[700px] mb-10 md:mb-12">
           <span class="text-[#BBC1A7] text-[13px] uppercase tracking-widest font-mono font-medium">
-            Also in {content.country}
+            Also in {market}
           </span>
           <h2 class="text-[#F3FFC9] text-[28px] sm:text-[36px] md:text-[42px] font-normal tracking-[-0.02em] leading-tight m-0 mt-2">
             Related execution services
@@ -219,7 +234,7 @@ const faqSchema = JSON.stringify({
             Got Questions?
           </span>
           <h2 class="text-[#F3FFC9] text-[32px] sm:text-[44px] md:text-[52px] font-normal tracking-[-0.02em] leading-tight m-0 mt-3">
-            {content.country} FAQs
+            {market} FAQs
           </h2>
         </div>
         <div class="flex flex-col gap-4 max-w-[900px]">
@@ -259,10 +274,10 @@ const faqSchema = JSON.stringify({
           </div>
           <div class="lg:col-span-6 bg-[#161A18] p-8 md:p-10 rounded-[28px] border border-[#2F3126] flex flex-col gap-6">
             <h3 class="text-[#F3FFC9] text-[22px] sm:text-[24px] font-medium m-0">
-              {content.serviceType} · {content.country}
+              {content.serviceType} · {market}
             </h3>
             <p class="text-[#A9AD9B] text-[14px] leading-relaxed m-0">
-              Typical reply window is one business day on {content.country === "Qatar" ? "Asia/Qatar" : "Asia/Riyadh"} time. Connect directly or send your project brief.
+              Typical reply window is one business day on {replyZones[content.countryCode]} time. Connect directly or send your project brief.
             </p>
             <a
               href={`/contact/?market=${encodeURIComponent(content.country)}&service=${content.defaultService}`}
