@@ -4,8 +4,10 @@ export type GeoFaq = { q: string; a: string };
 export type GeoCitation = { href: string; label: string };
 
 export type GeoLandingContent = {
-  country: "Qatar" | "Saudi Arabia";
-  countryCode: "QA" | "SA";
+  country: "Qatar" | "Saudi Arabia" | "United States" | "United Kingdom" | "United Arab Emirates";
+  countryCode: "QA" | "SA" | "US" | "GB" | "AE";
+  /** Short market name for buttons and headings, e.g. "US" or "Abu Dhabi". Defaults to country. */
+  marketLabel?: string;
   serviceType: string;
   eyebrow: string;
   h1: string;
@@ -809,6 +811,423 @@ export const geoLandings: Record<string, GeoLandingContent> = {
     ctaHeading: "Get your Replit app production-ready in KSA",
     ctaBody:
       "Send the Replit URL and whether SAMA or PDPL applies. We reply with a 48-hour or one-week migration plan.",
+  },
+  "usa-saas": {
+    country: "United States",
+    countryCode: "US",
+    marketLabel: "US",
+    serviceType: "SaaS Development",
+    eyebrow: "New York · San Francisco · Austin · Remote",
+    h1: "SaaS Development Company for US Founders",
+    title: "SaaS Development Company in the USA: MVPs from $3,999 | ValidMVPs",
+    description:
+      "SaaS development for US founders: multi-tenant products in 4–8 weeks from $3,999, Lovable and Replit exports from $1,499, and a technical team that stays after launch. 100% code ownership.",
+    intro:
+      "ValidMVPs is the technical team US founders hire when they need a real SaaS product, not another demo. We build multi-tenant SaaS in 4–8 weeks, take Lovable and Replit apps to production, and stay on as your engineers after launch. You own the repo, the cloud accounts and the domain from day one.",
+    offeringsHeading: "What US founders hire us to build",
+    offeringsIntro:
+      "Most US founders who reach us have a deadline: a demo day, a design partner, a seed round or a first enterprise pilot. We scope to that date.",
+    offerings: [
+      {
+        title: "Seed-ready SaaS MVP",
+        desc: "Auth, teams and roles, billing, an admin panel and the one workflow your customers pay for, on Next.js and PostgreSQL. Fixed price from $3,999 for a focused build, with a fixed quote before any work starts.",
+      },
+      {
+        title: "Multi-tenant B2B architecture",
+        desc: "Tenant isolation, role-based access and audit-friendly logging designed in sprint one, so your first enterprise customer's security questionnaire does not force a rewrite.",
+      },
+      {
+        title: "Stripe billing done properly",
+        desc: "Stripe Checkout, subscriptions, trials, seats and webhooks wired into your data model, so upgrades, failed payments and cancellations behave the way your pricing page says they do.",
+      },
+      {
+        title: "Lovable and Replit to production",
+        desc: "If you built the first version in Lovable, Replit, Bolt or v0, we export it to GitHub, fix the security gaps, and deploy it to Vercel or AWS in your own accounts. Exports start at $1,499.",
+      },
+      {
+        title: "AI features with real guardrails",
+        desc: "LLM workflows, RAG over your customers' data and agent-style automation, with rate limits, cost controls and per-tenant data separation built in rather than added after the first bill.",
+      },
+      {
+        title: "A technical team after launch",
+        desc: "Some founders keep us on monthly once the MVP is live. You get the same engineers who built the product, working in your Slack and your sprint, without hiring a full in-house team yet.",
+      },
+    ],
+    proofHeading: "Built for how US startups raise and sell",
+    proofIntro:
+      "US investors and enterprise buyers ask the same questions early. We build the product so you have good answers.",
+    proof: [
+      {
+        title: "Clean code for technical diligence",
+        desc: "Seed and Series A investors increasingly ask a technical advisor to look at the repo. We ship typed code, a documented setup, environment separation and a deploy pipeline, so that review is short.",
+      },
+      {
+        title: "SOC 2-friendly from the start",
+        desc: "We do not issue SOC 2 reports, an independent auditor does. What we do is build the access control, logging, backups and change history that the AICPA trust services criteria look for, so the audit is about paperwork, not rebuilding.",
+      },
+      {
+        title: "Privacy-aware data model",
+        desc: "If you sell to consumers in California, the CCPA gives them rights to know, delete and correct their data. We design export and delete paths into the schema so you can honor those requests without manual database work.",
+      },
+      {
+        title: "Working hours that overlap",
+        desc: "Our team works from Karachi and keeps a daily overlap with US East Coast mornings for calls, reviews and fixes. You see progress in a weekly demo and in Slack every day.",
+      },
+    ],
+    industriesHeading: "US products we ship first versions for",
+    industries: [
+      {
+        title: "B2B SaaS and vertical software",
+        desc: "Workflow tools, dashboards and internal platforms for one industry, with roles, approvals and reporting that match how that industry actually works.",
+      },
+      {
+        title: "AI-first products",
+        desc: "Copilots, document processing and agent workflows where the hard part is reliable output, cost control and keeping each customer's data separate.",
+      },
+      {
+        title: "Marketplaces",
+        desc: "Two- and three-sided marketplaces with onboarding, listings, messaging and payouts, like the tender marketplace we built and launched for Gotenderly.",
+      },
+      {
+        title: "Fintech and payments",
+        desc: "Onboarding, ledgers and payment flows on Stripe, with the audit trail and access control a bank partner or compliance review will ask about.",
+      },
+      {
+        title: "Health and wellness",
+        desc: "Booking, care coordination and patient-lite products. If your app handles protected health information for a covered entity, we plan for HIPAA hosting and agreements before launch.",
+      },
+    ],
+    related: [
+      {
+        href: "/services/saas-app-development/",
+        label: "SaaS app development",
+        desc: "How we build multi-tenant SaaS: architecture, billing, roles and ownership.",
+      },
+      {
+        href: "/services/lovable-export/",
+        label: "Lovable export to production",
+        desc: "Move a Lovable app to GitHub and your own Vercel or AWS account, from $1,499.",
+      },
+      {
+        href: "/blog/mvp-codebase-vc-due-diligence-2026/",
+        label: "What VCs check in an MVP codebase",
+        desc: "The technical diligence questions seed investors ask, and how to be ready.",
+      },
+    ],
+    citations: [
+      { href: "https://www.oag.ca.gov/privacy/ccpa", label: "California Attorney General: CCPA" },
+      {
+        href: "https://www.hhs.gov/hipaa/for-professionals/special-topics/health-apps/index.html",
+        label: "HHS: HIPAA for health app developers",
+      },
+      { href: "/blog/how-much-does-mvp-development-cost/", label: "MVP development cost guide" },
+    ],
+    faqs: [
+      {
+        q: "How much does SaaS development cost for a US startup?",
+        a: "A focused production MVP is a fixed $3,999: one core workflow, auth, payments and a clean UI. Larger builds, such as multi-tenant B2B SaaS with enterprise roles, complex billing or AI pipelines, are scoped separately and typically cost $15,000 to $40,000. You get a fixed quote before any work starts.",
+      },
+      {
+        q: "How long does it take to build a SaaS MVP?",
+        a: "Most MVPs ship in 4–8 weeks. Week one locks scope, the data model and the launch goal. After that you get a working demo every week, so you can show investors or design partners real progress.",
+      },
+      {
+        q: "Do I own the code?",
+        a: "Yes, 100%. The GitHub repository, cloud accounts and domains are in your name from the start. There is no lock-in, so you can bring in your own engineers or a new partner at any time.",
+      },
+      {
+        q: "Can you work with a US company from Pakistan?",
+        a: "Yes. Our team works from Karachi with founders in the US, the UK and the Gulf. We overlap with US East Coast mornings every day, run a weekly demo, and communicate in your Slack.",
+      },
+      {
+        q: "Can you take over an app built in Lovable, Replit or Bolt?",
+        a: "Yes. We export the code to GitHub, fix authentication and database security, and deploy it to Vercel or AWS in your accounts. A clean Lovable export starts at $1,499 and often takes 48 hours to one week.",
+      },
+    ],
+    phonePlaceholder: "+1 555 123 4567",
+    defaultService: "mvp-development",
+    ctaHeading: "Start your US SaaS build",
+    ctaBody:
+      "Tell us what you are building, your deadline (demo day, pilot or raise), and whether you already have a Lovable or Replit version. We reply with a fixed-price plan.",
+  },
+  "uk-saas": {
+    country: "United Kingdom",
+    countryCode: "GB",
+    marketLabel: "UK",
+    serviceType: "SaaS Development",
+    eyebrow: "London · Manchester · Edinburgh · Remote",
+    h1: "SaaS App Development Agency for UK Founders",
+    title: "SaaS App Development Agency UK: MVPs in 4–8 Weeks | ValidMVPs",
+    description:
+      "SaaS development for UK founders: multi-tenant MVPs in 4–8 weeks from $3,999, UK GDPR-aware data models, London-region hosting and full IP ownership for SEIS and EIS rounds.",
+    intro:
+      "ValidMVPs builds SaaS products for UK founders who need working software before their next raise. We ship multi-tenant MVPs in 4–8 weeks, host them in the UK when your data needs to stay there, and hand you full ownership of the code, which matters when SEIS and EIS investors ask who owns the IP.",
+    offeringsHeading: "What UK founders hire us to build",
+    offeringsIntro:
+      "UK founders usually come to us with an angel or SEIS round in progress and a product that has to be real before it closes.",
+    offerings: [
+      {
+        title: "Fundable SaaS MVP",
+        desc: "Auth, teams, billing, an admin panel and your core workflow on Next.js and PostgreSQL, from a fixed $3,999. Enough product for angels to click through, not a slide of screenshots.",
+      },
+      {
+        title: "UK GDPR-aware data model",
+        desc: "Consent, data export and deletion paths, access logs and a clear record of where personal data lives, designed before your first user signs up rather than retrofitted after.",
+      },
+      {
+        title: "UK hosting when you need it",
+        desc: "We deploy to the AWS London region or a Vercel and database setup that keeps personal data in the UK or EU when your customers or your contracts require it.",
+      },
+      {
+        title: "Multi-tenant B2B architecture",
+        desc: "Tenant isolation, role-based access and audit logs that hold up when a UK enterprise or public-sector buyer sends a security questionnaire.",
+      },
+      {
+        title: "Lovable and Replit to production",
+        desc: "Export a Lovable, Replit or Bolt prototype to GitHub, close the security gaps, and run it in your own accounts. Exports start at $1,499.",
+      },
+      {
+        title: "A technical team after launch",
+        desc: "Keep the engineers who built the product on a monthly basis while you find product-market fit, instead of hiring a full in-house team in your first year.",
+      },
+    ],
+    proofHeading: "Built for UK funding and data rules",
+    proofIntro:
+      "SEIS, EIS and UK GDPR shape what a UK MVP needs from day one. These are the facts we build around.",
+    proof: [
+      {
+        title: "Clean IP for SEIS and EIS rounds",
+        desc: "Under SEIS a company can raise up to £250,000, and its investors can claim 50% income tax relief. Investors and their advisers will want the company to own its code outright, so the repo and accounts are in your company's name from the first commit.",
+      },
+      {
+        title: "UK GDPR and the Data Protection Act 2018",
+        desc: "We are engineers, not lawyers. We build the technical side the ICO expects: data minimisation, access control, encryption, breach-ready logging and the ability to find, export and delete a person's data on request.",
+      },
+      {
+        title: "Fintech that can face the FCA",
+        desc: "If you are heading for the FCA's regulatory sandbox or a bank partnership, we build onboarding, permissions and audit trails so the product can be tested under supervision without a rebuild.",
+      },
+      {
+        title: "Same-day working hours",
+        desc: "Our team works from Karachi, four to five hours ahead of the UK, so your whole working afternoon overlaps with ours. You get a weekly demo and answers in Slack the same day.",
+      },
+    ],
+    industriesHeading: "UK products we ship first versions for",
+    industries: [
+      {
+        title: "Fintech and proptech",
+        desc: "Onboarding, payments, ledgers and landlord or investor dashboards, with the audit trail a regulator or bank partner will ask for.",
+      },
+      {
+        title: "B2B SaaS",
+        desc: "Workflow and reporting tools for UK businesses, with roles, approvals and integrations into the tools your buyers already use.",
+      },
+      {
+        title: "AI-first products",
+        desc: "Document processing, copilots and agent workflows, with clear handling of what personal data is sent to which AI provider.",
+      },
+      {
+        title: "Marketplaces",
+        desc: "Two- and three-sided marketplaces with onboarding, listings, messaging and payouts on Stripe.",
+      },
+      {
+        title: "Health and care",
+        desc: "Booking and care coordination products, planned around special category data rules and NHS-facing buyers' security expectations.",
+      },
+    ],
+    related: [
+      {
+        href: "/services/saas-app-development/",
+        label: "SaaS app development",
+        desc: "How we build multi-tenant SaaS: architecture, billing, roles and ownership.",
+      },
+      {
+        href: "/replit-to-production/",
+        label: "Replit to production",
+        desc: "Move a Replit app off prototype hosting onto infrastructure your company owns.",
+      },
+      {
+        href: "/blog/mvp-to-seed-investor-readiness/",
+        label: "From MVP to seed: investor readiness",
+        desc: "What the product needs to show before angels and seed funds commit.",
+      },
+    ],
+    citations: [
+      {
+        href: "https://www.gov.uk/guidance/venture-capital-schemes-apply-to-use-the-seed-enterprise-investment-scheme",
+        label: "GOV.UK: Seed Enterprise Investment Scheme",
+      },
+      { href: "https://ico.org.uk/", label: "Information Commissioner's Office" },
+      { href: "https://www.fca.org.uk/firms/innovation/regulatory-sandbox", label: "FCA regulatory sandbox" },
+    ],
+    faqs: [
+      {
+        q: "How much does a SaaS MVP cost for a UK startup?",
+        a: "A focused production MVP is a fixed $3,999 (roughly £3,000 to £3,200 depending on the exchange rate): one core workflow, auth, payments and a clean UI. Larger multi-tenant or fintech builds are scoped separately and typically cost $15,000 to $40,000. You get a fixed quote before any work starts.",
+      },
+      {
+        q: "Will the codebase work for an SEIS or EIS round?",
+        a: "We make sure your company owns 100% of the code, repository and cloud accounts from day one, which is what investors and their advisers check. Whether your company qualifies for SEIS or EIS is a question for HMRC and your accountant, not for us.",
+      },
+      {
+        q: "Can you host the product in the UK?",
+        a: "Yes. We can deploy to the AWS London region and keep databases and file storage in the UK or EU when your customers or contracts require it.",
+      },
+      {
+        q: "How long does it take?",
+        a: "Most MVPs ship in 4–8 weeks. Week one locks the scope and data model, then you get a working demo every week.",
+      },
+      {
+        q: "Do you work UK hours?",
+        a: "Our team is in Karachi, four to five hours ahead of the UK, so we overlap with your whole working afternoon every day. We run a weekly demo and work in your Slack.",
+      },
+    ],
+    phonePlaceholder: "+44 7700 900123",
+    defaultService: "mvp-development",
+    ctaHeading: "Start your UK SaaS build",
+    ctaBody:
+      "Share the idea, where your round stands (angels, SEIS, EIS or pre-seed), and whether you already have a Lovable or Replit version. We reply with a fixed-price plan.",
+  },
+  "abu-dhabi-saas": {
+    country: "United Arab Emirates",
+    countryCode: "AE",
+    marketLabel: "Abu Dhabi",
+    serviceType: "SaaS Development",
+    eyebrow: "Abu Dhabi · Hub71 · ADGM",
+    h1: "SaaS App Development Agency in Abu Dhabi",
+    title: "SaaS App Development in Abu Dhabi: 4–8 Week MVPs | ValidMVPs",
+    description:
+      "SaaS development for Abu Dhabi founders: multi-tenant MVPs in 4–8 weeks from $3,999, Arabic RTL, UAE-region hosting and data models that respect UAE PDPL or ADGM data rules.",
+    intro:
+      "ValidMVPs builds SaaS products for founders in Abu Dhabi and across the UAE. We ship multi-tenant MVPs in 4–8 weeks with Arabic RTL, hosting in the UAE when your data should stay in the country, and full ownership of the code from day one. We already build for Gulf founders, including in Qatar, so regional payments, languages and data rules are part of the plan, not an afterthought.",
+    offeringsHeading: "What Abu Dhabi founders hire us to build",
+    offeringsIntro:
+      "Founders in Abu Dhabi often need a working product for Hub71, a government pilot or a regional investor. We scope to that milestone.",
+    offerings: [
+      {
+        title: "Investor-ready SaaS MVP",
+        desc: "Auth, teams, billing, an admin panel and your core workflow on Next.js and PostgreSQL, from a fixed $3,999, so investors and partners can use a live product, not a prototype.",
+      },
+      {
+        title: "Arabic RTL and bilingual UX",
+        desc: "Right-to-left layouts, Arabic and English content, and locale-aware forms designed from the first sprint for products used by UAE customers and government buyers.",
+      },
+      {
+        title: "UAE-region hosting",
+        desc: "We can deploy on the AWS Middle East (UAE) region so data and latency stay local when your customers, a regulator or a government partner expect it.",
+      },
+      {
+        title: "Data rules for onshore or ADGM",
+        desc: "Onshore UAE companies fall under the federal PDPL, while ADGM companies follow ADGM's own Data Protection Regulations 2021. We design consent, access logs and data export and deletion for whichever applies to you.",
+      },
+      {
+        title: "Gulf payments",
+        desc: "Stripe works for UAE companies, and we design checkout so a regional gateway can be added later without rewriting your order and subscription model.",
+      },
+      {
+        title: "Lovable and Replit to production",
+        desc: "Export a Lovable, Replit or Bolt prototype to GitHub, fix the security gaps, and run it in your own accounts. Exports start at $1,499.",
+      },
+    ],
+    proofHeading: "Built for Abu Dhabi's ecosystem",
+    proofIntro:
+      "Hub71, ADGM and UAE data law shape what an Abu Dhabi product needs early. These are the facts we build around.",
+    proof: [
+      {
+        title: "Ready for Hub71 conversations",
+        desc: "Hub71 runs programmes that help startups build and scale in Abu Dhabi, with incentives and access to investors and corporates. A live product with clean code you own makes those conversations about traction, not about whether the demo works.",
+      },
+      {
+        title: "UAE PDPL or ADGM, not both by accident",
+        desc: "Federal Decree-Law No. 45 of 2021 covers onshore UAE, and it does not apply inside ADGM or DIFC, which have their own rules. We confirm where your company is set up and build the data model for that regime.",
+      },
+      {
+        title: "One hour from Abu Dhabi",
+        desc: "Our team works from Karachi, one hour ahead of the UAE, so our working days line up almost completely. Sprint reviews and fixes happen in your business hours.",
+      },
+      {
+        title: "100% IP on day one",
+        desc: "The GitHub repository, cloud accounts and domains are in your company's name from the start, which is what ADGM counsel and investors will ask to see.",
+      },
+    ],
+    industriesHeading: "Abu Dhabi products we ship first versions for",
+    industries: [
+      {
+        title: "Fintech",
+        desc: "Onboarding, payments and ledgers with the audit trail and permissions that a financial regulator or bank partner will ask about.",
+      },
+      {
+        title: "Government and smart city",
+        desc: "Citizen and staff-facing tools with Arabic-first interfaces, role-based access and hosting that can stay in the UAE.",
+      },
+      {
+        title: "Healthtech",
+        desc: "Booking, clinic and patient-lite flows, with health data kept separate because the UAE regulates it under its own health data law.",
+      },
+      {
+        title: "Logistics and energy",
+        desc: "Tracking, field operations and reporting dashboards for operators across Abu Dhabi's industrial and logistics sectors.",
+      },
+      {
+        title: "Marketplaces",
+        desc: "Multi-sided marketplaces with bilingual listings, messaging and payouts, like the tender marketplace we built and launched in Qatar for Gotenderly.",
+      },
+    ],
+    related: [
+      {
+        href: "/qatar/mvp-development/",
+        label: "MVP development in Qatar",
+        desc: "4–8 week MVPs for Doha founders with Arabic RTL and QPay/NAPS-ready checkout.",
+      },
+      {
+        href: "/saudi-arabia/mvp-development/",
+        label: "MVP development in Saudi Arabia",
+        desc: "MVPs for Riyadh and Jeddah built around SAMA, ZATCA and PDPL.",
+      },
+      {
+        href: "/services/lovable-export/",
+        label: "Lovable export to production",
+        desc: "Move a Lovable app to GitHub and your own cloud account, from $1,499.",
+      },
+    ],
+    citations: [
+      { href: "https://hub71.com/", label: "Hub71" },
+      {
+        href: "https://www.adgm.com/operating-in-adgm/office-of-data-protection/guidance",
+        label: "ADGM Office of Data Protection",
+      },
+      {
+        href: "https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws",
+        label: "UAE Government: data protection laws",
+      },
+    ],
+    faqs: [
+      {
+        q: "How much does SaaS development cost in Abu Dhabi?",
+        a: "A focused production MVP is a fixed $3,999 (about AED 14,700): one core workflow, auth, payments and a clean UI. Larger builds, such as multi-tenant B2B platforms, fintech or government-facing products, are scoped separately and typically cost $15,000 to $40,000. You get a fixed quote before any work starts.",
+      },
+      {
+        q: "Do you build in Arabic?",
+        a: "Yes. Arabic RTL layouts, bilingual content and locale-aware forms are part of the default build for UAE products, not a later translation project.",
+      },
+      {
+        q: "Can the product be hosted in the UAE?",
+        a: "Yes. We can deploy on the AWS Middle East (UAE) region so your data stays in the country when customers, partners or regulators expect it.",
+      },
+      {
+        q: "Which data protection law applies to my startup?",
+        a: "It depends where your company is set up. Onshore UAE companies follow the federal PDPL (Federal Decree-Law No. 45 of 2021). Companies in ADGM follow the ADGM Data Protection Regulations 2021. Your lawyer should confirm which applies, and we build the product to match.",
+      },
+      {
+        q: "How long does it take?",
+        a: "Most MVPs ship in 4–8 weeks. Week one locks the scope and data model, then you get a working demo every week in your business hours.",
+      },
+    ],
+    phonePlaceholder: "+971 50 123 4567",
+    defaultService: "mvp-development",
+    ctaHeading: "Start your Abu Dhabi SaaS build",
+    ctaBody:
+      "Share the idea, your milestone (Hub71, a pilot or a raise), and whether you are onshore or in ADGM. We reply with a fixed-price 4–8 week plan.",
   },
 };
 

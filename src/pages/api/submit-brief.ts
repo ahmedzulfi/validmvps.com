@@ -12,7 +12,7 @@ const JSON_HEADERS = {
 const OPTIONS = {
   stage: ["idea", "lovable", "replit", "other-code", "live-product"],
   service: ["mvp-development", "lovable-export", "replit-migration", "not-sure"],
-  market: ["qatar", "saudi-arabia", "elsewhere"],
+  market: ["qatar", "saudi-arabia", "united-arab-emirates", "united-states", "united-kingdom", "elsewhere"],
   budget: ["export-1499", "mvp-3999", "larger-15000", "not-sure"],
 } as const;
 
