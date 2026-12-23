@@ -3,12 +3,12 @@
  * sent, or when replies start again if they are paused.
  */
 export function dueDate(hours: number, repliesFrom: string | null, now = new Date()): Date {
-  const start = repliesFrom ? new Date(`${repliesFrom}T04:00:00Z`) : now;
+  const start = repliesFrom ? new Date(`${repliesFrom}T12:00:00Z`) : now;
   return new Date(Math.max(+start, +now) + hours * 3_600_000);
 }
 
 export function isPaused(repliesFrom: string | null, now = new Date()): boolean {
-  return !!repliesFrom && +new Date(`${repliesFrom}T04:00:00Z`) > +now;
+  return !!repliesFrom && +new Date(`${repliesFrom}T12:00:00Z`) > +now;
 }
 
 /** "Thursday 7 January", in the visitor's own time zone. */

@@ -12,7 +12,7 @@ const { hours, what } = Astro.props;
   document.querySelectorAll<HTMLElement>("[data-pause]").forEach((line) => {
     const from = line.dataset.pause || null;
     if (!isPaused(from)) return;
-    line.querySelector("[data-pause-day]")!.textContent = dayName(new Date(`${from}T04:00:00Z`));
+    line.querySelector("[data-pause-day]")!.textContent = dayName(new Date(`${from}T12:00:00Z`));
     line.querySelector("[data-pause-due]")!.textContent = dayName(dueDate(Number(line.dataset.hours), from));
     line.hidden = false;
   });

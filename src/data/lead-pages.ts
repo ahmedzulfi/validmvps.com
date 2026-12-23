@@ -68,7 +68,7 @@ export const leadPages: Record<string, LeadPage> = {
     magnet: "week1-audit",
     name: "Week-1 audit",
     when: "I want the full check your paying clients get",
-    get: "The 25-point audit we run in week 1, by you or by us",
+    get: "The 24-point audit we run in week 1, by you or by us",
     takes: "30 minutes, or send it to us",
   },
 };
