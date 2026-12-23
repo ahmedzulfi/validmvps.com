@@ -199,7 +199,7 @@ export const posts = [
     data: {
       title: "The 2026 Guide to AI-Native MVP Development: Build with Lovable & Claude",
       excerpt:
-        "Over 75% of new apps in 2026 are built with AI-native tools. Your complete framework for going from vibe-coded prototype to investor-ready product.",
+        "Your complete framework for going from vibe-coded prototype to investor-ready product.",
       publishDate: "2026-04-25",
       image: "/images/blog/team-collaboration.jpg",
       author: {
@@ -494,84 +494,6 @@ export const posts = [
       excerpt: "Struggling with Meta Ads connection errors? This guide breaks down the most common auth pitfalls and how to resolve them for a seamless integration.",
       publishDate: "2026-05-13",
       image: "/images/blog/developer-laptop.webp",
-      author: {
-        name: "Ahmed Zulfiqar",
-        image: "/images/avatar-ahmed.jpg",
-      },
-    },
-  },
-  {
-    id: "publishing-lovable-apps-mobile-stores",
-    data: {
-      title: "Publishing Lovable Apps to Mobile Stores: The 2026 Blueprint",
-      excerpt: "Turn your web app into a native mobile experience. A comprehensive guide to publishing Lovable apps to the Apple App Store and Google Play Store.",
-      publishDate: "2026-05-15",
-      image: "/images/blog/developer-coding.jpg",
-      author: {
-        name: "Ahmed Zulfiqar",
-        image: "/images/avatar-ahmed.jpg",
-      },
-    },
-  },
-  {
-    id: "wrapping-lovable-capacitor-guide",
-    data: {
-      title: "Wrapping Lovable with Capacitor: A Step-by-Step Tutorial",
-      excerpt: "Learn how to take your Lovable web app and turn it into a native iOS and Android application using Capacitor.",
-      publishDate: "2026-05-16",
-      image: "/images/blog/developer-work.jpg",
-      author: {
-        name: "Ahmed Zulfiqar",
-        image: "/images/avatar-ahmed.jpg",
-      },
-    },
-  },
-  {
-    id: "internal-business-apps-lovable-mobile",
-    data: {
-      title: "Internal Business Apps: Mobile Distribution Without App Store Submission",
-      excerpt: "Building internal tools? Learn how to deploy your Lovable apps to your team's mobile devices without going through the public App Store.",
-      publishDate: "2026-05-17",
-      image: "/images/blog/team-meeting.webp",
-      author: {
-        name: "Ahmed Zulfiqar",
-        image: "/images/avatar-ahmed.jpg",
-      },
-    },
-  },
-  {
-    id: "cost-of-building-with-ai-lovable-cloud",
-    data: {
-      title: "The Cost of Building with AI: Decoding Lovable Cloud Pricing",
-      excerpt: "Building with AI is faster, but is it cheaper? We break down the real-world costs of Lovable Cloud and how to budget for your next build sprint.",
-      publishDate: "2026-05-18",
-      image: "/images/blog/business-meeting.webp",
-      author: {
-        name: "Ahmed Zulfiqar",
-        image: "/images/avatar-ahmed.jpg",
-      },
-    },
-  },
-  {
-    id: "managing-lovable-compute-costs",
-    data: {
-      title: "Managing Lovable Compute Costs: A Usage-Based Survival Guide",
-      excerpt: "Unexpected charges on your Lovable bill? Learn how to audit your usage, optimize your prompts, and keep your compute costs under control.",
-      publishDate: "2026-05-19",
-      image: "/images/blog/office-work.webp",
-      author: {
-        name: "Ahmed Zulfiqar",
-        image: "/images/avatar-ahmed.jpg",
-      },
-    },
-  },
-  {
-    id: "first-10-customers-pricing-psychology-ai-mvp",
-    data: {
-      title: "First 10 Customers: Pricing Psychology for AI-First Startups",
-      excerpt: "Should you give early adopters a discount? How do you price an AI-built MVP? We explore the psychology of early customer acquisition in the age of AI.",
-      publishDate: "2026-05-20",
-      image: "/images/blog/pricing-strategy.webp",
       author: {
         name: "Ahmed Zulfiqar",
         image: "/images/avatar-ahmed.jpg",

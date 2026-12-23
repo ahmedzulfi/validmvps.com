@@ -2,7 +2,12 @@
   "redirects": [
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "validmvps.studio" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "validmvps.studio"
+        }
+      ],
       "destination": "https://www.validmvps.studio/:path*",
       "permanent": true
     },
@@ -139,6 +144,36 @@
     {
       "source": "/blog/supabase-rls-lovable-hardening/",
       "destination": "/blog/export-lovable-to-github-production/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/publishing-lovable-apps-mobile-stores/",
+      "destination": "/services/lovable-export-to-mobile-apps/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/wrapping-lovable-capacitor-guide/",
+      "destination": "/services/lovable-export-to-mobile-apps/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/internal-business-apps-lovable-mobile/",
+      "destination": "/services/lovable-export-to-mobile-apps/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/cost-of-building-with-ai-lovable-cloud/",
+      "destination": "/blog/lovable-app-to-production-cost/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/managing-lovable-compute-costs/",
+      "destination": "/blog/lovable-app-to-production-cost/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/first-10-customers-pricing-psychology-ai-mvp/",
+      "destination": "/blog/validating-saas-hypothesis/",
       "permanent": true
     }
   ],

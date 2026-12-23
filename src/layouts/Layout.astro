@@ -73,9 +73,11 @@ const organizationSchema = JSON.stringify({
     organizationProfiles.x,
   ],
   areaServed: [
+    { "@type": "Country", name: "United States" },
+    { "@type": "Country", name: "United Kingdom" },
+    { "@type": "Country", name: "United Arab Emirates" },
     { "@type": "Country", name: "Qatar" },
     { "@type": "Country", name: "Saudi Arabia" },
-    { "@type": "Country", name: "Pakistan" },
   ],
   address: {
     "@type": "PostalAddress",
@@ -91,7 +93,7 @@ const organizationSchema = JSON.stringify({
     availableLanguage: ["English", "Arabic"],
   },
   description:
-    "ValidMVPs turns ideas, Bubble builds, and Replit or Lovable exports into investor-ready SaaS in 4–8 weeks. 100% code ownership. Next.js, Supabase, MERN.",
+    "ValidMVPs is a technical team for founders. Its forward deployed engineers join a startup and build the product with it, and take apps made with Lovable, Replit or Bolt to production. The client owns the code and every account.",
 });
 
 const breadcrumbSchema = JSON.stringify({

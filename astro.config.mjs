@@ -3,6 +3,16 @@ import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
 import vercel from "@astrojs/vercel";
+import { readFileSync } from "node:fs";
+
+// Real publish dates for blog posts, so the sitemap never claims every page changed on every build.
+const POST_DATES = Object.fromEntries(
+  [
+    ...readFileSync(new URL("./src/data/posts.ts", import.meta.url), "utf8").matchAll(
+      /id:\s*"([^"]+)"[\s\S]*?publishDate:\s*"([\d-]+)"(?:,\s*updatedDate:\s*"([\d-]+)")?/g,
+    ),
+  ].map(([, id, published, updated]) => [`/blog/${id}/`, updated ?? published]),
+);
 
 const CANNIBAL_REDIRECTS = {
   "/services/saas-app-development-services/":
@@ -77,7 +87,9 @@ export default defineConfig({
     sitemap({
       filter: sitemapInclude,
       serialize(item) {
-        item.lastmod = new Date();
+        const date = POST_DATES[new URL(item.url).pathname];
+        if (date) item.lastmod = new Date(date).toISOString();
+        else delete item.lastmod;
         return item;
       },
     }),

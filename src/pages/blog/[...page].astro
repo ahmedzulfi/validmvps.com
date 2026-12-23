@@ -23,7 +23,6 @@ const { page } = Astro.props;
   title={page.currentPage === 1 ? "Founder resources — ValidMVPs" : `Founder resources — Page ${page.currentPage} | ValidMVPs`}
   description="Practical notes on MVP delivery, Lovable and Replit migrations, architectural hardening, and scaling beyond no-code."
   ogType="website"
-  robots={page.currentPage === 1 ? "index, follow" : "noindex, follow"}
 >
 	<main class="min-h-screen bg-black">
 		<Navbar />

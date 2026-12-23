@@ -54,7 +54,7 @@ const faqSchema = JSON.stringify({
       "name": "What security vulnerabilities are common in vibe-coded applications?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Empirical analyses show common vulnerabilities such as missing Row Level Security (RLS) in 89% of deployed apps, service role key exposure in 34%, direct user table queries in 41%, exposed secrets in client variables in 27%, and missing input validation in 73%."
+        "text": "The five to check first are missing Row Level Security (RLS), an exposed service role key, queries that hit user tables directly from the browser, secrets bundled into client variables, and missing input validation."
       }
     },
     {
@@ -197,7 +197,6 @@ Explain in plain, non-technical English what you found, what files you sanitized
           <thead>
             <tr class="border-b border-[#2F3126] text-[#F3FFC9] bg-black/40">
               <th class="p-4 font-medium">Vulnerability Category</th>
-              <th class="p-4 font-medium">Prevalence</th>
               <th class="p-4 font-medium">Severity</th>
               <th class="p-4 font-medium">Core Technical Hazard</th>
             </tr>
@@ -205,31 +204,26 @@ Explain in plain, non-technical English what you found, what files you sanitized
           <tbody class="divide-y divide-[#2F3126]/60 text-[#BBC1A7]">
             <tr>
               <td class="p-4 font-medium text-[#E0E3E0]">Missing RLS</td>
-              <td class="p-4 text-[#F3FFC9] font-mono font-medium">89%</td>
               <td class="p-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-500/10 text-red-400 border border-red-500/20">Critical</span></td>
               <td class="p-4">Public keys executing unrestricted queries without user checks.</td>
             </tr>
             <tr>
               <td class="p-4 font-medium text-[#E0E3E0]">Service Role Key Exposure</td>
-              <td class="p-4 text-[#F3FFC9] font-mono font-medium">34%</td>
               <td class="p-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-500/10 text-red-400 border border-red-500/20">Critical</span></td>
               <td class="p-4">Frontend exposing administrative keys that bypass database rules.</td>
             </tr>
             <tr>
               <td class="p-4 font-medium text-[#E0E3E0]">Direct User Table Queries</td>
-              <td class="p-4 text-[#F3FFC9] font-mono font-medium">41%</td>
               <td class="p-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-300 border border-amber-500/20">High</span></td>
               <td class="p-4">Exposing private authentication profiles and emails directly client-side.</td>
             </tr>
             <tr>
               <td class="p-4 font-medium text-[#E0E3E0]">Secrets in Client Vars</td>
-              <td class="p-4 text-[#F3FFC9] font-mono font-medium">27%</td>
               <td class="p-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-300 border border-amber-500/20">High</span></td>
               <td class="p-4">VITE_ prefix bundling third-party API tokens into browser bundles.</td>
             </tr>
             <tr>
               <td class="p-4 font-medium text-[#E0E3E0]">Absent Input Validation</td>
-              <td class="p-4 text-[#F3FFC9] font-mono font-medium">73%</td>
               <td class="p-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-yellow-500/10 text-yellow-300 border border-yellow-500/20">Medium</span></td>
               <td class="p-4">Script injection and database corruption via unvalidated form inputs.</td>
             </tr>
