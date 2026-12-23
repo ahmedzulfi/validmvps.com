@@ -1,0 +1,19 @@
+---
+/** One line under a form that says when answers start again, while replies are paused. */
+import { REPLIES_FROM } from "../../data/lead-pages";
+interface Props { hours: number; what: string; }
+const { hours, what } = Astro.props;
+---
+<p class="lp-small" data-pause={REPLIES_FROM ?? ""} data-hours={hours} hidden>
+  Our engineers are answering again from <b data-pause-day></b>. Send it now and {what} reaches you by <b data-pause-due></b>.
+</p>
+<script>
+  import { dueDate, dayName, isPaused } from "../../lib/due";
+  document.querySelectorAll<HTMLElement>("[data-pause]").forEach((line) => {
+    const from = line.dataset.pause || null;
+    if (!isPaused(from)) return;
+    line.querySelector("[data-pause-day]")!.textContent = dayName(new Date(`${from}T04:00:00Z`));
+    line.querySelector("[data-pause-due]")!.textContent = dayName(dueDate(Number(line.dataset.hours), from));
+    line.hidden = false;
+  });
+</script>
