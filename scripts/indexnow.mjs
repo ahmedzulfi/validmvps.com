@@ -12,6 +12,10 @@ const SITEMAP_CANDIDATES = [
 ];
 
 async function submitIndexNow() {
+  if (process.env.VERCEL_ENV !== "production") {
+    console.log("IndexNow skipped: not a production build.");
+    return;
+  }
   try {
     const SITEMAP_PATH = SITEMAP_CANDIDATES.find((candidate) =>
       fs.existsSync(candidate)
