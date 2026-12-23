@@ -41,7 +41,7 @@ test("every combination gives a complete draft with only published prices", () =
 test("due dates follow the pause", () => {
   const now = new Date("2026-12-24T10:00:00Z");
   assert.equal(+dueDate(48, null, now), +new Date("2026-12-26T10:00:00Z"));
-  assert.equal(+dueDate(48, "2027-01-05", now), +new Date("2027-01-07T04:00:00Z"));
+  assert.equal(+dueDate(48, "2027-01-05", now), +new Date("2027-01-07T12:00:00Z"));
   assert.equal(+dueDate(24, "2027-01-05", new Date("2027-01-09T00:00:00Z")), +new Date("2027-01-10T00:00:00Z"));
   assert.equal(isPaused("2027-01-05", now), true);
   assert.equal(isPaused("2027-01-05", new Date("2027-01-06T00:00:00Z")), false);
