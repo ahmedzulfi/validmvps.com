@@ -866,13 +866,14 @@ const vercelJson = `{
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({ email }),
+          body: JSON.stringify({ email, ...window.vmOrigin?.() }),
         });
 
         const data = await response.json();
 
         if (response.ok && data.success) {
           localStorage.setItem("guide_unlocked", "true");
+          window.vmCount?.("signup");
           document.documentElement.classList.add("guide-unlocked");
           
           gate.style.display = "none";

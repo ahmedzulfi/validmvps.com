@@ -269,7 +269,7 @@
         const res = await fetch("/api/submit-email/", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email, source: "footer-newsletter" }),
+          body: JSON.stringify({ email, source: "footer-newsletter", ...window.vmOrigin?.() }),
         });
         const data = await res.json();
         if (!res.ok || !data.success) {
@@ -277,6 +277,7 @@
           return;
         }
         status.textContent = "You're on the list.";
+        window.vmCount?.("signup");
         form.reset();
       } catch {
         status.textContent = "Could not subscribe. Email ahmedzulfiqar.dev@gmail.com.";

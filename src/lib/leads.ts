@@ -1,12 +1,14 @@
 import { get, list, put } from "@vercel/blob";
+import { leadPrefix } from "./lead-origin";
+import { notifyOwner } from "./notify";
 
 /**
  * Lead storage for every form on the site.
  *
  * Each sign-up is one private JSON file in the Vercel Blob store
  * "validmvps-leads" (env BLOB_READ_WRITE_TOKEN), under leads/YYYY-MM-DD/.
- * The SEO desk's scheduled task reads them through GET /api/leads and copies
- * them into the Brain CRM (leads/<id>, source "Content: <magnet>").
+ * Previews write to leads-preview/ so tests never mix with real sign-ups.
+ * Each save also emails the owner (src/lib/notify.ts); GET /api/leads lists them.
  */
 
 export type Lead = {
@@ -24,10 +26,13 @@ export type Lead = {
   /** Any other form answers (stage, budget, score, builtWith, ...). */
   answers?: Record<string, unknown>;
   page?: string;
+  /** The site that sent the visitor, and any campaign tags. */
+  ref?: string;
+  utm?: Record<string, string>;
   country?: string;
 };
 
-const PREFIX = "leads/";
+const prefix = () => leadPrefix(process.env.VERCEL_ENV);
 
 const EMAIL_RE =
   /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
@@ -59,11 +64,12 @@ export async function saveLead(lead: Omit<Lead, "id" | "createdAt">): Promise<Le
   const id = `${now.getTime().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
   const full: Lead = { id, createdAt: now.toISOString(), ...lead };
   const day = full.createdAt.slice(0, 10);
-  await put(`${PREFIX}${day}/${id}.json`, JSON.stringify(full), {
+  await put(`${prefix()}${day}/${id}.json`, JSON.stringify(full), {
     access: "private",
     contentType: "application/json",
     addRandomSuffix: false,
   });
+  await notifyOwner(full);
   return full;
 }
 
@@ -72,7 +78,7 @@ export async function listLeads(since?: Date, max = 500): Promise<Lead[]> {
   const blobs: { pathname: string; uploadedAt: Date }[] = [];
   let cursor: string | undefined;
   do {
-    const page = await list({ prefix: PREFIX, cursor, limit: 1000 });
+    const page = await list({ prefix: prefix(), cursor, limit: 1000 });
     blobs.push(...page.blobs);
     cursor = page.hasMore ? page.cursor : undefined;
   } while (cursor);

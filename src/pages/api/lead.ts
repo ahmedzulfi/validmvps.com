@@ -1,10 +1,11 @@
 import type { APIRoute } from "astro";
+import { originOf } from "../../lib/lead-origin";
 import { cleanAnswers, isEmail, saveLead, text } from "../../lib/leads";
 import { clientIp, isRateLimited } from "../../lib/ratelimit";
 
 /**
  * POST /api/lead — one endpoint for every lead magnet page.
- * Body: { email, name?, company?, link?, need?, magnet?, source?, answers?, page?, website? (honeypot) }
+ * Body: { email, name?, company?, link?, need?, magnet?, source?, answers?, page?, ref?, utm?, website? (honeypot) }
  */
 export const prerender = false;
 
@@ -44,7 +45,7 @@ export const POST: APIRoute = async ({ request }) => {
       link: text(body.link, 500) || undefined,
       need: text(body.need, 4000) || undefined,
       answers: cleanAnswers(body.answers),
-      page: text(body.page, 200) || undefined,
+      ...originOf(body),
       country: request.headers.get("x-vercel-ip-country") || undefined,
     });
     return reply(200, { success: true });
