@@ -56,3 +56,11 @@ test("no key, a refusal or a crash never breaks the form", async () => {
   assert.equal(await notifyOwner(lead, env, (async () => new Response("", { status: 500 })) as any), "failed");
   assert.equal(await notifyOwner(lead, env, (async () => { throw new Error("down"); }) as any), "failed");
 });
+
+test("every component used in the layout is imported", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const src = await readFile(new URL("../src/layouts/Layout.astro", import.meta.url), "utf8");
+  const [, front, page] = src.split(/^---$/m);
+  const used = new Set([...page.matchAll(/<([A-Z]\w+)/g)].map((m) => m[1]));
+  for (const name of used) assert.match(front, new RegExp(`import .*\\b${name}\\b`), `${name} is not imported`);
+});
