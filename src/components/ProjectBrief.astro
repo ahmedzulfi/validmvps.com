@@ -139,7 +139,7 @@
       }
 
       const data = Object.fromEntries(new FormData(form).entries());
-      const payload = { ...data, consent: (form.elements.namedItem("consent") as HTMLInputElement).checked };
+      const payload = { ...data, consent: (form.elements.namedItem("consent") as HTMLInputElement).checked, ...window.vmOrigin?.() };
 
       button.disabled = true;
       status.textContent = "Sending...";
@@ -152,6 +152,7 @@
         const json = await res.json().catch(() => ({}));
         if (res.ok && json.success) {
           form.reset();
+          window.vmCount?.("signup");
           status.className = "status ok";
           status.textContent = "Thanks, your brief is in. We'll reply by email. Want to talk sooner? Book a call below.";
         } else {

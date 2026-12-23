@@ -361,6 +361,7 @@ const checkCount = sections.flatMap((s) => s.checks).length;
           need: fd.get("need"),
           website: fd.get("website"),
           page: location.pathname,
+          ...window.vmOrigin?.(),
           answers: {
             builtWith: fd.get("builtWith"),
             repoExported: fd.get("repoExported"),
@@ -372,6 +373,7 @@ const checkCount = sections.flatMap((s) => s.checks).length;
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.success) throw new Error(data.error || "Something went wrong.");
+      window.vmCount?.("signup");
       form.classList.add("hidden");
       document.getElementById("audit-thanks").classList.remove("hidden");
     } catch (x) {

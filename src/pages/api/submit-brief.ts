@@ -1,4 +1,5 @@
 import type { APIRoute } from "astro";
+import { originOf } from "../../lib/lead-origin";
 import { saveLead } from "../../lib/leads";
 import { clientIp, isRateLimited } from "../../lib/ratelimit";
 
@@ -77,6 +78,7 @@ export const POST: APIRoute = async ({ request }) => {
         budget: pick(body.budget, OPTIONS.budget),
         formSource: source,
       },
+      ...originOf(body),
       country: request.headers.get("x-vercel-ip-country") || undefined,
     });
 

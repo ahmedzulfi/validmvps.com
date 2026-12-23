@@ -1,0 +1,40 @@
+---
+/**
+ * Visit counting (Vercel Web Analytics, no cookies) plus two counts that show
+ * which page brings business: clicks on a booking link and completed forms.
+ * They appear in the analytics page list as /event/book-call/... and
+ * /event/signup/..., because custom events need a paid plan.
+ */
+---
+
+<script is:inline>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+
+  window.vmCount = function (what) {
+    var page = location.pathname.replace(/^\/+|\/+$/g, "") || "home";
+    window.va("pageview", { route: "/event/" + what, path: "/event/" + what + "/" + page });
+  };
+
+  // The first page and referrer of the visit, sent along with any form.
+  window.vmOrigin = function () {
+    var first = {};
+    try { first = JSON.parse(sessionStorage.getItem("vm_first") || "{}"); } catch (e) {}
+    return { page: location.pathname, ref: first.ref || "", utm: first.utm || {} };
+  };
+  try {
+    if (!sessionStorage.getItem("vm_first")) {
+      var utm = {};
+      new URLSearchParams(location.search).forEach(function (v, k) { if (k.indexOf("utm_") === 0) utm[k] = v; });
+      sessionStorage.setItem("vm_first", JSON.stringify({ ref: document.referrer, utm: utm }));
+    }
+  } catch (e) {}
+
+  if (!window.vmBound) {
+    window.vmBound = true;
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest('a[data-booking-link], a[href*="cal.boardy.ai"]');
+      if (a) window.vmCount("book-call");
+    });
+  }
+</script>
+<script is:inline defer src="/_vercel/insights/script.js"></script>

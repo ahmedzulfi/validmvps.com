@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import Analytics from "../components/Analytics.astro";
 import { organizationProfiles } from "../data/site";
 
 interface Props {
@@ -178,6 +179,7 @@ const breadcrumbSchema = JSON.stringify({
       <script type="application/ld+json" set:html={breadcrumbSchema} />
     )}
     <meta name="google-site-verification" content="iEDHTTam4romawafu8DwGOzNcK1StwmZGlx15FcWaf0" />
+    <Analytics />
     <slot name="head" />
   </head>
   <body>
