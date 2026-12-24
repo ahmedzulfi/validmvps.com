@@ -205,11 +205,12 @@ const faqs = [
 
 <style is:global>
   @media print {
-    body * { visibility: hidden; }
-    .lp #draft .lp-ui, .lp #draft .lp-ui * { visibility: visible; }
+    /* Only the draft, and nothing left behind that would add blank pages */
+    body :not(:has(.lp-ui), .lp-ui, .lp-ui *) { display: none !important; }
+    body :has(.lp-ui) { display: block !important; position: static !important; margin: 0 !important; padding: 0 !important; min-height: 0 !important; transform: none !important; background: #fff !important; }
     .lp .plan-tabs, .lp .lp-tools, .lp .lp-organic { display: none !important; }
     html, body { background: #fff !important; }
-    .lp .lp-ui { position: fixed !important; inset: 0; padding: 0 !important; background: #fff !important; box-shadow: none !important; border-radius: 0 !important; }
+    .lp .lp-ui { position: static !important; padding: 0 !important; background: #fff !important; box-shadow: none !important; border-radius: 0 !important; }
     .lp .plan-pane { display: block !important; min-height: 0 !important; margin-top: 12px; }
     .lp .plan-pane h4 { display: block !important; margin: 0; color: #161a18; font-size: 13px; font-weight: 600; }
     .lp .plan-pane li { padding: 4px 0 !important; font-size: 11.5px !important; }
