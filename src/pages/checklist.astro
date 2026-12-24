@@ -68,11 +68,11 @@ const open = groups[0].id;
                           <label>
                             <input type="checkbox" value={c.id} />
                             <span class="check-box" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M2 7.5 5.5 11 12 3.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
-                            <span class="check-title">{c.title}{c.must && <em>Must-have</em>}</span>
+                            <span class="check-title">{c.title}{c.must && <>&nbsp; <em>Must-have</em></>}</span>
                           </label>
                           <button type="button" class="check-how" aria-expanded="false" aria-controls={`c-${c.id}`} aria-label={`How to test: ${c.title}`}>Test</button>
                         </div>
-                        <div class="check-more" id={`c-${c.id}`} hidden>
+                        <div class="check-more" id={`c-${c.id}`}>
                           {g.id === open ? null : <p class="check-locked">The test and the fix prompt open with your email. <a href="#check-form" data-to-form>Open all 40</a></p>}
                           <div class="check-detail" data-detail hidden={g.id !== open}>
                             <p>{c.test}</p>
@@ -184,11 +184,12 @@ const open = groups[0].id;
   .check-row input:focus-visible + .check-box { outline: 2px solid #f3ffc9; outline-offset: 2px; }
   .check-title { color: #e0e3e0; font-size: 15px; line-height: 1.6; }
   .check-row input:checked ~ .check-title { color: #a0a595; }
-  .check-title em { display: inline-block; margin-left: 10px; padding: 1px 8px; border: 1px solid rgba(243, 255, 201, 0.35); border-radius: 100px; color: #f3ffc9; font-size: 12px; font-style: normal; line-height: 1.5; white-space: nowrap; }
+  .check-title em { display: inline-block; padding: 1px 8px; border: 1px solid rgba(243, 255, 201, 0.35); border-radius: 100px; color: #f3ffc9; font-size: 12px; font-style: normal; line-height: 1.5; white-space: nowrap; }
   .check-how { flex-shrink: 0; min-height: 44px; margin-top: 4px; padding: 0 4px; border: 0; background: none; color: #bbc1a7; font: 500 14px/1 var(--font-sans); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   .check-how:hover, .check-how[aria-expanded="true"] { color: #f3ffc9; }
   .check-how:focus-visible, .check-prompt button:focus-visible, .check-locked a:focus-visible { outline: 2px solid #f3ffc9; outline-offset: 2px; border-radius: 4px; }
-  .check-more { padding: 0 0 18px 40px; }
+  .check-more { display: none; padding: 0 0 18px 40px; }
+  .check.is-shown .check-more { display: block; }
   .check-more p { margin: 0 0 12px; color: #bbc1a7; font-size: 15px; line-height: 1.6; }
   .check-more .lp-small { font-size: 14px; color: #a0a595; }
   .check-more .check-locked { margin: 0; }
@@ -236,7 +237,7 @@ const open = groups[0].id;
     #groups .check-row input:not(:checked) + .check-box svg { display: none; }
     #groups .check-title { font-size: 12px; font-weight: 600; }
     #groups .check-title em { border: 0; padding: 0; margin-left: 6px; font-size: 11px; font-weight: 400; }
-    #groups .check-more, #groups .check-more[hidden] { display: block !important; padding: 0 0 6px 24px; }
+    #groups .check .check-more { display: block; padding: 0 0 6px 24px; }
     #groups .check-more p { margin: 0 0 2px; font-size: 11px; line-height: 1.45; }
   }
 </style>
@@ -280,7 +281,7 @@ const open = groups[0].id;
   }
   function openCheck(item: HTMLElement, on: boolean) {
     item.querySelector(".check-how")!.setAttribute("aria-expanded", String(on));
-    item.querySelector<HTMLElement>(".check-more")!.hidden = !on;
+    item.classList.toggle("is-shown", on);
   }
 
   function render() {
