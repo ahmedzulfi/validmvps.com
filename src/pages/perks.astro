@@ -1,0 +1,214 @@
+---
+/**
+ * /perks/ : the offer for founders in accelerators and perk programs
+ * (magnet "founder-perk"). Links from a program can carry ?program=Name.
+ * It is pitched as a launch plan and shows no price for the plan itself.
+ */
+import LeadShell from "../components/lead/LeadShell.astro";
+import Sent from "../components/lead/Sent.astro";
+import Pause from "../components/lead/Pause.astro";
+import Proof from "../components/lead/Proof.astro";
+
+const examples = {
+  app: {
+    name: "I have an app",
+    title: "Class booking app, built in Lovable",
+    head: "Launch plan",
+    parts: [
+      { name: "Keep", rows: ["The booking screens. They're clear, and testers finish a booking in under a minute.", "The Supabase database. It can carry you well past launch."] },
+      { name: "Change first", rows: ["Password reset sends people to a blank page. Half a day.", "A cancelled class still takes the payment. One day.", "Nobody is told when a payment fails. Half a day."] },
+      { name: "Leave for later", rows: ["The native phone app. The website works well on phones."] },
+    ],
+    foot: "Ready for paying customers after about two days of work.",
+  },
+  idea: {
+    name: "I only have an idea",
+    title: "Assistant that answers supplier emails",
+    head: "Build plan",
+    parts: [
+      { name: "Build first", rows: ["One inbox, one kind of email, and a draft a person approves before it goes out."] },
+      { name: "Stack", rows: ["Next.js and Supabase, with one AI model behind a spending limit."] },
+      { name: "Leave for later", rows: ["Sending without approval, and more than one inbox."] },
+    ],
+    foot: "A rough cost and a week-by-week order come with it.",
+  },
+} as const;
+const faqs = [
+  { q: "Who can claim it?", a: "Any founder in an accelerator, startup program or founder community. Tell us which one in the form. It's one plan per company, and up to ten a month for each program." },
+  { q: "What do I need to send?", a: "A link to your app, or a few lines about your idea. We only need the code if you want a deeper look, and we can sign an NDA first." },
+  { q: "Will you try to sell me something?", a: "The plan has no price in it for our work, and you can give it to any developer. At the end there's one line that says you can reply if you want us to do it. We follow up once at most." },
+  { q: "Is there a call?", a: "Only if you want one. The plan comes by email and stands on its own." },
+  { q: "I run a founder program. How do I offer this?", a: "Copy the listing text on this page and link to it. There's nothing to sign and nothing to pay. If you need a form filled in or a custom link, email us." },
+];
+const listing = "Free launch plan for your app. Send your app link and in 48 hours you get a plain-English plan from the engineers at ValidMVPs: what to keep, what to change and what it takes to be ready for paying customers. Only have an idea? You get a build plan instead. Claim it at https://www.validmvps.studio/perks/";
+---
+
+<LeadShell
+  title="Founder Program Perk: Free Launch Plan for Your App | ValidMVPs"
+  description="In an accelerator or founder program? Send your app link and get a plain-English launch plan in 48 hours: what to keep, what to change, and what it takes to be ready for paying customers."
+  next="checklist"
+  hero={{
+    title: "A free launch plan for founders in programs",
+    description: "Send your app link. In 48 hours you get a plain plan from our engineers: what to keep, what to change, and what it takes to be ready for paying customers.",
+    ctaText: "Claim my plan",
+    ctaHref: "#claim",
+  }}
+  faqs={faqs}
+  faqTitle="Questions about the perk"
+  faqIntro="Who it's for, what we need from you, and what happens after."
+  schema={{ "@type": "Service", name: "Free launch plan for founder programs", serviceType: "Product and code review", url: "https://www.validmvps.studio/perks/", provider: { "@type": "Organization", name: "ValidMVPs", url: "https://www.validmvps.studio/" }, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } }}
+>
+  <section class="site-section bg-black" id="claim">
+    <div class="site-container">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <h2 class="lp-heading">Claim your plan</h2>
+        <p class="lp-lead">Pick where you are today and see what a plan looks like.</p>
+      </div>
+
+      <div class="lp-grid">
+        <form id="perk-form" class="lp-ask" data-lead-form data-magnet="founder-perk" novalidate>
+          <div class="lp-trap" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off" /></label></div>
+
+          <div class="lp-questions">
+            <fieldset class="lp-card">
+              <legend class="sr-only">What do you have today?</legend>
+              <div class="lp-card__head" aria-hidden="true"><img src="/images/framer/source/svc-1.svg" alt="" /><b>What do you have today?</b></div>
+              <div class="lp-card__body lp-pick">
+                {Object.entries(examples).map(([id, e]) => (
+                  <label><input type="radio" name="have" value={id} checked={id === "app"} /><span>{e.name}</span></label>
+                ))}
+              </div>
+            </fieldset>
+            <a class="lp-peek" href="#example"><b data-peek>Launch plan</b><span>See an example</span></a>
+          </div>
+
+          <div class="lp-card lp-send" id="send">
+            <div class="lp-card__head"><img src="/images/framer/source/svc-2.svg" alt="" /><b>Where should we send it?<i>One plan per company</i></b></div>
+            <div class="lp-card__body lp-form">
+              <label class="lp-field full"><span>Which program are you in?</span><input name="program" type="text" required maxlength="80" placeholder="The accelerator or community that sent you" /></label>
+              <label class="lp-field full" data-link-field><span>Link to your app</span><input name="link" type="text" inputmode="url" autocomplete="url" required maxlength="500" placeholder="yourapp.com" /></label>
+              <label class="lp-field full"><span data-need-label>What should be ready first? <i>(optional)</i></span>
+                <textarea name="need" maxlength="4000" placeholder="We want to charge our first ten customers in February"></textarea></label>
+              <label class="lp-field"><span>Your name</span><input name="name" type="text" autocomplete="name" maxlength="120" /></label>
+              <label class="lp-field"><span>Email</span><input name="email" type="email" required autocomplete="email" maxlength="254" /></label>
+              <label class="lp-field full"><span>Company <i>(optional)</i></span><input name="company" type="text" autocomplete="organization" maxlength="160" /></label>
+              <div class="full lp-submit">
+                <button type="submit" class="btn-solid">Claim my plan</button>
+                <p class="lp-error" id="perk-error" data-form-error role="alert"></p>
+                <Pause hours={48} what="your plan" />
+                <p class="lp-small">We use this to write your plan and reply to you, nothing else. See the <a href="/privacy/">privacy policy</a>.</p>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <Sent id="perk-sent" hours={48} what="Your plan">
+          <p>An engineer reads what you sent and writes the plan for your product. If something isn't clear, we'll ask you one question by email first.</p>
+        </Sent>
+
+        <aside class="lp-side" id="example" aria-label="Example plan">
+          <div class="lp-frame">
+            <img class="lp-organic" src="/images/framer/source/preview-organic.jpg" alt="" />
+            {Object.entries(examples).map(([id, e]) => (
+              <div class="lp-ui" data-example={id} hidden={id !== "app"}>
+                <div class="lp-bar">
+                  <svg viewBox="0 0 18 14" width="18" height="14" aria-hidden="true"><path d="M0 1.5h18M0 7h18M0 12.5h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+                  <span>{e.head}</span>
+                </div>
+                <p class="lp-crumb">Plans &gt; Example</p>
+                <h3 class="lp-ui-title perk-title"><span>{e.title}</span><span class="lp-status">Made-up example</span></h3>
+                {e.parts.map((part) => (
+                  <div class="perk-part"><h4>{part.name}</h4><ul>{part.rows.map((row) => <li>{row}</li>)}</ul></div>
+                ))}
+                <p class="lp-why perk-foot">{e.foot}</p>
+              </div>
+            ))}
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="site-section bg-black" id="programs">
+    <div class="site-container">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <h2 class="lp-heading">Run a founder program?</h2>
+        <p class="lp-lead">Offer this to your founders. It costs you nothing, and we follow up with each founder once at most.</p>
+      </div>
+      <div class="lp-card perk-listing">
+        <h3>Listing text</h3>
+        <p data-listing>{listing}</p>
+        <p class="perk-tools"><button type="button" class="btn-ghost" data-copy>Copy the text</button><a class="btn-ghost" href="mailto:ahmedzulfiqar.dev@gmail.com?subject=Founder%20program%20perk">Email us</a><span data-said role="status"></span></p>
+      </div>
+    </div>
+  </section>
+
+  <Proof
+    title="From the team behind these products"
+    intro="We take apps from prototype to real users. These are three of them."
+    items={[
+      { slug: "gotenderly", line: "A tender marketplace in Arabic and English, taken from prototype to working app." },
+      { slug: "pfp-avatars", line: "An AI avatar maker with accounts, saved images and background removal." },
+      { slug: "linked", line: "Our own product. It turns a LinkedIn export into a portfolio site." },
+    ]}
+  />
+</LeadShell>
+
+<style is:global>
+  #claim { scroll-margin-top: 20px; }
+  .lp .perk-title { flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; }
+  .perk-part { padding: 14px 0; border-top: 1px solid rgba(22, 26, 24, 0.1); }
+  .perk-part h4 { margin: 0 0 6px; color: #161a18; font-size: 14px; font-weight: 600; }
+  .perk-part ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .perk-part li { color: #434a3d; font-size: 14px; line-height: 1.5; }
+  .lp .perk-foot { margin: 0; padding: 14px 0 6px; border-top: 1px solid rgba(22, 26, 24, 0.1); color: #161a18; font-weight: 500; }
+  .lp .perk-listing h3 { margin: 0 0 10px; color: #f3ffc9; font-size: 20px; font-weight: 500; line-height: 1.3; letter-spacing: -0.02em; }
+  .perk-listing p { margin: 0 0 18px; max-width: 46em; color: #e0e3e0; font-size: 16px; line-height: 1.6; }
+  .perk-listing .perk-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; color: #a0a595; font-size: 14px; }
+</style>
+
+<script>
+  import { setupLeadForm, showSent } from "../lib/lead-form";
+
+  const form = document.querySelector<HTMLFormElement>("#perk-form")!;
+  const field = <T extends HTMLElement>(name: string) => form.querySelector<T>(`[name=${name}]`)!;
+  const panel = document.querySelector<HTMLElement>("#example")!;
+
+  // A program can link here as /perks/?program=Name, so its founders don't type it.
+  const program = new URLSearchParams(location.search).get("program")?.trim().slice(0, 80);
+  if (program) field<HTMLInputElement>("program").value = program;
+
+  function render() {
+    const idea = new FormData(form).get("have") === "idea";
+    panel.querySelectorAll<HTMLElement>("[data-example]").forEach((el) => (el.hidden = (el.dataset.example === "idea") !== idea));
+    form.querySelector<HTMLElement>("[data-link-field]")!.hidden = idea;
+    const link = field<HTMLInputElement>("link"), need = field<HTMLTextAreaElement>("need");
+    link.required = !idea;
+    if (idea) link.value = "";
+    need.required = idea;
+    need.placeholder = idea ? "An assistant that reads supplier emails and drafts the reply" : "We want to charge our first ten customers in February";
+    const label = form.querySelector<HTMLElement>("[data-need-label]")!;
+    label.textContent = idea ? "What do you want to build?" : "What should be ready first? ";
+    if (!idea) label.append(Object.assign(document.createElement("i"), { textContent: "(optional)" }));
+    document.querySelector("[data-peek]")!.textContent = idea ? "Build plan" : "Launch plan";
+  }
+  form.addEventListener("change", (event) => {
+    if ((event.target as HTMLInputElement).name === "have") render();
+  });
+  render();
+
+  document.querySelector(".lp-peek")!.addEventListener("click", (event) => {
+    event.preventDefault();
+    panel.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  });
+  const said = document.querySelector<HTMLElement>("#programs [data-said]")!;
+  document.querySelector("#programs [data-copy]")!.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(document.querySelector("[data-listing]")!.textContent!);
+      said.textContent = "Copied.";
+    } catch {
+      said.textContent = "Your browser blocked copying. Select the text instead.";
+    }
+  });
+  setupLeadForm(form, () => showSent(form, document.querySelector<HTMLElement>("#perk-sent")!));
+</script>
