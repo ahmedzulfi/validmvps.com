@@ -18,7 +18,7 @@ interface Props {
   robots?: string;
 }
 const { title, description, page, faqs = [], schema, robots } = Astro.props;
-const others = Object.entries(leadPages).filter(([key]) => key !== page).map(([, value]) => value);
+const others = Object.entries(leadPages).filter(([key, value]) => key !== page && value.live).map(([, value]) => value);
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -50,7 +50,7 @@ const fonts = "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..10
       </section>
     )}
 
-    <section class="lp-sec" style="padding-top:0">
+    {others.length > 0 && <section class="lp-sec" style="padding-top:0">
       <div class="lp-wrap">
         <h2 class="big">Not quite you?</h2>
         <div class="lp-other">
@@ -59,7 +59,7 @@ const fonts = "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..10
           ))}
         </div>
       </div>
-    </section>
+    </section>}
 
     <section class="lp-last">
       <div class="lp-wrap">
