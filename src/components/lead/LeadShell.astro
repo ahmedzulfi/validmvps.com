@@ -13,8 +13,8 @@ interface Props {
   title: string;
   description: string;
   hero: { title: string; description: string; ctaText: string; ctaHref: string };
-  /** Key in leadPages, so the page doesn't list itself. */
-  page?: string;
+  /** Key in leadPages of the free page to offer next. */
+  next?: string;
   faqs: { q: string; a: string }[];
   faqTitle: string;
   faqIntro: string;
@@ -22,10 +22,10 @@ interface Props {
   schema?: Record<string, unknown>;
   robots?: string;
 }
-const { title, description, hero, page, faqs, faqTitle, faqIntro, schema, robots } = Astro.props;
-const others = Object.entries(leadPages).filter(([key, value]) => key !== page && value.live).map(([, value]) => value);
+const { title, description, hero, next = "audit", faqs, faqTitle, faqIntro, schema, robots } = Astro.props;
+const other = leadPages[next];
 const rows = [
-  ...others.map((o) => ({ href: o.path, title: o.when, text: `${o.name}, free` })),
+  ...(other.live ? [{ href: other.path, title: other.when, text: `${other.name}, free` }] : []),
   { href: "/pricing/", title: "What does a build cost?", text: "See fixed prices" },
 ];
 const faqSchema = {
