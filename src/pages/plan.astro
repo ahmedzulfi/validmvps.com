@@ -207,7 +207,7 @@ const faqs = [
   @media print {
     /* Only the draft, and nothing left behind that would add blank pages */
     body :not(:has(.lp-ui), .lp-ui, .lp-ui *) { display: none !important; }
-    body :has(.lp-ui) { display: block !important; position: static !important; margin: 0 !important; padding: 0 !important; min-height: 0 !important; transform: none !important; background: #fff !important; }
+    body :has(.lp-ui) { display: block !important; position: static !important; margin: 0 !important; padding: 0 !important; min-height: 0 !important; overflow: visible !important; border-radius: 0 !important; transform: none !important; background: #fff !important; }
     .lp .plan-tabs, .lp .lp-tools, .lp .lp-organic { display: none !important; }
     html, body { background: #fff !important; }
     .lp .lp-ui { position: static !important; padding: 0 !important; background: #fff !important; box-shadow: none !important; border-radius: 0 !important; }
