@@ -27,7 +27,7 @@ export type Read = {
 
 export const offers = {
   audit: { name: "Production Audit", price: "$499", text: "We check the whole app and give you a ranked list of what to fix." },
-  export: { name: "Export and harden", price: "From $1,499", text: "We move the code to your GitHub, tighten it up and deploy it on your own hosting." },
+  move: { name: "Export and harden", price: "From $1,499", text: "We move the code to your GitHub, tighten it up and deploy it on your own hosting." },
   launch: { name: "Production launch", price: "$3,999", text: "We build the version you can sell: one core workflow, login, payments and a clean interface." },
 };
 
@@ -52,7 +52,7 @@ export function firstRead({ code, users, broke }: { code: Code; users: Users; br
   if (code === "unsure") reasons.push("Find out who holds the code. It changes the price more than anything else here.");
   if (reasons.length === 1) reasons.push(used ? "With people on it, know what would fail first before it does." : "Before you invite people in, check the parts you can't see from the screen.");
 
-  const next = lean === "Rebuild it" ? offers.launch : lean === "Fix it" && code === "builder" ? offers.export : offers.audit;
+  const next = lean === "Rebuild it" ? offers.launch : lean === "Fix it" && code === "builder" ? offers.move : offers.audit;
 
   const checks = ["Your live app, as a new user would see it"];
   if (code === "github") checks.push("The code, and how tangled it is");
