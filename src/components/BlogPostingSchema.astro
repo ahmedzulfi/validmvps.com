@@ -1,0 +1,31 @@
+---
+// BlogPosting JSON-LD for hand-written blog pages that don't build their own.
+interface Props {
+  slug: string;
+  title: string;
+  description: string;
+  image: string;
+  datePublished: string;
+  dateModified?: string;
+}
+const { slug, title, description, image, datePublished, dateModified = datePublished } = Astro.props;
+const site = "https://www.validmvps.studio";
+const schema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: title,
+  description,
+  image: new URL(image, site).href,
+  mainEntityOfPage: `${site}/blog/${slug}/`,
+  author: {
+    "@type": "Person",
+    "@id": `${site}/about-founder/#person`,
+    name: "Ahmed Zulfiqar",
+    url: `${site}/author/ahmed-zulfiqar/`,
+  },
+  publisher: { "@id": `${site}/#organization` },
+  datePublished,
+  dateModified,
+});
+---
+<script type="application/ld+json" set:html={schema} />
