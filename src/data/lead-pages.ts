@@ -40,6 +40,7 @@ export const leadPages: Record<string, LeadPage> = {
     when: "I want to know where I stand, fast",
     get: "A score out of 100 and the three things most likely to break first",
     takes: "2 minutes",
+    live: true,
   },
   checklist: {
     path: "/checklist/",

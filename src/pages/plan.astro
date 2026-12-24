@@ -23,7 +23,6 @@ const faqs = [
 ---
 
 <LeadShell
-  page="plan"
   title="Free AI Build Plan: Stack, Timeline and Cost on One Page | ValidMVPs"
   description="Tell us the AI product you want to build. See a draft plan now: what to build first, the stack, week by week and the cost. An engineer sends the full one-page plan in 48 hours, free."
   hero={{
@@ -44,8 +43,8 @@ const faqs = [
         <p class="lp-lead">Pick your answers and the draft updates as you go. No email needed. Send it only if you want an engineer to finish it.</p>
       </div>
 
-      <div class="plan-grid">
-        <form id="plan-form" class="plan-ask" data-lead-form data-magnet="ai-build-plan" novalidate>
+      <div class="lp-grid">
+        <form id="plan-form" class="lp-ask" data-lead-form data-magnet="ai-build-plan" novalidate>
           <div class="lp-trap" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off" /></label></div>
 
           <div class="plan-questions">
@@ -77,7 +76,7 @@ const faqs = [
             </div>
           </fieldset>
 
-            <a class="plan-peek" href="#draft"><b data-peek>{draft.cost}</b><span>See your draft</span></a>
+            <a class="lp-peek" href="#draft"><b data-peek>{draft.cost}</b><span>See your draft</span></a>
           </div>
 
           <div class="lp-card plan-send" id="send">
@@ -98,7 +97,7 @@ const faqs = [
               <label class="lp-field"><span>Budget for version one</span>
                 <select name="budget"><option value="not-sure">Not sure yet</option><option value="under-5k">Under $5,000</option><option value="5k-10k">$5,000 to $10,000</option><option value="10k-25k">$10,000 to $25,000</option></select></label>
               <label class="lp-field"><span>Date you need it by <i>(optional)</i></span><input name="deadline" type="text" maxlength="80" placeholder="Demo day, 12 March" /></label>
-              <div class="full plan-submit">
+              <div class="full lp-submit">
                 <button type="submit" class="btn-solid">Send me the full plan</button>
                 <p class="lp-error" id="plan-error" data-form-error role="alert"></p>
                 <Pause hours={48} what="your plan" />
@@ -112,25 +111,25 @@ const faqs = [
           <p>An engineer reads what you sent and finishes the draft for your product. If something isn't clear, we'll ask you one question by email first.</p>
         </Sent>
 
-        <aside class="plan-side" id="draft" aria-label="Your draft plan">
-          <div class="plan-frame">
-            <img class="plan-organic" src="/images/framer/source/preview-organic.jpg" alt="" />
-            <div class="plan-ui">
-              <div class="plan-bar">
+        <aside class="lp-side" id="draft" aria-label="Your draft plan">
+          <div class="lp-frame">
+            <img class="lp-organic" src="/images/framer/source/preview-organic.jpg" alt="" />
+            <div class="lp-ui">
+              <div class="lp-bar">
                 <svg viewBox="0 0 18 14" width="18" height="14" aria-hidden="true"><path d="M0 1.5h18M0 7h18M0 12.5h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
                 <span>Build plan</span>
               </div>
-              <p class="plan-crumb">Plans &gt; Your draft</p>
-              <h3 class="plan-title">
+              <p class="lp-crumb">Plans &gt; Your draft</p>
+              <h3 class="lp-ui-title">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9" /><ellipse cx="12" cy="12" rx="4" ry="9" /><path d="M3 12h18" /></svg>
                 <span data-title>{shapes.agent}</span>
               </h3>
-              <dl class="plan-dl">
-                <div><dt>Status</dt><dd><span class="plan-status">Draft</span></dd></div>
-                <div><dt>Time</dt><dd class="plan-time"><span data-length>{draft.weeks.length} weeks</span><span class="plan-track"><span data-fill style="width:50%"></span></span></dd></div>
+              <dl class="lp-dl">
+                <div><dt>Status</dt><dd><span class="lp-status">Draft</span></dd></div>
+                <div><dt>Time</dt><dd class="lp-time"><span data-length>{draft.weeks.length} weeks</span><span class="lp-track"><span data-fill style="width:50%"></span></span></dd></div>
                 <div><dt>Cost</dt><dd><b data-cost>{draft.cost}</b></dd></div>
               </dl>
-              <p class="plan-why" data-cost-why>{draft.costWhy}</p>
+              <p class="lp-why" data-cost-why>{draft.costWhy}</p>
 
               <div class="plan-tabs" role="tablist" aria-label="Parts of the plan">
                 {tabs.map(([id, name], i) => (
@@ -153,7 +152,7 @@ const faqs = [
                 <h4>Watch out for</h4><ul data-risks>{draft.risks.map((x) => <li><span>{x}</span></li>)}</ul>
               </div>
 
-              <p class="plan-tools"><button type="button" data-print>Save as PDF</button><button type="button" data-copy>Copy as text</button><span data-said role="status"></span></p>
+              <p class="lp-tools"><button type="button" data-print>Save as PDF</button><button type="button" data-copy>Copy as text</button><span data-said role="status"></span></p>
             </div>
           </div>
         </aside>
@@ -174,36 +173,13 @@ const faqs = [
 
 <style>
   #plan { scroll-margin-top: 20px; }
-  /* The form's two halves sit in this grid, so on a phone the draft can come between them. */
-  .plan-grid { display: grid; gap: 12px 32px; }
-  .plan-ask { display: contents; }
   .plan-questions { display: grid; gap: 12px; align-content: start; min-width: 0; }
   .plan-send { order: 2; }
-  .plan-submit { display: grid; gap: 14px; justify-items: start; margin-top: 6px; }
 
-  /* The project panel from the homepage services section */
-  .plan-side { order: 1; min-width: 0; scroll-margin-top: 84px; }
-  .plan-frame { position: relative; padding: 14px; border-radius: 28px; overflow: hidden; }
-  .plan-organic { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .plan-ui { position: relative; padding: 20px 18px 16px; background: #f4faea; color: #161a18; border-radius: 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); }
-  .plan-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; font-size: 15px; font-weight: 600; letter-spacing: -0.02em; }
-  .plan-crumb { margin: 0 0 10px; font-size: 13px; color: #555c4e; }
-  .plan-title { margin: 0 0 18px; display: flex; gap: 8px; color: #161a18; font-size: 19px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.3; }
-  .plan-title svg { width: 20px; height: 20px; flex-shrink: 0; margin-top: 2px; }
-  .plan-dl { display: grid; gap: 12px; margin: 0; }
-  .plan-dl > div { display: grid; grid-template-columns: 80px 1fr; align-items: center; gap: 12px; font-size: 13.5px; }
-  .plan-dl dt { color: #5d6555; }
-  .plan-dl dd { margin: 0; }
-  .plan-dl b { font-size: 19px; font-weight: 600; letter-spacing: -0.02em; }
-  .plan-status { display: inline-block; padding: 3px 10px; border-radius: 100px; background: #d8ecbf; color: #1f3014; font-size: 12px; font-weight: 500; }
-  .plan-time { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
-  .plan-track { flex: 1; height: 6px; border-radius: 100px; overflow: hidden; background: rgba(22, 26, 24, 0.12); }
-  .plan-track span { display: block; height: 100%; border-radius: 100px; background: #161a18; transition: width 360ms cubic-bezier(0.16, 1, 0.3, 1); }
-  .plan-why { margin: 12px 0 0; color: #555c4e; font-size: 13.5px; line-height: 1.55; }
   .plan-tabs { display: flex; gap: 4px; margin: 18px 0 4px; padding: 4px; border-radius: 100px; background: rgba(22, 26, 24, 0.07); overflow-x: auto; scrollbar-width: none; }
   .plan-tabs button { flex: 1 0 auto; min-height: 38px; padding: 0 13px; border: 0; border-radius: 100px; background: transparent; color: #434a3d; font: 500 13px/1 var(--font-sans); cursor: pointer; }
   .plan-tabs button[aria-selected="true"] { background: #161a18; color: #f3ffc9; }
-  .plan-tabs button:focus-visible, .plan-tools button:focus-visible { outline: 2px solid #161a18; outline-offset: 2px; }
+  .plan-tabs button:focus-visible { outline: 2px solid #161a18; outline-offset: 2px; }
   .plan-pane.is-off { display: none; }
   .plan-pane h4 { display: none; }
   .plan-pane ul, .plan-pane ol { margin: 0; padding: 0; list-style: none; }
@@ -216,37 +192,24 @@ const faqs = [
   .plan-pane .rows :global(b) { font-weight: 600; }
   .plan-pane :global(.new) { animation: plan-new 1.1s ease-out; }
   @keyframes plan-new { from { background: #d8ecbf; } to { background: transparent; } }
-  .plan-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin: 6px 0 0; padding-top: 6px; border-top: 1px solid rgba(22, 26, 24, 0.1); font-size: 13px; color: #555c4e; }
-  .plan-tools button { min-height: 40px; padding: 0; border: 0; background: none; color: #161a18; font: 500 13px/1 var(--font-sans); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-  .plan-peek { display: none; }
 
   @media (min-width: 640px) {
-    .plan-frame { padding: 24px; }
-    .plan-ui { padding: 22px 22px 14px; }
     .plan-pane .rows :global(li) { grid-template-columns: 9em 1fr; gap: 16px; }
   }
   @media (min-width: 1024px) {
-    .plan-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.13fr); align-items: start; }
     .plan-questions, .plan-send { grid-column: 1; }
-    .plan-side { grid-column: 2; grid-row: 1 / span 3; align-self: start; position: sticky; top: 84px; }
     .plan-pane { min-height: 184px; }
   }
-  @media (max-width: 1023px) {
-    /* The panel sits under the questions here, so a bar keeps the price in view while you pick. */
-    .plan-peek { display: flex; justify-content: space-between; align-items: center; gap: 16px; position: sticky; bottom: 12px; z-index: 5; margin-bottom: 12px; min-height: 56px; padding: 0 22px; border: 1px solid rgba(187, 193, 167, 0.3); border-radius: 100px; background: #2f3126; text-decoration: none; }
-    .plan-peek b { color: #f3ffc9; font-size: 16px; font-weight: 500; }
-    .plan-peek span { color: #e0e3e0; font-size: 14px; }
-  }
-  @media (prefers-reduced-motion: reduce) { .plan-pane :global(.new) { animation: none; } .plan-track span { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .plan-pane :global(.new) { animation: none; } }
 </style>
 
 <style is:global>
   @media print {
     body * { visibility: hidden; }
-    .lp #draft .plan-ui, .lp #draft .plan-ui * { visibility: visible; }
-    .lp .plan-tabs, .lp .plan-tools, .lp .plan-organic { display: none !important; }
+    .lp #draft .lp-ui, .lp #draft .lp-ui * { visibility: visible; }
+    .lp .plan-tabs, .lp .lp-tools, .lp .lp-organic { display: none !important; }
     html, body { background: #fff !important; }
-    .lp .plan-ui { position: fixed !important; inset: 0; padding: 0 !important; background: #fff !important; box-shadow: none !important; border-radius: 0 !important; }
+    .lp .lp-ui { position: fixed !important; inset: 0; padding: 0 !important; background: #fff !important; box-shadow: none !important; border-radius: 0 !important; }
     .lp .plan-pane { display: block !important; min-height: 0 !important; margin-top: 12px; }
     .lp .plan-pane h4 { display: block !important; margin: 0; color: #161a18; font-size: 13px; font-weight: 600; }
     .lp .plan-pane li { padding: 4px 0 !important; font-size: 11.5px !important; }
@@ -340,7 +303,7 @@ const faqs = [
     }
   });
 
-  const peek = document.querySelector<HTMLElement>(".plan-peek")!;
+  const peek = document.querySelector<HTMLElement>(".lp-peek")!;
   peek.addEventListener("click", (event) => {
     event.preventDefault();
     sheet.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
