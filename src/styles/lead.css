@@ -1,153 +1,73 @@
 /*
- * Skin for the free pages (/plan/, /score/, ...).
- * It re-points the site's own colour variables inside .lp, so shared rules in
- * global.css (inputs, headings) turn light without being fought one by one.
- * When the new homepage lands, change the block of variables below and nothing else.
+ * Shared pieces for the free pages (/plan/, ...), in the same look as the rest
+ * of the site: black page, #161a18 cards, lime headings, bevel buttons.
+ * Values match Services.astro, ProjectBrief.astro and HomepagePricing.astro.
  */
-.lp {
-  --black: #fafaf7;
-  --paper: #fafaf7;
-  --surface: #ffffff;
-  --ink: #0d0d0e;
-  --muted: #55554f;
-  --line: #0d0d0e;
-  --hair: #d9d8d0;
-  --lime: #127a3e;
-  --field: #0f5c3c;
-  --pop: #c6f04a;
-  --bad: #b3261e;
-  --font-sans: "Hanken Grotesk", "Inter", -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Archivo", "Inter", -apple-system, "Segoe UI", sans-serif;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-sans);
-  font-size: 18px;
-  line-height: 1.5;
-  overflow-x: clip;
-}
-.lp *, .lp *::before, .lp *::after { box-sizing: border-box; }
 .lp [hidden] { display: none !important; }
-.lp p, .lp ul, .lp ol, .lp h1, .lp h2, .lp h3, .lp fieldset, .lp legend, .lp figure { margin: 0; padding: 0; border: 0; }
-.lp ul, .lp ol { list-style: none; }
-.lp a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
-.lp :focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
-.lp img { border-radius: 0; display: block; max-width: 100%; }
+.lp .hero .hero-frame { min-height: min(660px, calc(100svh - 86px)); }
 
-/* The current header floats light text over the page, so give it a dark bar here. */
-body:has(.lp) > .lp-top header, .lp-top header { background: #000; }
-/* The logo's letters are black, so it needs a light plate on the dark bar. */
-.lp-top a:has(> img[src="/images/logo-nav.webp"]) { background: #fafaf7; padding: 0 8px 0 0; }
-
-.lp-wrap { width: 100%; max-width: 1400px; margin: 0 auto; padding: 0 20px; }
-@media (min-width: 768px) { .lp-wrap { padding: 0 40px; } }
-
-.lp .big {
-  font-family: var(--font-display);
-  font-variation-settings: "wdth" 62, "wght" 900;
-  font-stretch: 62%;
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: -0.005em;
-  line-height: 0.9;
-  text-wrap: balance;
+.lp-heading {
+  margin: 0;
+  max-width: 18em;
+  color: #f3ffc9;
+  font-size: clamp(28px, 3.6vw, 48px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
 }
-.lp h2 { font-size: clamp(34px, 4.4vw, 64px); }
-.lp h3 { font-family: var(--font-sans); font-size: 20px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; }
+.lp-lead { margin: 0; max-width: 420px; color: #bbc1a7; font-size: 16px; line-height: 1.6; }
 
-/* Hero: a green field with the promise on it */
-.lp-hero { background: var(--field); color: #fff; padding: 118px 0 56px; }
-.lp .lp-hero h1 { color: var(--pop); font-size: clamp(50px, 9vw, 148px); line-height: 0.86; max-width: 11ch; }
-.lp-hero h1.wide { max-width: 16ch; }
-.lp-hero .say { margin-top: 26px; max-width: 34em; font-size: clamp(19px, 1.7vw, 24px); line-height: 1.4; }
-@media (min-width: 900px) { .lp-hero { padding: 150px 0 72px; } }
-
-.lp-sec { padding: 72px 0; }
-@media (min-width: 900px) { .lp-sec { padding: 120px 0; } }
-.lp-sec > .lp-wrap > h2 + p { margin-top: 18px; max-width: 38em; color: var(--muted); font-size: 20px; }
-
-.lp-btn {
-  display: inline-flex; align-items: center; justify-content: center;
-  min-height: 56px; padding: 0 28px; border: 0; border-radius: 0; cursor: pointer;
-  background: var(--ink); color: #fff !important; font: 700 18px/1.2 var(--font-sans); text-decoration: none !important;
-  transition: background 0.15s, transform 0.15s;
+/* Cards: the open state of the homepage service cards */
+.lp-card {
+  margin: 0;
+  min-width: 0;
+  padding: 22px;
+  background: #161a18;
+  border: 1px solid rgba(187, 193, 167, 0.22);
+  border-radius: 20px;
 }
-.lp-btn:hover { background: var(--field); }
-.lp-btn:active { transform: translateY(2px); }
-.lp-btn:disabled { opacity: 0.6; cursor: progress; }
-.lp-btn.pop { background: var(--pop); color: var(--ink) !important; }
-.lp-btn.pop:hover { background: #fff; }
-.lp-btn.line { background: transparent; color: var(--ink) !important; box-shadow: inset 0 0 0 2px var(--ink); }
-.lp-btn.line:hover { background: var(--ink); color: #fff !important; }
-.lp-link { background: none; border: 0; padding: 0; min-height: 44px; font: 600 17px/1.3 var(--font-sans); color: var(--ink); text-decoration: underline; cursor: pointer; }
+.lp-card__head { display: flex; align-items: center; gap: 16px; width: 100%; padding: 0; margin: 0 0 18px; }
+.lp-card__head img { width: 24px; height: 24px; flex-shrink: 0; opacity: 0.9; border-radius: 0; }
+.lp-card__head b { color: #f3ffc9; font-size: 16px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.35; }
+.lp-card__head i { display: block; margin-top: 2px; color: #a0a595; font-size: 14px; font-style: normal; letter-spacing: 0; }
+@media (min-width: 640px) { .lp-card__body { padding-left: 40px; } }
 
-/* Choices: big tappable words, no pills */
+/* Choices */
 .lp-pick { display: flex; flex-wrap: wrap; gap: 8px; }
 .lp-pick label { position: relative; display: inline-flex; cursor: pointer; }
 .lp-pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.lp-pick span { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 16px; border: 1.5px solid var(--ink); font-weight: 600; line-height: 1.2; background: #fff; transition: background 0.12s, color 0.12s; }
-.lp-pick label:hover span { background: #eef3e4; }
-.lp-pick input:checked + span { background: var(--ink); color: var(--pop); }
-.lp-pick input:focus-visible + span { outline: 3px solid var(--lime); outline-offset: 2px; }
-
-/* Forms */
-.lp-form { display: grid; gap: 20px; }
-@media (min-width: 700px) { .lp-form { grid-template-columns: 1fr 1fr; } .lp-form .full { grid-column: 1 / -1; } }
-.lp-field { display: grid; gap: 6px; align-content: start; }
-.lp-field > span { font-weight: 700; font-size: 17px; }
-.lp-field > span i { font-style: normal; font-weight: 500; color: var(--muted); }
-.lp .lp-form input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
-.lp .lp-form select,
-.lp .lp-form textarea,
-.lp textarea.lp-area {
-  width: 100%; min-height: 54px; padding: 13px 14px; font-size: 18px; line-height: 1.35;
-  border: 1.5px solid var(--ink) !important; border-radius: 0 !important; background-color: #fff !important; color: var(--ink) !important;
+.lp-pick span {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px;
+  background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(187, 193, 167, 0.2); border-radius: 100px;
+  color: #e0e3e0; font-size: 14px; line-height: 1.2;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out);
 }
-.lp .lp-form textarea, .lp textarea.lp-area { min-height: 112px; resize: vertical; }
-.lp .lp-form input:focus, .lp .lp-form select:focus, .lp .lp-form textarea:focus, .lp textarea.lp-area:focus { outline: 3px solid var(--lime); outline-offset: 0; }
-.lp input::placeholder, .lp textarea::placeholder { color: #75746d !important; }
-.lp .lp-form [aria-invalid="true"] { border-color: var(--bad) !important; box-shadow: 0 0 0 1.5px var(--bad); }
-.lp-trap { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.lp-error { color: var(--bad); font-weight: 600; min-height: 1.5em; }
-.lp .lp-field > .lp-field-error { color: var(--bad); font-weight: 600; font-size: 16px; }
-.lp .lp-form [aria-invalid="true"]:focus { outline-color: var(--bad); }
-.lp-small { font-size: 16px; color: var(--muted); }
+.lp-pick label:hover span { border-color: rgba(187, 193, 167, 0.45); }
+.lp-pick input:checked + span { background: #2f3126; border-color: #f3ffc9; color: #f3ffc9; }
+.lp-pick input:focus-visible + span { outline: 2px solid #f3ffc9; outline-offset: 2px; }
+
+/* Fields, as on /contact/ */
+.lp-form { --surface: #0e100f; display: grid; gap: 16px; }
+@media (min-width: 640px) { .lp-form { grid-template-columns: 1fr 1fr; gap: 20px; } .lp-form .full { grid-column: 1 / -1; } }
+.lp-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.lp-field > span { color: #e0e3e0; font-size: 14px; }
+.lp-field > span i { color: #a0a595; font-style: normal; }
+.lp-field input, .lp-field select, .lp-field textarea { width: 100%; box-sizing: border-box; min-height: 48px; padding: 12px 14px; font-size: 16px; line-height: 1.4; }
+.lp-field textarea { min-height: 112px; resize: vertical; }
+.lp-field input:focus-visible, .lp-field select:focus-visible, .lp-field textarea:focus-visible { outline: 2px solid #f3ffc9; outline-offset: 2px; }
+.lp-field [aria-invalid="true"] { border-color: #ffb4a8 !important; }
+.lp-field [aria-invalid="true"]:focus-visible { outline-color: #ffb4a8; }
+.lp-field > .lp-field-error, .lp-error { margin: 0; color: #ffb4a8; font-size: 14px; }
+.lp-error:empty { display: none; }
+.lp-trap { position: absolute !important; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.lp-small { margin: 0; color: #a0a595; font-size: 14px; line-height: 1.6; }
+.lp-small b { color: #e0e3e0; font-weight: 500; }
+.lp-small a { color: #f3ffc9; text-decoration: underline; text-underline-offset: 3px; }
+.lp button[type="submit"]:disabled { opacity: 0.6; cursor: wait; }
 
 /* Thank-you step */
-.lp-sent { background: var(--pop); padding: 32px 24px; }
+.lp-sent { padding: 32px 28px; }
 .lp-sent:focus { outline: none; }
-.lp-sent h3 { font-size: clamp(26px, 3vw, 38px); line-height: 1.1; }
-.lp-sent p { margin-top: 14px; max-width: 34em; }
-.lp-sent .lp-btn { margin-top: 24px; }
-@media (min-width: 900px) { .lp-sent { padding: 48px; } }
-
-/* Questions people ask */
-.lp-faq details { border-top: 1.5px solid var(--ink); }
-.lp-faq details:last-child { border-bottom: 1.5px solid var(--ink); }
-.lp-faq summary { list-style: none; cursor: pointer; padding: 20px 44px 20px 0; font-size: 21px; font-weight: 700; line-height: 1.25; position: relative; }
-.lp-faq summary::-webkit-details-marker { display: none; }
-.lp-faq summary::after { content: "+"; position: absolute; right: 6px; top: 14px; font-size: 30px; font-weight: 500; line-height: 1; }
-.lp-faq details[open] summary::after { content: "\2013"; }
-.lp-faq details p { padding: 0 0 24px; max-width: 42em; color: var(--muted); }
-
-/* Work we can point at */
-.lp-proof { display: grid; gap: 28px; margin-top: 40px; }
-@media (min-width: 760px) { .lp-proof { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
-.lp-proof a { text-decoration: none; display: block; }
-.lp-proof img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; }
-.lp-proof b { display: block; margin-top: 14px; font-size: 20px; }
-.lp-proof a:hover b { text-decoration: underline; }
-.lp-proof span { color: var(--muted); font-size: 17px; }
-
-/* "Not this one?" list of the other free pages */
-.lp-other { border-top: 1.5px solid var(--ink); margin-top: 36px; }
-.lp-other a { display: grid; gap: 2px 32px; padding: 20px 0; border-bottom: 1.5px solid var(--ink); text-decoration: none; }
-.lp-other q { quotes: "\201C" "\201D"; font-size: clamp(22px, 2.2vw, 30px); font-weight: 700; line-height: 1.2; letter-spacing: -0.015em; }
-.lp-other span { color: var(--muted); }
-.lp-other em { font-style: normal; font-weight: 700; color: var(--lime); }
-.lp-other a:hover q { color: var(--lime); }
-@media (min-width: 900px) { .lp-other a { grid-template-columns: 1.1fr 1fr; align-items: baseline; padding: 24px 0; } }
-.lp-last { background: var(--field); color: #fff; padding: 72px 0; }
-.lp .lp-last h2 { color: var(--pop); }
-.lp-last p { margin: 18px 0 28px; max-width: 34em; font-size: 20px; }
-
-@media (prefers-reduced-motion: reduce) { .lp *, .lp *::before, .lp *::after { transition: none !important; animation: none !important; } }
+.lp-sent h3 { margin: 0 0 16px; color: #f3ffc9; font-size: clamp(24px, 2.4vw, 32px); font-weight: 500; line-height: 1.2; }
+.lp-sent p { margin: 0 0 14px; max-width: 34em; color: #bbc1a7; font-size: 16px; line-height: 1.6; }
+.lp-sent .btn-solid { margin-top: 10px; }

@@ -1,20 +1,22 @@
 ---
-/** Named projects with their own case study page, instead of a count nobody can check. */
+/** Named projects with their own case study page, on the same cards as /work/. */
+import WorkCard from "../WorkCard.astro";
 import { getCaseStudy } from "../../data/work";
-interface Props { items: { slug: string; line: string }[]; title?: string; }
-const { items, title = "Built by this team" } = Astro.props;
-const work = items.map((i) => ({ ...i, study: getCaseStudy(i.slug)! }));
+interface Props { items: { slug: string; line: string }[]; title: string; intro: string; }
+const { items, title, intro } = Astro.props;
+const work = items.map(({ slug, line }) => {
+  const { result, metrics, status, year, headline, ...study } = getCaseStudy(slug)!;
+  return { ...study, year: "", headline: study.title, summary: line };
+});
 ---
-<section class="lp-sec" style="padding-top:0">
-  <div class="lp-wrap">
-    <h2 class="big">{title}</h2>
-    <div class="lp-proof">
-      {work.map(({ slug, line, study }) => (
-        <a href={`/work/${slug}/`}>
-          <img src={study.images[0].src} alt={study.images[0].alt} width="800" height="500" loading="lazy" decoding="async" />
-          <b>{study.title}</b><span>{line}</span>
-        </a>
-      ))}
+<section class="site-section bg-black">
+  <div class="site-container">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <h2 class="lp-heading">{title}</h2>
+      <p class="lp-lead">{intro}</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      {work.map((study) => <WorkCard study={study} variant="grid" />)}
     </div>
   </div>
 </section>
