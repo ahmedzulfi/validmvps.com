@@ -40,14 +40,15 @@ const faqs = [
   <section class="site-section bg-black" id="plan">
     <div class="site-container">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-        <h2 class="lp-heading">Pick your answers and watch the plan take shape</h2>
-        <p class="lp-lead">No email needed for the draft. Send it only if you want an engineer to finish it.</p>
+        <h2 class="lp-heading">Watch your plan take shape</h2>
+        <p class="lp-lead">Pick your answers and the draft updates as you go. No email needed. Send it only if you want an engineer to finish it.</p>
       </div>
 
       <div class="plan-grid">
         <form id="plan-form" class="plan-ask" data-lead-form data-magnet="ai-build-plan" novalidate>
           <div class="lp-trap" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off" /></label></div>
 
+          <div class="plan-questions">
           <fieldset class="lp-card">
             <legend class="sr-only">What kind of product is it?</legend>
             <div class="lp-card__head" aria-hidden="true"><img src="/images/framer/source/svc-1.svg" alt="" /><b>What kind of product is it?</b></div>
@@ -76,7 +77,9 @@ const faqs = [
             </div>
           </fieldset>
 
-          <div class="lp-card" id="send">
+              </div>
+
+          <div class="lp-card plan-send" id="send">
             <div class="lp-card__head"><img src="/images/framer/source/svc-4.svg" alt="" /><b>Get the full plan from an engineer<i>The draft only knows what you picked. Tell us the rest.</i></b></div>
             <div class="lp-card__body lp-form">
               <label class="lp-field full"><span>What do you want to build?</span>
@@ -171,12 +174,15 @@ const faqs = [
 
 <style>
   #plan { scroll-margin-top: 20px; }
-  .plan-grid { display: grid; gap: 32px; }
-  .plan-ask { display: grid; gap: 12px; align-content: start; min-width: 0; }
+  /* The form's two halves sit in this grid, so on a phone the draft can come between them. */
+  .plan-grid { display: grid; gap: 12px 32px; }
+  .plan-ask { display: contents; }
+  .plan-questions { display: grid; gap: 12px; align-content: start; min-width: 0; }
+  .plan-send, #plan-sent { order: 2; }
   .plan-submit { display: grid; gap: 14px; justify-items: start; margin-top: 6px; }
 
   /* The project panel from the homepage services section */
-  .plan-side { min-width: 0; scroll-margin-top: 84px; }
+  .plan-side { order: 1; min-width: 0; scroll-margin-top: 84px; }
   .plan-frame { position: relative; padding: 14px; border-radius: 28px; overflow: hidden; }
   .plan-organic { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .plan-ui { position: relative; padding: 20px 18px 16px; background: #f4faea; color: #161a18; border-radius: 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); }
@@ -221,15 +227,15 @@ const faqs = [
   }
   @media (min-width: 1024px) {
     .plan-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.13fr); align-items: start; }
-    .plan-side { position: sticky; top: 84px; }
-    .plan-pane { min-height: 236px; }
+    .plan-questions, .plan-send, #plan-sent { grid-column: 1; }
+    .plan-side { grid-column: 2; grid-row: 1 / span 3; align-self: start; position: sticky; top: 84px; }
+    .plan-pane { min-height: 184px; }
   }
   @media (max-width: 1023px) {
-    /* The panel sits under the questions here, so a bar keeps the price in view. */
-    .plan-peek { display: flex; justify-content: space-between; align-items: center; gap: 16px; position: sticky; bottom: 12px; z-index: 5; margin-top: 20px; min-height: 56px; padding: 0 22px; border: 1px solid rgba(187, 193, 167, 0.3); border-radius: 100px; background: #2f3126; text-decoration: none; }
+    /* The panel sits under the questions here, so a bar keeps the price in view while you pick. */
+    .plan-peek { display: flex; justify-content: space-between; align-items: center; gap: 16px; position: sticky; bottom: 12px; z-index: 5; margin-bottom: 12px; min-height: 56px; padding: 0 22px; border: 1px solid rgba(187, 193, 167, 0.3); border-radius: 100px; background: #2f3126; text-decoration: none; }
     .plan-peek b { color: #f3ffc9; font-size: 16px; font-weight: 500; }
     .plan-peek span { color: #e0e3e0; font-size: 14px; }
-    .plan-peek.off { visibility: hidden; }
   }
   @media (prefers-reduced-motion: reduce) { .plan-pane :global(.new) { animation: none; } .plan-track span { transition: none; } }
 </style>
@@ -339,7 +345,6 @@ const faqs = [
     event.preventDefault();
     sheet.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   });
-  new IntersectionObserver(([entry]) => peek.classList.toggle("off", entry.isIntersecting)).observe(sheet);
 
   setupLeadForm(form, () => showSent(form, document.querySelector<HTMLElement>("#plan-sent")!), () => ({ draftCost: draft.cost }));
 </script>

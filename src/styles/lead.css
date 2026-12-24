@@ -71,3 +71,6 @@
 .lp-sent h3 { margin: 0 0 16px; color: #f3ffc9; font-size: clamp(24px, 2.4vw, 32px); font-weight: 500; line-height: 1.2; }
 .lp-sent p { margin: 0 0 14px; max-width: 34em; color: #bbc1a7; font-size: 16px; line-height: 1.6; }
 .lp-sent .btn-solid { margin-top: 10px; }
+
+/* The work cards' round portraits say nothing about the plan, so they stay on /work/. */
+.lp .work-card__avatar { display: none; }
