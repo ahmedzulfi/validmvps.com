@@ -18,6 +18,8 @@ export type LeadPage = {
   takes: string;
   /** Hours until a person answers, if a person does. */
   hours?: number;
+  /** Set once the page exists. Only these are linked from the other pages. */
+  live?: boolean;
 };
 
 export const leadPages: Record<string, LeadPage> = {
@@ -29,6 +31,7 @@ export const leadPages: Record<string, LeadPage> = {
     get: "A one-page plan: what to build first, the stack, the weeks, the cost",
     takes: "Draft now, full plan in 48 hours",
     hours: 48,
+    live: true,
   },
   score: {
     path: "/score/",
@@ -70,5 +73,6 @@ export const leadPages: Record<string, LeadPage> = {
     when: "I want the full check your paying clients get",
     get: "The 24-point audit we run in week 1, by you or by us",
     takes: "30 minutes, or send it to us",
+    live: true,
   },
 };
