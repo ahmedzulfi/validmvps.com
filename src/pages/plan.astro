@@ -178,7 +178,7 @@ const faqs = [
   .plan-grid { display: grid; gap: 12px 32px; }
   .plan-ask { display: contents; }
   .plan-questions { display: grid; gap: 12px; align-content: start; min-width: 0; }
-  .plan-send, #plan-sent { order: 2; }
+  .plan-send { order: 2; }
   .plan-submit { display: grid; gap: 14px; justify-items: start; margin-top: 6px; }
 
   /* The project panel from the homepage services section */
@@ -227,7 +227,7 @@ const faqs = [
   }
   @media (min-width: 1024px) {
     .plan-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.13fr); align-items: start; }
-    .plan-questions, .plan-send, #plan-sent { grid-column: 1; }
+    .plan-questions, .plan-send { grid-column: 1; }
     .plan-side { grid-column: 2; grid-row: 1 / span 3; align-self: start; position: sticky; top: 84px; }
     .plan-pane { min-height: 184px; }
   }
