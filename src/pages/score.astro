@@ -102,7 +102,7 @@ const faqs = [
           </div>
         </div>
 
-        <aside class="lp-side" id="panel" aria-label="Your score">
+        <aside class="lp-side" id="panel" tabindex="-1" aria-label="Your score">
           <div class="lp-frame">
             <img class="lp-organic" src="/images/framer/source/preview-organic.jpg" alt="" />
             <div class="lp-ui">
@@ -193,7 +193,7 @@ const faqs = [
   .is-done .score-quiz { order: 3; }
   .is-done .lp-peek { display: none !important; }
   .score-report { display: grid; gap: 12px; scroll-margin-top: 84px; }
-  .score-report:focus { outline: none; }
+  .score-report:focus, #panel:focus { outline: none; }
   .lp .score-report h3, .lp .score-call h3 { margin: 0 0 10px; color: #f3ffc9; font-size: 20px; font-weight: 500; line-height: 1.3; letter-spacing: -0.02em; }
   .score-line, .score-call p { margin: 0 0 18px; color: #bbc1a7; font-size: 16px; line-height: 1.6; }
   .score-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; color: #a0a595; font-size: 14px; }
@@ -262,9 +262,11 @@ const faqs = [
   /** Count the number up once, when the last answer lands. */
   function countTo(box: HTMLElement, value: number) {
     if (calm || document.hidden) return void (box.textContent = String(value));
-    const start = performance.now();
+    // Time it from the first frame: a frame's own clock can run behind performance.now().
+    let start: number | undefined;
     const step = (now: number) => {
-      const part = Math.min(1, (now - start) / 700);
+      start ??= now;
+      const part = Math.min(1, Math.max(0, (now - start) / 700));
       box.textContent = String(Math.round(value * (1 - (1 - part) ** 3)));
       if (part < 1) requestAnimationFrame(step);
     };
@@ -378,7 +380,10 @@ const faqs = [
     item.querySelector("[data-answer]")!.textContent = input.dataset.label!;
     const byTap = performance.now() - tapped < 600;
     // Keyboard: hold the result until Enter, or arrowing past an answer would end the quiz.
-    if (!byTap && !finished && Object.keys(answers).length === total) return;
+    if (!byTap && !finished && Object.keys(answers).length === total) {
+      inPanel("advice").textContent = "Press Enter to see your score.";
+      return;
+    }
     render();
     if (byTap) setTimeout(() => advance(item), calm ? 0 : 180);
   });
@@ -394,7 +399,7 @@ const faqs = [
     setTimeout(() => {
       const now = quiz.querySelector<HTMLElement>(".is-open .lp-pick input");
       if (now && !item.contains(now)) now.focus({ preventScroll: true });
-      else if (finished) panel.querySelector<HTMLElement>("[data-reset]")!.focus({ preventScroll: true });
+      else if (finished) panel.focus({ preventScroll: true });
     }, 60);
   });
   quiz.addEventListener("submit", (event) => event.preventDefault());
