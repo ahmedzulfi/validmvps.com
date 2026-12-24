@@ -17,7 +17,7 @@ export type Question = {
   hint?: string;
   options: Option[];
   points?: number;
-  /** A confirmed problem here caps the whole score, whatever else is fine. */
+  /** Confirmed, it caps the whole score. Unchecked, it keeps the app from reading as ready. */
   serious?: boolean;
   risk?: string;
   good?: string;
@@ -76,6 +76,7 @@ export const questions: Question[] = [
     ask: "Does every table in your database have access rules?",
     hint: "On Supabase this is called row level security, or RLS.",
     points: 14,
+    serious: true,
     options: [
       { id: "all", label: "Yes, every table", earns: 1 },
       { id: "some", label: "Some of them", earns: 0.5 },
@@ -265,6 +266,7 @@ export function readScore(answers: Answers): Result {
   let got = 0;
   let answered = 0;
   let capped = false;
+  let unchecked = false;
   const gaps: Gap[] = [];
   const good: string[] = [];
 
@@ -280,6 +282,7 @@ export function readScore(answers: Answers): Result {
       continue;
     }
     if (q.serious && option.confirmed) capped = true;
+    else if (q.serious) unchecked = true;
     gaps.push({
       id: q.id,
       title: option.confirmed ?? q.risk!,
@@ -298,10 +301,12 @@ export function readScore(answers: Answers): Result {
   const raw = total ? Math.round((got / total) * 100) : 0;
   const score = capped ? Math.min(raw, CAP) : raw;
   const inUse = answers.users === "users" || answers.users === "paying";
-  const verdict = score >= 85 ? "Ready for real users" : score >= 70 ? "Close" : "Not ready yet";
+  const verdict = score >= 85 && !unchecked ? "Ready for real users" : score >= 70 ? "Close" : "Not ready yet";
   const advice =
     score >= 85
-      ? "The basics are in place. Check them again each time the app changes."
+      ? unchecked
+        ? "Good score, but something serious is still unchecked. Check it before you bring in more people."
+        : "The basics are in place. Check them again each time the app changes."
       : score >= 70
         ? "Fix these before you bring in more people."
         : capped && raw > CAP

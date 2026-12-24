@@ -31,13 +31,22 @@ test("not taking payments or having no admin page doesn't cost points", () => {
 });
 
 test("a confirmed serious problem caps the score and comes first", () => {
-  for (const id of ["privacy", "keys", "admin"]) {
-    const r = readScore({ ...best, [id]: "yes", backups: "unsure", rules: "unsure" });
+  for (const [id, bad] of [["privacy", "yes"], ["rules", "none"], ["keys", "yes"], ["admin", "yes"]]) {
+    const r = readScore({ ...best, backups: "unsure", errors: "unsure", [id]: bad });
     assert.ok(r.score <= CAP);
     assert.equal(r.gaps[0].id, id);
   }
   // Not checked is a risk, but it doesn't cap.
   assert.ok(readScore({ ...best, keys: "unsure" }).score > CAP);
+});
+
+test("an app with something serious unchecked never reads as ready", () => {
+  for (const [id, answer] of [["privacy", "think"], ["rules", "some"], ["keys", "think"], ["admin", "unsure"]]) {
+    const r = readScore({ ...best, [id]: answer });
+    assert.ok(r.score >= 70);
+    assert.equal(r.verdict, "Close");
+  }
+  assert.equal(readScore({ ...best, limits: "no" }).verdict, "Ready for real users");
 });
 
 test("every single answer gives a sane result and report", () => {

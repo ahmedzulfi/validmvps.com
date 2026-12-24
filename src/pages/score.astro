@@ -12,7 +12,7 @@ import { questions } from "../lib/ship-score";
 
 const faqs = [
   { q: "How is the score worked out?", a: "Ten of the twelve questions carry points, 100 in total. Keeping customers' data apart and keeping secret keys out of the browser carry the most. Questions that don't apply to your app are left out. \"I don't know\" earns nothing, because nobody has checked it yet." },
-  { q: "Why is my score held at 55?", a: "Three problems are serious enough on their own: customers seeing each other's data, public secret keys and an open admin page. If you know you have one, the score can't go above 55 until it's fixed." },
+  { q: "Why is my score held at 55?", a: "Four problems are serious enough on their own: customers seeing each other's data, database tables with no rules, public secret keys and an open admin page. If you know you have one, the score can't go above 55 until it's fixed. If you only suspect one, the app can't read as ready until you've checked." },
   { q: "Do I need to give my email?", a: "Not for the score or your three biggest risks. We ask for it to open the full report, which has every risk with how to check it and how to fix it. It opens on this page straight away." },
   { q: "Does it test my app?", a: "No. It goes by your answers and never touches your app. For a real check, run the free Week-1 audit yourself or send us your app." },
   { q: "Which tools does it cover?", a: "Any app, and it adds notes for Lovable, Replit, Bolt, Base44, Cursor and Claude Code. Those notes come from the makers' own help pages, read in December 2026." },
@@ -325,7 +325,7 @@ const faqs = [
       inPanel("count").textContent = `${r.score} of 100`;
       inPanel("fill").style.width = `${r.score}%`;
       verdict.textContent = r.verdict;
-      verdict.dataset.level = r.score >= 85 ? "high" : r.score >= 70 ? "mid" : "low";
+      verdict.dataset.level = r.verdict === "Ready for real users" ? "high" : r.score >= 70 ? "mid" : "low";
       inPanel("advice").textContent = r.advice;
       form.querySelector("[data-report-line]")!.textContent = r.gaps.length
         ? `${r.gaps.length === 1 ? "Your one risk" : `All ${r.gaps.length} of your risks`}, how to check ${r.gaps.length === 1 ? "it" : "each one"} and how to fix it`
