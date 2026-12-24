@@ -11,10 +11,10 @@ import Proof from "../components/lead/Proof.astro";
 import { brokeOptions, codeOptions, offers, userOptions } from "../lib/first-read";
 
 const questions = [
-  { name: "code", type: "radio", title: "Where is the code today?", options: codeOptions },
-  { name: "users", type: "radio", title: "Who uses it?", options: userOptions },
+  { name: "code", type: "radio", title: "Where is the code today?", note: "", options: codeOptions },
+  { name: "users", type: "radio", title: "Who uses it?", note: "", options: userOptions },
   { name: "broke", type: "checkbox", title: "What has broken so far?", note: "Pick all that apply", options: brokeOptions },
-] as const;
+];
 const answers = [
   { title: "Keep it", text: "The app is sound. You get a ranked list of what to check before more people arrive.", offer: offers.audit },
   { title: "Fix it", text: "The idea works and parts of the code don't. We move it to your own GitHub and repair it there.", offer: offers.export },
@@ -59,8 +59,8 @@ const faqs = [
           <div class="lp-questions">
             {questions.map((q, i) => (
               <fieldset class="lp-card">
-                <legend class="sr-only">{q.title}{"note" in q ? ` ${q.note}` : ""}</legend>
-                <div class="lp-card__head" aria-hidden="true"><img src={`/images/framer/source/svc-${i + 1}.svg`} alt="" /><b>{q.title}{"note" in q && <i>{q.note}</i>}</b></div>
+                <legend class="sr-only">{`${q.title} ${q.note}`.trim()}</legend>
+                <div class="lp-card__head" aria-hidden="true"><img src={`/images/framer/source/svc-${i + 1}.svg`} alt="" /><b>{q.title}{q.note && <i>{q.note}</i>}</b></div>
                 <div class="lp-card__body lp-pick">
                   {Object.entries(q.options).map(([id, name]) => (
                     <label><input type={q.type} name={q.name} value={id} /><span>{name}</span></label>
