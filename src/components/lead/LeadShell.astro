@@ -1,0 +1,53 @@
+---
+/** Frame shared by every free page: the site's own header, hero, questions, closing band and footer. */
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../Navbar.astro";
+import Hero from "../Hero.astro";
+import FAQ from "../FAQ.astro";
+import CtaBand from "../CtaBand.astro";
+import Footer from "../Footer.astro";
+import { leadPages } from "../../data/lead-pages";
+import "../../styles/lead.css";
+
+interface Props {
+  title: string;
+  description: string;
+  hero: { title: string; description: string; ctaText: string; ctaHref: string };
+  /** Key in leadPages of the free page to offer next. */
+  next?: string;
+  faqs: { q: string; a: string }[];
+  faqTitle: string;
+  faqIntro: string;
+  /** Extra JSON-LD, for example a WebApplication for the tools. */
+  schema?: Record<string, unknown>;
+  robots?: string;
+}
+const { title, description, hero, next = "audit", faqs, faqTitle, faqIntro, schema, robots } = Astro.props;
+const other = leadPages[next];
+const rows = [
+  ...(other.live ? [{ href: other.path, title: other.when, text: `${other.name}, free` }] : []),
+  { href: "/pricing/", title: "What does a build cost?", text: "See fixed prices" },
+];
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+};
+---
+
+<Layout title={title} description={description} robots={robots}>
+  <Fragment slot="head">
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
+    {schema && <script type="application/ld+json" is:inline set:html={JSON.stringify({ "@context": "https://schema.org", ...schema })} />}
+  </Fragment>
+
+  <main class="lp min-h-screen bg-black">
+    <Navbar />
+    <div id="main-content" class="sr-only">Main Content Starts Here</div>
+    <Hero {...hero} />
+    <slot />
+    <FAQ title={faqTitle} subtitle={faqIntro} items={faqs} />
+    <CtaBand title="Want to talk it through with an engineer?" rows={rows} />
+    <Footer />
+  </main>
+</Layout>
