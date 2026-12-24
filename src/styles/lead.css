@@ -35,6 +35,8 @@
 
 /* The current header floats light text over the page, so give it a dark bar here. */
 body:has(.lp) > .lp-top header, .lp-top header { background: #000; }
+/* The logo's letters are black, so it needs a light plate on the dark bar. */
+.lp-top a:has(> img[src="/images/logo-nav.webp"]) { background: #fafaf7; padding: 0 8px 0 0; }
 
 .lp-wrap { width: 100%; max-width: 1400px; margin: 0 auto; padding: 0 20px; }
 @media (min-width: 768px) { .lp-wrap { padding: 0 40px; } }
