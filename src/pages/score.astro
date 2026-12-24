@@ -390,8 +390,12 @@ const faqs = [
     const item = input.closest<HTMLElement>("[data-q]")!;
     render();
     advance(item);
-    const now = quiz.querySelector<HTMLElement>(".is-open .lp-pick input");
-    if (now && !item.contains(now)) now.focus();
+    // The next card can only take focus once it has started to open.
+    setTimeout(() => {
+      const now = quiz.querySelector<HTMLElement>(".is-open .lp-pick input");
+      if (now && !item.contains(now)) now.focus({ preventScroll: true });
+      else if (finished) panel.querySelector<HTMLElement>("[data-reset]")!.focus({ preventScroll: true });
+    }, 60);
   });
   quiz.addEventListener("submit", (event) => event.preventDefault());
 
