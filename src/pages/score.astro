@@ -215,10 +215,12 @@ const faqs = [
   }
 
   @media print {
-    body * { visibility: hidden; }
-    html, body { background: #fff !important; }
-    #report, #report * { visibility: visible; color: #161a18 !important; }
-    #report { position: absolute; inset: 0 0 auto; display: block; }
+    /* Only the report, and nothing left behind that would add blank pages */
+    body:has(#report:not([hidden])) :not(:has(#report), #report, #report *) { display: none !important; }
+    body:has(#report:not([hidden])) :has(#report) { display: block !important; position: static !important; margin: 0 !important; padding: 0 !important; min-height: 0 !important; transform: none !important; background: #fff !important; }
+    html:has(#report:not([hidden])), body:has(#report:not([hidden])) { background: #fff !important; }
+    #report, #report * { color: #161a18 !important; }
+    #report { display: block; }
     #report .lp-card { padding: 0 0 14px; margin: 0 0 14px; border: 0; border-bottom: 1px solid #ccc; border-radius: 0; background: #fff; break-inside: avoid; }
     #report .score-tools { display: none; }
     #report dd, #report li, #report p { font-size: 12px; padding-top: 0; padding-bottom: 2px; }
