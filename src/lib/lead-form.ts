@@ -44,6 +44,7 @@ export function setupLeadForm(form: HTMLFormElement, onSent: () => void, extra: 
 
   const clear = () => {
     error.textContent = "";
+    form.querySelectorAll(".lp-field-error").forEach((el) => el.remove());
     form.querySelectorAll("[aria-invalid]").forEach((el) => {
       el.removeAttribute("aria-invalid");
       el.removeAttribute("aria-describedby");
@@ -65,6 +66,10 @@ export function setupLeadForm(form: HTMLFormElement, onSent: () => void, extra: 
       if (field instanceof HTMLElement) {
         field.setAttribute("aria-invalid", "true");
         field.setAttribute("aria-describedby", error.id);
+        // Also right under the field: on a phone the line by the button is off screen.
+        const note = Object.assign(document.createElement("span"), { className: "lp-field-error", textContent: problem.message });
+        note.setAttribute("aria-hidden", "true");
+        field.after(note);
         field.focus();
       }
       return;
