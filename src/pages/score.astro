@@ -217,7 +217,7 @@ const faqs = [
   @media print {
     /* Only the report, and nothing left behind that would add blank pages */
     body:has(#report:not([hidden])) :not(:has(#report), #report, #report *) { display: none !important; }
-    body:has(#report:not([hidden])) :has(#report) { display: block !important; position: static !important; margin: 0 !important; padding: 0 !important; min-height: 0 !important; transform: none !important; background: #fff !important; }
+    body:has(#report:not([hidden])) :has(#report) { display: block !important; position: static !important; margin: 0 !important; padding: 0 !important; min-height: 0 !important; overflow: visible !important; border-radius: 0 !important; transform: none !important; background: #fff !important; }
     html:has(#report:not([hidden])), body:has(#report:not([hidden])) { background: #fff !important; }
     #report, #report * { color: #161a18 !important; }
     #report { display: block; }
