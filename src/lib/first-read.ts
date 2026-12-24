@@ -45,7 +45,7 @@ export function firstRead({ code, users, broke }: { code: Code; users: Users; br
   if (has("loop")) reasons.push("When each fix breaks something else, the parts are tied together. More prompts won't untie them.");
   if (has("stuck")) reasons.push("You've reached the edge of the builder. The next feature needs code you control.");
   if (parts >= 2) reasons.push(`${parts} separate things are failing, which points to one cause underneath.`);
-  else if (parts === 1) reasons.push("One part is failing. That is usually a repair, not a new build.");
+  else if (parts === 1 && !shape) reasons.push("One part is failing. That is usually a repair, not a new build.");
   if (used && lean === "Fix it") reasons.push(users === "paying" ? "People pay for it. We'd replace the worst part first and keep the rest running." : "People use it. We'd replace the worst part first and keep the rest running.");
   if (lean === "Rebuild it") reasons.push("Nobody depends on it yet, so starting clean costs you the least now.");
   if (code === "builder") reasons.push("The code still sits in the builder. Moving it to your own GitHub comes first.");
