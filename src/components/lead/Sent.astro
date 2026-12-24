@@ -5,11 +5,11 @@ import { REPLIES_FROM } from "../../data/lead-pages";
 interface Props { id: string; hours?: number; what: string; }
 const { id, hours, what } = Astro.props;
 ---
-<div class="lp-sent" id={id} tabindex="-1" hidden data-hours={hours} data-from={REPLIES_FROM ?? ""}>
+<div class="lp-card lp-sent" id={id} tabindex="-1" hidden data-hours={hours} data-from={REPLIES_FROM ?? ""}>
   <h3>Got it. {what} {hours ? <Fragment>will be in your inbox by <span data-due>{hours} hours from now</span>.</Fragment> : "is on its way."}</h3>
   <slot />
   <p>Want to talk it through live? Take a 20-minute call with the team. It's free.</p>
-  <a class="lp-btn" href={BOOKING_URL} target="_blank" rel="noopener" data-booking-link>Pick a time</a>
+  <a class="btn-solid" href={BOOKING_URL} target="_blank" rel="noopener" data-booking-link>Pick a time</a>
 </div>
 <script>
   import { dueDate, dayName } from "../../lib/due";
