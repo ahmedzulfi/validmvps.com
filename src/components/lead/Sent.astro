@@ -2,11 +2,11 @@
 /** Thank-you step shown in place of the form. The date is worked out in the browser. */
 import { BOOKING_URL } from "../../data/site";
 import { REPLIES_FROM } from "../../data/lead-pages";
-interface Props { id: string; hours?: number; what: string; }
-const { id, hours, what } = Astro.props;
+interface Props { id: string; hours?: number; what: string; /** Replaces the whole heading, for pages that promise no date. */ title?: string; }
+const { id, hours, what, title } = Astro.props;
 ---
 <div class="lp-card lp-sent" id={id} tabindex="-1" hidden data-hours={hours} data-from={REPLIES_FROM ?? ""}>
-  <h3>Got it. {what} {hours ? <Fragment>will be in your inbox by <span data-due>{hours} hours from now</span>.</Fragment> : "is on its way."}</h3>
+  <h3>{title ? title : <Fragment>Got it. {what} {hours ? <Fragment>will be in your inbox by <span data-due>{hours} hours from now</span>.</Fragment> : "is on its way."}</Fragment>}</h3>
   <slot />
   <p>Want to talk it through live? Take a 20-minute call with the team. It's free.</p>
   <a class="btn-solid" href={BOOKING_URL} target="_blank" rel="noopener" data-booking-link>Pick a time</a>

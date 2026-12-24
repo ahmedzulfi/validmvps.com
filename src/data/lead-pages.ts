@@ -59,6 +59,7 @@ export const leadPages: Record<string, LeadPage> = {
     get: "One straight answer from an engineer, with the reason and the cost",
     takes: "24 hours",
     hours: 24,
+    live: true,
   },
   teardown: {
     path: "/teardown/",
@@ -67,6 +68,17 @@ export const leadPages: Record<string, LeadPage> = {
     when: "I want someone to use my app and tell me what's wrong",
     get: "A 5-minute video of an engineer using your app like a new customer",
     takes: "3 a week",
+    live: true,
+  },
+  perks: {
+    path: "/perks/",
+    magnet: "founder-perk",
+    name: "Founder program perk",
+    when: "I'm in an accelerator or founder program",
+    get: "A free launch plan for your app, or a build plan if it's still an idea",
+    takes: "48 hours",
+    hours: 48,
+    live: true,
   },
   audit: {
     path: "/audit/",
