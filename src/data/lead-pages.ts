@@ -31,7 +31,6 @@ export const leadPages: Record<string, LeadPage> = {
     get: "A one-page plan: what to build first, the stack, the weeks, the cost",
     takes: "Draft now, full plan in 48 hours",
     hours: 48,
-    live: true,
   },
   score: {
     path: "/score/",
@@ -49,7 +48,6 @@ export const leadPages: Record<string, LeadPage> = {
     when: "I'll fix it myself, tell me what to check",
     get: "40 checks, how to test each one, and a prompt to fix what fails",
     takes: "An afternoon",
-    live: true,
   },
   verdict: {
     path: "/verdict/",
