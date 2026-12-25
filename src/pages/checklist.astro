@@ -1,0 +1,438 @@
+---
+/**
+ * /checklist/ : launch checklist (magnet "checklist").
+ * All 40 checks can be ticked with no email, and the first group is open in
+ * full. The email opens how to test the other 30, the prompt to paste when one
+ * fails, and the PDF. It opens on this page, so nothing waits on a person.
+ */
+import LeadShell from "../components/lead/LeadShell.astro";
+import Proof from "../components/lead/Proof.astro";
+import { BOOKING_URL } from "../data/site";
+import { checks, groups } from "../lib/launch-checklist";
+
+const faqs = [
+  { q: "Who is this for?", a: "Founders who built an app with a tool like Lovable, Replit, Bolt, Base44, Cursor or Claude Code and are about to let real people in. You don't need to read code to run the tests." },
+  { q: "How long does it take?", a: "Most founders need an afternoon. Start with the ten must-haves. Your ticks stay in this browser, so you can stop and come back." },
+  { q: "What if a check fails?", a: "Each check comes with a prompt. Paste it into the AI tool you build with, read what it wants to change, and run the test again. If it still fails, bring it to the free check." },
+  { q: "Do I need to give my email?", a: "Not to see and tick all 40 checks, or for the full Security group. We ask for it to open the tests and prompts for the other 30 and the PDF. They open on this page straight away." },
+  { q: "Do I have to pass all 40 before I launch?", a: "No. The ten marked must-have should stop a launch, because they lose data, money or trust. The rest can follow in your first weeks." },
+  { q: "How is it different from the ship score?", a: "The ship score takes two minutes and tells you where you stand. This list is the work itself: what to test, and what to paste when it fails." },
+];
+const open = groups[0].id;
+---
+
+<LeadShell
+  title="Launch Checklist for AI-Built Apps: 40 Checks Before Real Users | ValidMVPs"
+  description="40 checks to run before real users touch your Lovable, Replit, Bolt or Cursor app: security, payments, data and launch. How to test each one, and a prompt to fix what fails. Free."
+  hero={{
+    title: "40 checks before real users arrive",
+    description: "What to test before you launch an app built with AI, and the prompt to paste when something fails. Tick them off here. It's free.",
+    ctaText: "Start the checklist",
+    ctaHref: "#list",
+  }}
+  faqs={faqs}
+  faqTitle="Questions about the checklist"
+  faqIntro="Who it's for, how long it takes, and what to do when a check fails."
+  schema={{ "@type": "HowTo", name: "Launch checklist for AI-built apps", description: "40 checks to run before real users arrive.", step: checks.filter((c) => c.must).map((c, i) => ({ "@type": "HowToStep", position: i + 1, name: c.title, text: c.test })) }}
+>
+  <section class="site-section bg-black" id="list">
+    <div class="site-container">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <h2 class="lp-heading">Tick what you've tested</h2>
+        <p class="lp-lead">Only tick a check when you've run the test yourself. Your ticks stay in this browser.</p>
+      </div>
+
+      <div class="lp-grid" id="check-tool">
+        <div class="score-quiz" id="groups">
+          <p class="check-print">Launch checklist from validmvps.studio</p>
+          {groups.map((g, i) => (
+            <section class:list={["score-item", g.id === open && "is-open"]} data-group={g.id} aria-labelledby={`h-${g.id}`}>
+              <button type="button" class="score-head" id={`h-${g.id}`} aria-expanded={g.id === open ? "true" : "false"} aria-controls={`g-${g.id}`}>
+                <img src={`/images/framer/source/svc-${i + 1}.svg`} alt="" width="24" height="24" />
+                <span class="score-ask check-ask"><b>{g.name}</b><i>{g.line}</i></span>
+                <span class="check-count" data-group-count>0 of 10</span>
+                <span class="score-toggle" aria-hidden="true">
+                  <svg class="plus" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1V13M1 7H13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+                  <svg class="tick" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7.5 5.5 11 12 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </span>
+              </button>
+              <div class="score-wrap" id={`g-${g.id}`}>
+                <div class="score-body check-body">
+                  {g.skip && (
+                    <div class="lp-pick check-skip"><label><input type="checkbox" data-skip={g.id} /><span>{g.skip}</span></label></div>
+                  )}
+                  <ul class="check-list">
+                    {g.checks.map((c) => (
+                      <li class="check" data-check={c.id}>
+                        <div class="check-row">
+                          <label>
+                            <input type="checkbox" value={c.id} />
+                            <span class="check-box" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M2 7.5 5.5 11 12 3.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                            <span class="check-title">{c.title}{c.must && <>&nbsp; <em>Must-have</em></>}</span>
+                          </label>
+                          <button type="button" class="check-how" aria-expanded="false" aria-controls={`c-${c.id}`} aria-label={`How to test: ${c.title}`}>Test</button>
+                        </div>
+                        <div class="check-more" id={`c-${c.id}`}>
+                          {g.id === open ? null : <p class="check-locked">The test and the fix prompt open with your email. <a href="#check-form" data-to-form>Open all 40</a></p>}
+                          <div class="check-detail" data-detail hidden={g.id !== open}>
+                            <p>{c.test}</p>
+                            {c.note && <p class="lp-small">{c.note}</p>}
+                            <div class="check-prompt">
+                              <b>If it fails, paste this into your AI tool</b>
+                              <p data-prompt>{c.prompt}</p>
+                              <button type="button" data-copy-prompt>Copy prompt</button>
+                            </div>
+                          </div>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </section>
+          ))}
+          <a class="lp-peek" href="#panel"><b data-peek>0 of 40 done</b><span>See what's left</span></a>
+        </div>
+
+        <div class="check-next">
+          <form class="lp-card" id="check-form" data-lead-form data-magnet="checklist" novalidate>
+            <div class="lp-trap" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off" /></label></div>
+            <div class="lp-card__head"><img src="/images/framer/source/svc-5.svg" alt="" /><b>Open all 40 tests and prompts<i>And save the whole list as a PDF</i></b></div>
+            <div class="lp-card__body lp-form">
+              <label class="lp-field"><span>Your name</span><input name="name" type="text" autocomplete="name" maxlength="120" /></label>
+              <label class="lp-field"><span>Email</span><input name="email" type="email" required autocomplete="email" maxlength="254" /></label>
+              <label class="lp-field full"><span>Link to your app <i>(optional)</i></span><input name="link" type="text" inputmode="url" autocomplete="url" maxlength="500" placeholder="yourapp.com" /></label>
+              <div class="full lp-submit">
+                <button type="submit" class="btn-solid">Open the full list</button>
+                <p class="lp-error" id="check-error" data-form-error role="alert"></p>
+                <p class="lp-small">It opens right here. We keep your email and ticks so we can follow up, and we don't share them. See the <a href="/privacy/">privacy policy</a>.</p>
+              </div>
+            </div>
+          </form>
+
+          <div class="lp-card check-open" id="opened" tabindex="-1" hidden>
+            <h3>All 40 are open</h3>
+            <p>Every check now has its test and its prompt. Take the list with you if you like.</p>
+            <p class="score-tools"><button type="button" class="btn-ghost" data-print>Save as PDF</button><button type="button" class="btn-ghost" data-copy>Copy as text</button><span data-said role="status"></span></p>
+          </div>
+
+          <div class="lp-card check-open">
+            <h3>Stuck on one of these?</h3>
+            <p>Book a free 15-minute check. Bring the ones that fail and we'll tell you what to fix first.</p>
+            <a class="btn-solid" href={BOOKING_URL} target="_blank" rel="noopener" data-booking-link>Book a free check</a>
+          </div>
+        </div>
+
+        <aside class="lp-side" id="panel" aria-label="Your progress">
+          <div class="lp-frame">
+            <img class="lp-organic" src="/images/framer/source/preview-organic.jpg" alt="" />
+            <div class="lp-ui">
+              <div class="lp-bar">
+                <svg viewBox="0 0 18 14" width="18" height="14" aria-hidden="true"><path d="M0 1.5h18M0 7h18M0 12.5h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+                <span>Launch checklist</span>
+              </div>
+              <p class="lp-crumb">Apps &gt; Your app</p>
+              <div class="score-big" role="status">
+                <p><b data-count>0</b><span data-total>of 40 done</span></p>
+                <span class="lp-status" data-status data-level="low">10 must-haves left</span>
+              </div>
+              <dl class="lp-dl">
+                {groups.map((g) => (
+                  <div data-bar={g.id}><dt>{g.name}</dt><dd class="lp-time"><span class="check-num" data-num>0 of 10</span><span class="lp-track"><span data-fill style="width:0%"></span></span></dd></div>
+                ))}
+              </dl>
+              <p class="lp-why" data-advice>Hold the launch until these pass.</p>
+              <h3 class="score-sub" data-sub>Do these first</h3>
+              <ol class="score-risks check-todo" data-todo>
+                {checks.filter((c) => c.must).slice(0, 3).map((c) => <li><button type="button" data-go={c.id}>{c.title}</button></li>)}
+              </ol>
+              <p class="lp-tools" data-again hidden><button type="button" data-reset>Clear my ticks</button></p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <Proof
+    title="From the team behind these products"
+    intro="We take apps from prototype to real users. These are three of them."
+    items={[
+      { slug: "gotenderly", line: "A tender marketplace in Arabic and English, taken from prototype to working app." },
+      { slug: "pfp-avatars", line: "An AI avatar maker with accounts, saved images and background removal." },
+      { slug: "linked", line: "Our own product. It turns a LinkedIn export into a portfolio site." },
+    ]}
+  />
+</LeadShell>
+
+<style is:global>
+  #list { scroll-margin-top: 20px; }
+  .check-print { display: none; }
+  .lp .score-item.is-open .check-ask i { display: block; }
+  .check-count { color: #a0a595; font-size: 14px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .lp .check-body { padding-left: 22px; }
+  .check-skip { padding: 3px 0 12px; }
+  .score-item.is-skipped .check-list { opacity: 0.4; }
+  .check-list { margin: 0; padding: 0 0 12px; list-style: none; }
+  .check { border-top: 1px solid rgba(187, 193, 167, 0.12); scroll-margin-top: 100px; }
+  .check-row { display: flex; align-items: flex-start; gap: 12px; }
+  .check-row label { position: relative; flex: 1; min-width: 0; display: flex; gap: 16px; padding: 14px 0; cursor: pointer; }
+  .check-row input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .check-box { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; flex-shrink: 0; border: 1px solid rgba(187, 193, 167, 0.4); border-radius: 8px; color: transparent; transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out); }
+  .check-row label:hover .check-box { border-color: #f3ffc9; }
+  .check-row input:checked + .check-box { background: #f3ffc9; border-color: #f3ffc9; color: #161a18; }
+  .check-row input:focus-visible + .check-box { outline: 2px solid #f3ffc9; outline-offset: 2px; }
+  .check-title { color: #e0e3e0; font-size: 15px; line-height: 1.6; }
+  .check-row input:checked ~ .check-title { color: #a0a595; }
+  .check-title em { display: inline-block; padding: 1px 8px; border: 1px solid rgba(243, 255, 201, 0.35); border-radius: 100px; color: #f3ffc9; font-size: 12px; font-style: normal; line-height: 1.5; white-space: nowrap; }
+  .check-how { flex-shrink: 0; min-height: 44px; margin-top: 4px; padding: 0 4px; border: 0; background: none; color: #bbc1a7; font: 500 14px/1 var(--font-sans); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .check-how:hover, .check-how[aria-expanded="true"] { color: #f3ffc9; }
+  .check-how:focus-visible, .check-prompt button:focus-visible, .check-locked a:focus-visible { outline: 2px solid #f3ffc9; outline-offset: 2px; border-radius: 4px; }
+  .check-more { display: none; padding: 0 0 18px 40px; }
+  .check.is-shown .check-more { display: block; }
+  .check-more p { margin: 0 0 12px; color: #bbc1a7; font-size: 15px; line-height: 1.6; }
+  .check-more .lp-small { font-size: 14px; color: #a0a595; }
+  .check-more .check-locked { margin: 0; }
+  .check-locked a { color: #f3ffc9; text-decoration: underline; text-underline-offset: 3px; }
+  .check-prompt { padding: 16px 18px 8px; border-radius: 14px; background: #0e100f; border: 1px solid rgba(187, 193, 167, 0.14); }
+  .check-prompt b { display: block; margin-bottom: 8px; color: #a0a595; font-size: 13px; font-weight: 500; }
+  .check-prompt p { margin: 0; color: #e0e3e0; font-size: 14px; }
+  .check-prompt button { min-height: 40px; padding: 0; border: 0; background: none; color: #f3ffc9; font: 500 14px/1 var(--font-sans); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+  .check-next { display: grid; gap: 12px; align-content: start; min-width: 0; order: 2; scroll-margin-top: 84px; }
+  #check-form, #opened { scroll-margin-top: 100px; }
+  #opened:focus { outline: none; }
+  .lp .check-open h3 { margin: 0 0 10px; color: #f3ffc9; font-size: 20px; font-weight: 500; line-height: 1.3; letter-spacing: -0.02em; }
+  .check-open p { margin: 0 0 18px; color: #bbc1a7; font-size: 16px; line-height: 1.6; }
+  .score-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .check-open .score-tools { margin: 0; color: #a0a595; font-size: 14px; }
+  .check-num { min-width: 56px; font-variant-numeric: tabular-nums; }
+  .check-todo button { padding: 0; border: 0; background: none; color: #161a18; font: 600 14px/1.5 var(--font-sans); text-align: left; cursor: pointer; }
+  .check-todo button:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .check-todo button:focus-visible { outline: 2px solid #161a18; outline-offset: 2px; }
+  @media (max-width: 479px) {
+    .check-ask i { display: none !important; }
+    .check-more { padding-left: 0; }
+  }
+  @media (min-width: 1024px) { .check-next, .score-quiz { grid-column: 1; } }
+  @media (prefers-reduced-motion: reduce) { .check-box { transition: none; } }
+
+  @media print {
+    /* Once it's open: only the list, all groups and tests, no blank pages. */
+    body:has(#opened:not([hidden])) :not(:has(#groups), #groups, #groups *) { display: none !important; }
+    body:has(#opened:not([hidden])) :has(#groups) { display: block !important; position: static !important; margin: 0 !important; padding: 0 !important; min-height: 0 !important; overflow: visible !important; border-radius: 0 !important; transform: none !important; background: #fff !important; }
+    html:has(#opened:not([hidden])), body:has(#opened:not([hidden])) { background: #fff !important; }
+    body:has(#opened:not([hidden])) #groups { display: block; }
+    #groups * { color: #161a18 !important; }
+    #groups .check-print { display: block; margin: 0 0 14px; font-size: 18px; font-weight: 600; }
+    #groups .score-item { border: 0; border-radius: 0; background: #fff; overflow: visible; margin: 0 0 14px; }
+    #groups .is-skipped, #groups .lp-peek, #groups .score-toggle, #groups .score-head img, #groups .check-how, #groups .check-skip, #groups .check-prompt, #groups .check-count { display: none !important; }
+    #groups .score-head { padding: 0 0 6px; }
+    #groups .score-ask i { display: none; }
+    #groups .score-wrap { display: block; visibility: visible; opacity: 1; }
+    #groups .score-body { padding: 0; overflow: visible; }
+    #groups .check { border-color: #ccc; break-inside: avoid; }
+    #groups .check-row label { padding: 6px 0 2px; gap: 10px; }
+    #groups .check-box { width: 14px; height: 14px; border: 1px solid #161a18; border-radius: 3px; background: #fff !important; }
+    #groups .check-row input:not(:checked) + .check-box svg { display: none; }
+    #groups .check-title { font-size: 12px; font-weight: 600; }
+    #groups .check-title em { border: 0; padding: 0; margin-left: 6px; font-size: 11px; font-weight: 400; }
+    #groups .check .check-more { display: block; padding: 0 0 6px 24px; }
+    #groups .check-more p { margin: 0 0 2px; font-size: 11px; line-height: 1.45; }
+  }
+</style>
+
+<script>
+  import { checks, groups, listText, readList } from "../lib/launch-checklist";
+  import { setupLeadForm } from "../lib/lead-form";
+
+  const KEY = "vm-launch-checklist";
+  const $ = <T extends HTMLElement = HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
+  const list = $("#groups");
+  const panel = $("#panel");
+  const form = $<HTMLFormElement>("#check-form");
+  const opened = $("#opened");
+  const sections = [...list.querySelectorAll<HTMLElement>("[data-group]")];
+  const inPanel = (name: string) => panel.querySelector<HTMLElement>(`[data-${name}]`)!;
+  const behavior: ScrollBehavior = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+
+  // Ticks stay in this browser. Private windows can refuse storage, and the list still works.
+  type Saved = { done: string[]; skip: string[]; open: boolean };
+  let state: Saved = { done: [], skip: [], open: false };
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) ?? "null");
+    if (saved) {
+      const known = (all: { id: string }[], ids: unknown) => (Array.isArray(ids) ? all.filter((x) => ids.includes(x.id)).map((x) => x.id) : []);
+      state = { done: known(checks, saved.done), skip: known(groups, saved.skip), open: saved.open === true };
+    }
+  } catch {}
+  const save = () => {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(state));
+    } catch {}
+  };
+
+  function openGroup(section: HTMLElement | null) {
+    for (const other of sections) {
+      const on = other === section;
+      other.classList.toggle("is-open", on);
+      other.querySelector(".score-head")!.setAttribute("aria-expanded", String(on));
+    }
+  }
+  function openCheck(item: HTMLElement, on: boolean) {
+    item.querySelector(".check-how")!.setAttribute("aria-expanded", String(on));
+    item.classList.toggle("is-shown", on);
+  }
+
+  function render() {
+    const r = readList(state);
+    const ticked = new Set(state.done);
+    for (const section of sections) {
+      const group = groups.find((g) => g.id === section.dataset.group)!;
+      const skipped = state.skip.includes(group.id);
+      const count = group.checks.filter((c) => ticked.has(c.id)).length;
+      const label = skipped ? "Doesn't apply" : `${count} of ${group.checks.length}`;
+      section.classList.toggle("is-skipped", skipped);
+      section.classList.toggle("is-answered", skipped || count === group.checks.length);
+      section.querySelector("[data-group-count]")!.textContent = label;
+      section.querySelectorAll<HTMLInputElement>(".check input").forEach((input) => {
+        input.checked = ticked.has(input.value);
+        input.disabled = skipped;
+      });
+      const skip = section.querySelector<HTMLInputElement>("[data-skip]");
+      if (skip) skip.checked = skipped;
+      const bar = panel.querySelector<HTMLElement>(`[data-bar="${group.id}"]`)!;
+      bar.querySelector("[data-num]")!.textContent = skipped ? "Skipped" : label;
+      bar.querySelector<HTMLElement>("[data-fill]")!.style.width = skipped ? "0%" : `${(count / group.checks.length) * 100}%`;
+    }
+    inPanel("count").textContent = String(r.count);
+    inPanel("total").textContent = `of ${r.total} done`;
+    $("[data-peek]").textContent = `${r.count} of ${r.total} done`;
+    const status = inPanel("status");
+    status.textContent = r.status;
+    status.dataset.level = r.must ? "low" : r.left.length ? "mid" : "high";
+    inPanel("advice").textContent = r.advice;
+    inPanel("sub").hidden = !r.left.length;
+    inPanel("sub").textContent = r.must ? "Do these first" : "Next up";
+    inPanel("todo").replaceChildren(
+      ...r.left.slice(0, 3).map((c) => {
+        const li = document.createElement("li");
+        const go = Object.assign(document.createElement("button"), { type: "button", textContent: c.title });
+        go.dataset.go = c.id;
+        li.append(go);
+        return li;
+      }),
+    );
+    inPanel("again").hidden = !state.done.length && !state.skip.length;
+  }
+
+  function unlock() {
+    list.querySelectorAll<HTMLElement>("[data-detail]").forEach((el) => (el.hidden = false));
+    list.querySelectorAll(".check-locked").forEach((el) => el.remove());
+    form.hidden = true;
+    opened.hidden = false;
+  }
+
+  async function copy(text: string, say: HTMLElement, done: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+      say.textContent = done;
+    } catch {
+      say.textContent = "Your browser blocked copying";
+    }
+  }
+
+  list.addEventListener("change", (event) => {
+    const input = event.target as HTMLInputElement;
+    const field = input.dataset.skip ? "skip" : "done";
+    const id = input.dataset.skip ?? input.value;
+    state[field] = input.checked ? [...new Set([...state[field], id])] : state[field].filter((x) => x !== id);
+    save();
+    render();
+  });
+
+  list.addEventListener("click", (event) => {
+    const target = event.target as HTMLElement;
+    const head = target.closest<HTMLElement>(".score-head");
+    if (head) {
+      const section = head.closest<HTMLElement>("[data-group]")!;
+      const on = !section.classList.contains("is-open");
+      openGroup(on ? section : null);
+      // Closing a tall group above can pull this one off the screen.
+      if (on) setTimeout(() => {
+        if (section.getBoundingClientRect().top < 84) section.scrollIntoView({ block: "start", behavior });
+      }, 380);
+      return;
+    }
+    const how = target.closest<HTMLElement>(".check-how");
+    if (how) return openCheck(how.closest<HTMLElement>(".check")!, how.getAttribute("aria-expanded") !== "true");
+    const button = target.closest<HTMLElement>("[data-copy-prompt]");
+    if (button) {
+      copy(button.parentElement!.querySelector("[data-prompt]")!.textContent!, button, "Copied");
+      setTimeout(() => (button.textContent = "Copy prompt"), 2000);
+      return;
+    }
+    if (target.closest("[data-to-form]")) {
+      event.preventDefault();
+      form.scrollIntoView({ block: "center", behavior });
+      form.querySelector<HTMLInputElement>("[name=email]")!.focus({ preventScroll: true });
+    }
+  });
+
+  panel.addEventListener("click", (event) => {
+    const go = (event.target as HTMLElement).closest<HTMLElement>("[data-go]");
+    if (go) {
+      const item = list.querySelector<HTMLElement>(`[data-check="${go.dataset.go}"]`)!;
+      openGroup(item.closest<HTMLElement>("[data-group]"));
+      openCheck(item, true);
+      setTimeout(() => {
+        item.scrollIntoView({ block: "center", behavior });
+        item.querySelector<HTMLInputElement>("input")!.focus({ preventScroll: true });
+      }, 380);
+    }
+  });
+  panel.querySelector("[data-reset]")!.addEventListener("click", () => {
+    if (state.done.length > 3 && !panel.querySelector("[data-sure]")) {
+      // One extra tap before an afternoon of ticks goes.
+      const button = panel.querySelector<HTMLElement>("[data-reset]")!;
+      button.dataset.sure = "";
+      button.textContent = "Tap again to clear them all";
+      setTimeout(() => {
+        delete button.dataset.sure;
+        button.textContent = "Clear my ticks";
+      }, 4000);
+      return;
+    }
+    state = { ...state, done: [], skip: [] };
+    save();
+    render();
+    openGroup(sections[0]);
+    $("#list").scrollIntoView({ behavior });
+  });
+
+  $("a.lp-peek").addEventListener("click", (event) => {
+    event.preventDefault();
+    panel.scrollIntoView({ behavior });
+  });
+  const said = opened.querySelector<HTMLElement>("[data-said]")!;
+  opened.querySelector("[data-print]")!.addEventListener("click", () => window.print());
+  opened.querySelector("[data-copy]")!.addEventListener("click", () => copy(listText(state), said, "Copied, with every prompt."));
+
+  setupLeadForm(
+    form,
+    () => {
+      state.open = true;
+      save();
+      unlock();
+      opened.focus({ preventScroll: true });
+      opened.scrollIntoView({ block: "center", behavior });
+    },
+    () => {
+      const r = readList(state);
+      return { done: `${r.count} of ${r.total}`, status: r.status, ticked: state.done, skipped: state.skip };
+    },
+  );
+
+  if (state.open) unlock();
+  render();
+</script>

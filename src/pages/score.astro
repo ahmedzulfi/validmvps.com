@@ -1,0 +1,406 @@
+---
+/**
+ * /score/ : ship score (magnet "ship-score").
+ * 12 questions, a score out of 100 and the three biggest risks, all before any
+ * email. The email opens the full report on this page, so nothing waits on a
+ * person. Under 70 it also offers the free check and the paid audit.
+ */
+import LeadShell from "../components/lead/LeadShell.astro";
+import Proof from "../components/lead/Proof.astro";
+import { BOOKING_URL } from "../data/site";
+import { questions } from "../lib/ship-score";
+
+const faqs = [
+  { q: "How is the score worked out?", a: "Ten of the twelve questions carry points, 100 in total. Keeping customers' data apart and keeping secret keys out of the browser carry the most. Questions that don't apply to your app are left out. \"I don't know\" earns nothing, because nobody has checked it yet." },
+  { q: "Why is my score held at 55?", a: "Four problems are serious enough on their own: customers seeing each other's data, database tables with no rules, public secret keys and an open admin page. If you know you have one, the score can't go above 55 until it's fixed. If you only suspect one, the app can't read as ready until you've checked." },
+  { q: "Do I need to give my email?", a: "Not for the score or your three biggest risks. We ask for it to open the full report, which has every risk with how to check it and how to fix it. It opens on this page straight away." },
+  { q: "Does it test my app?", a: "No. It goes by your answers and never touches your app. For a real check, run the free Week-1 audit yourself or send us your app." },
+  { q: "Which tools does it cover?", a: "Any app, and it adds notes for Lovable, Replit, Bolt, Base44, Cursor and Claude Code. Those notes come from the makers' own help pages, read in December 2026." },
+];
+---
+
+<LeadShell
+  title="Ship Score: Is Your AI-Built App Ready for Real Users? | ValidMVPs"
+  description="Answer 12 questions about your Lovable, Replit, Bolt or Cursor app. Get a score out of 100 and the three things most likely to break first. Two minutes, free, no email needed."
+  hero={{
+    title: "Is your app ready for real users?",
+    description: "Answer 12 questions. Get a score out of 100 and the three things most likely to break first. It takes two minutes and it's free.",
+    ctaText: "Get my score",
+    ctaHref: "#score",
+  }}
+  faqs={faqs}
+  faqTitle="Questions about the score"
+  faqIntro="How it's worked out, what it can't see, and what happens with your email."
+  schema={{ "@type": "WebApplication", name: "Ship score", url: "https://www.validmvps.studio/score/", applicationCategory: "BusinessApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } }}
+>
+  <section class="site-section bg-black" id="score">
+    <div class="site-container">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <h2 class="lp-heading">See what would break first</h2>
+        <p class="lp-lead">Pick the honest answer. "I don't know" is a useful one, because it tells you what to check.</p>
+      </div>
+
+      <div class="lp-grid" id="score-tool">
+        <form id="quiz" class="score-quiz">
+          {questions.map((q, i) => (
+            <fieldset class:list={["score-item", i === 0 && "is-open"]} data-q={q.id}>
+              <legend class="sr-only">Question {i + 1} of 12: {q.ask}</legend>
+              <button type="button" class="score-head" aria-expanded={i === 0 ? "true" : "false"} aria-controls={`q-${q.id}`}>
+                <img src={`/images/framer/source/svc-${(i % 5) + 1}.svg`} alt="" width="24" height="24" />
+                <span class="score-ask"><b>{q.ask}</b><i data-answer></i></span>
+                <span class="score-toggle" aria-hidden="true">
+                  <svg class="plus" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1V13M1 7H13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+                  <svg class="tick" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7.5 5.5 11 12 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </span>
+              </button>
+              <div class="score-wrap" id={`q-${q.id}`}>
+                <div class="score-body">
+                  {q.hint && <p class="lp-small">{q.hint}</p>}
+                  <div class="lp-pick">
+                    {q.options.map((o) => <label><input type="radio" name={q.id} value={o.id} data-label={o.label} /><span>{o.label}</span></label>)}
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+          ))}
+          <a class="lp-peek" href="#panel"><b data-peek>0 of 12 answered</b><span>See your score</span></a>
+        </form>
+
+        <div class="score-next" id="next" hidden>
+          <form class="lp-card" id="score-form" data-lead-form data-magnet="ship-score" novalidate>
+            <div class="lp-trap" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off" /></label></div>
+            <div class="lp-card__head"><img src="/images/framer/source/svc-4.svg" alt="" /><b>Open the full report<i data-report-line></i></b></div>
+            <div class="lp-card__body lp-form">
+              <label class="lp-field"><span>Your name</span><input name="name" type="text" autocomplete="name" maxlength="120" /></label>
+              <label class="lp-field"><span>Email</span><input name="email" type="email" required autocomplete="email" maxlength="254" /></label>
+              <label class="lp-field full"><span>Link to your app <i>(optional)</i></span><input name="link" type="text" inputmode="url" autocomplete="url" maxlength="500" placeholder="yourapp.com" /></label>
+              <div class="full lp-submit">
+                <button type="submit" class="btn-solid">Open my report</button>
+                <p class="lp-error" id="score-error" data-form-error role="alert"></p>
+                <p class="lp-small">It opens right here. We keep your email and answers so we can follow up, and we don't share them. See the <a href="/privacy/">privacy policy</a>.</p>
+              </div>
+            </div>
+          </form>
+
+          <section class="score-report" id="report" tabindex="-1" aria-labelledby="report-title" hidden>
+            <div class="lp-card">
+              <h3 id="report-title">Your full report</h3>
+              <p class="score-line" data-report-score></p>
+              <p class="score-tools"><button type="button" class="btn-ghost" data-print>Save as PDF</button><button type="button" class="btn-ghost" data-copy>Copy as text</button><span data-said role="status"></span></p>
+            </div>
+            <div class="score-gaps" data-gaps></div>
+            <div class="lp-card" data-good-card>
+              <h3>Already fine</h3>
+              <ul data-good></ul>
+            </div>
+          </section>
+
+          <div class="lp-card score-call" id="call" hidden>
+            <h3>Want an engineer to look at it with you?</h3>
+            <p>Book a free 15-minute check. Bring your score and we'll tell you what to fix first. If you'd rather have us check the whole app, the full Production Audit is $499.</p>
+            <a class="btn-solid" href={BOOKING_URL} target="_blank" rel="noopener" data-booking-link>Book a free check</a>
+          </div>
+        </div>
+
+        <aside class="lp-side" id="panel" tabindex="-1" aria-label="Your score">
+          <div class="lp-frame">
+            <img class="lp-organic" src="/images/framer/source/preview-organic.jpg" alt="" />
+            <div class="lp-ui">
+              <div class="lp-bar">
+                <svg viewBox="0 0 18 14" width="18" height="14" aria-hidden="true"><path d="M0 1.5h18M0 7h18M0 12.5h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+                <span>Ship score</span>
+              </div>
+              <p class="lp-crumb">Apps &gt; <span data-title>Your app</span></p>
+              <div class="score-big" role="status">
+                <p><b data-score>?</b><span>out of 100</span></p>
+                <span class="lp-status" data-verdict>12 questions to go</span>
+              </div>
+              <dl class="lp-dl">
+                <div><dt data-track-name>Answered</dt><dd class="lp-time"><span data-count>0 of 12</span><span class="lp-track"><span data-fill style="width:0%"></span></span></dd></div>
+              </dl>
+              <p class="lp-why" data-advice>Your score shows once all 12 are answered.</p>
+              <h3 class="score-sub" data-sub>Most likely to break first</h3>
+              <ol class="score-risks" data-risks><li class="empty">Nothing yet. Risks show up here as you answer.</li></ol>
+              <p class="lp-tools" data-again hidden><button type="button" data-reset>Start again</button></p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <Proof
+    title="From the team behind these products"
+    intro="We take apps from prototype to real users. These are three of them."
+    items={[
+      { slug: "gotenderly", line: "A tender marketplace in Arabic and English, taken from prototype to working app." },
+      { slug: "pfp-avatars", line: "An AI avatar maker with accounts, saved images and background removal." },
+      { slug: "linked", line: "Our own product. It turns a LinkedIn export into a portfolio site." },
+    ]}
+  />
+</LeadShell>
+
+<style is:global>
+  #score { scroll-margin-top: 20px; }
+  .score-next { display: grid; gap: 12px; align-content: start; min-width: 0; order: 2; }
+  .is-done .score-next { order: 0; }
+  .is-done .score-quiz { order: 3; }
+  .is-done .lp-peek { display: none !important; }
+  .score-report { display: grid; gap: 12px; scroll-margin-top: 84px; }
+  .score-report:focus, #panel:focus { outline: none; }
+  .lp .score-report h3, .lp .score-call h3 { margin: 0 0 10px; color: #f3ffc9; font-size: 20px; font-weight: 500; line-height: 1.3; letter-spacing: -0.02em; }
+  .score-line, .score-call p { margin: 0 0 18px; color: #bbc1a7; font-size: 16px; line-height: 1.6; }
+  .score-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; color: #a0a595; font-size: 14px; }
+  .score-gaps { display: grid; gap: 12px; }
+  .lp .score-gaps h3 { font-size: 18px; }
+  .score-gaps dl { display: grid; gap: 12px; margin: 0; }
+  .score-gaps dt { color: #a0a595; font-size: 13px; }
+  .score-gaps dd { margin: 2px 0 0; color: #e0e3e0; font-size: 15px; line-height: 1.6; }
+  .score-report ul { margin: 0; padding: 0; list-style: none; color: #e0e3e0; font-size: 15px; line-height: 1.6; }
+  .score-report li { padding: 9px 0; border-bottom: 1px solid rgba(187, 193, 167, 0.12); }
+  .score-report li:last-child { border-bottom: 0; }
+
+  @media (min-width: 1024px) { .score-next, .score-quiz { grid-column: 1; } }
+  @media (max-width: 1023px) { .lp .is-done .lp-side { order: -1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .score-risks .new { animation: none; }
+  }
+
+  @media print {
+    /* Only the report, and nothing left behind that would add blank pages */
+    body:has(#report:not([hidden])) :not(:has(#report), #report, #report *) { display: none !important; }
+    body:has(#report:not([hidden])) :has(#report) { display: block !important; position: static !important; margin: 0 !important; padding: 0 !important; min-height: 0 !important; overflow: visible !important; border-radius: 0 !important; transform: none !important; background: #fff !important; }
+    html:has(#report:not([hidden])), body:has(#report:not([hidden])) { background: #fff !important; }
+    #report, #report * { color: #161a18 !important; }
+    #report { display: block; }
+    #report .lp-card { padding: 0 0 14px; margin: 0 0 14px; border: 0; border-bottom: 1px solid #ccc; border-radius: 0; background: #fff; break-inside: avoid; }
+    #report .score-tools { display: none; }
+    #report dd, #report li, #report p { font-size: 12px; padding-top: 0; padding-bottom: 2px; }
+  }
+</style>
+
+<script>
+  import { questions, readScore, reportText, toolName, type Answers, type Gap, type Result } from "../lib/ship-score";
+  import { setupLeadForm } from "../lib/lead-form";
+
+  const $ = <T extends HTMLElement = HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
+  const tool = $("#score-tool");
+  const quiz = $<HTMLFormElement>("#quiz");
+  const panel = $("#panel");
+  const next = $("#next");
+  const form = $<HTMLFormElement>("#score-form");
+  const report = $("#report");
+  const call = $("#call");
+  const items = [...quiz.querySelectorAll<HTMLElement>("[data-q]")];
+  const inPanel = (name: string) => panel.querySelector<HTMLElement>(`[data-${name}]`)!;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const behavior: ScrollBehavior = calm ? "auto" : "smooth";
+  const total = questions.length;
+  let answers: Answers = {};
+  let finished = false;
+
+  const el = <K extends keyof HTMLElementTagNameMap>(tag: K, text: string, className = "") =>
+    Object.assign(document.createElement(tag), { textContent: text, className });
+
+  function open(item: HTMLElement | null) {
+    for (const other of items) {
+      const on = other === item;
+      other.classList.toggle("is-open", on);
+      other.querySelector(".score-head")!.setAttribute("aria-expanded", String(on));
+    }
+  }
+  items.forEach((item) =>
+    item.querySelector(".score-head")!.addEventListener("click", () => open(item.classList.contains("is-open") ? null : item)),
+  );
+
+  /** Count the number up once, when the last answer lands. */
+  function countTo(box: HTMLElement, value: number) {
+    if (calm || document.hidden) return void (box.textContent = String(value));
+    // Time it from the first frame: a frame's own clock can run behind performance.now().
+    let start: number | undefined;
+    const step = (now: number) => {
+      start ??= now;
+      const part = Math.min(1, Math.max(0, (now - start) / 700));
+      box.textContent = String(Math.round(value * (1 - (1 - part) ** 3)));
+      if (part < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  function showRisks(gaps: Gap[], done: boolean) {
+    const list = inPanel("risks");
+    const before = new Set([...list.querySelectorAll("b")].map((b) => b.textContent));
+    const top = gaps.slice(0, 3);
+    if (!top.length) {
+      list.replaceChildren(el("li", done ? "Nothing in your answers stands out. Test it again after each big change." : "Nothing yet. Risks show up here as you answer.", "empty"));
+      return;
+    }
+    list.replaceChildren(
+      ...top.map((gap) => {
+        const li = document.createElement("li");
+        const text = document.createElement("div");
+        text.append(el("b", gap.title), el("span", gap.why));
+        li.append(text);
+        if (!before.has(gap.title)) li.className = "new";
+        return li;
+      }),
+    );
+  }
+
+  function showReport(r: Result) {
+    report.querySelector("[data-report-score]")!.textContent = `${toolName(answers)} scored ${r.score} out of 100. ${r.verdict}. ${r.advice}`;
+    report.querySelector("[data-gaps]")!.replaceChildren(
+      ...r.gaps.map((gap, i) => {
+        const card = el("article", "", "lp-card");
+        const dl = document.createElement("dl");
+        const rows: [string, string | undefined][] = [["Why it matters", gap.why], ["Check it", gap.check], ["Fix it", gap.fix], ["Good to know", gap.note]];
+        for (const [name, text] of rows) {
+          if (!text) continue;
+          const row = document.createElement("div");
+          row.append(el("dt", name), el("dd", text));
+          dl.append(row);
+        }
+        card.append(el("h3", `${i + 1}. ${gap.title}`), dl);
+        return card;
+      }),
+    );
+    report.querySelector("[data-good]")!.replaceChildren(...r.good.map((line) => el("li", line)));
+    report.querySelector<HTMLElement>("[data-good-card]")!.hidden = !r.good.length;
+  }
+
+  function render() {
+    const r = readScore(answers);
+    inPanel("title").textContent = toolName(answers);
+    $("[data-peek]").textContent = `${r.answered} of ${total} answered`;
+    const verdict = inPanel("verdict");
+    const left = total - r.answered;
+    if (r.done) {
+      inPanel("track-name").textContent = "Score";
+      inPanel("count").textContent = `${r.score} of 100`;
+      inPanel("fill").style.width = `${r.score}%`;
+      verdict.textContent = r.verdict;
+      verdict.dataset.level = r.verdict === "Ready for real users" ? "high" : r.score >= 70 ? "mid" : "low";
+      inPanel("advice").textContent = r.advice;
+      form.querySelector("[data-report-line]")!.textContent = r.gaps.length
+        ? `${r.gaps.length === 1 ? "Your one risk" : `All ${r.gaps.length} of your risks`}, how to check ${r.gaps.length === 1 ? "it" : "each one"} and how to fix it`
+        : "What you have in place, saved so you can share it";
+      showReport(r);
+    } else {
+      inPanel("track-name").textContent = "Answered";
+      inPanel("score").textContent = "?";
+      inPanel("count").textContent = `${r.answered} of ${total}`;
+      inPanel("fill").style.width = `${(r.answered / total) * 100}%`;
+      verdict.textContent = left === 1 ? "1 question to go" : `${left} questions to go`;
+      delete verdict.dataset.level;
+      inPanel("advice").textContent = `Your score shows once all ${total} are answered.`;
+    }
+    showRisks(r.gaps, r.done);
+    tool.classList.toggle("is-done", r.done);
+    next.hidden = !r.done;
+    call.hidden = r.score >= 70;
+    inPanel("again").hidden = !r.done;
+    if (r.done && !finished) {
+      finished = true;
+      open(null);
+      countTo(inPanel("score"), r.score);
+      $("#score").scrollIntoView({ behavior });
+    } else if (r.done) {
+      inPanel("score").textContent = String(r.score);
+    }
+  }
+
+  /** Move to the next unanswered question, unless that was the last one. */
+  function advance(from: HTMLElement) {
+    if (finished) return open(null);
+    const at = items.indexOf(from);
+    const todo = [...items.slice(at + 1), ...items.slice(0, at)].find((item) => !answers[item.dataset.q!]);
+    if (!todo) return;
+    open(todo);
+    // Once the cards have settled, keep the open one on screen.
+    setTimeout(() => {
+      const box = todo.getBoundingClientRect();
+      if (box.top < 90 || box.bottom > innerHeight - 90) todo.scrollIntoView({ block: "center", behavior });
+    }, calm ? 0 : 380);
+  }
+
+  // A tap answers and moves on. With the keyboard, arrows change the answer and Enter moves on.
+  let tapped = 0;
+  quiz.addEventListener("pointerup", () => (tapped = performance.now()));
+  quiz.addEventListener("change", (event) => {
+    const input = event.target as HTMLInputElement;
+    const item = input.closest<HTMLElement>("[data-q]")!;
+    answers[input.name] = input.value;
+    item.classList.add("is-answered");
+    item.querySelector("[data-answer]")!.textContent = input.dataset.label!;
+    const byTap = performance.now() - tapped < 600;
+    // Keyboard: hold the result until Enter, or arrowing past an answer would end the quiz.
+    if (!byTap && !finished && Object.keys(answers).length === total) {
+      inPanel("advice").textContent = "Press Enter to see your score.";
+      return;
+    }
+    render();
+    if (byTap) setTimeout(() => advance(item), calm ? 0 : 180);
+  });
+  quiz.addEventListener("keydown", (event) => {
+    const input = event.target as HTMLInputElement;
+    if (event.key !== "Enter" || input.type !== "radio") return;
+    event.preventDefault();
+    if (!input.checked) return void input.click();
+    const item = input.closest<HTMLElement>("[data-q]")!;
+    render();
+    advance(item);
+    // The next card can only take focus once it has started to open.
+    setTimeout(() => {
+      const now = quiz.querySelector<HTMLElement>(".is-open .lp-pick input");
+      if (now && !item.contains(now)) now.focus({ preventScroll: true });
+      else if (finished) panel.focus({ preventScroll: true });
+    }, 60);
+  });
+  quiz.addEventListener("submit", (event) => event.preventDefault());
+
+  panel.querySelector("[data-reset]")!.addEventListener("click", () => {
+    quiz.reset();
+    answers = {};
+    finished = false;
+    items.forEach((item) => {
+      item.classList.remove("is-answered");
+      item.querySelector("[data-answer]")!.textContent = "";
+    });
+    render();
+    open(items[0]);
+    $("#score").scrollIntoView({ behavior });
+  });
+
+  $("a.lp-peek").addEventListener("click", (event) => {
+    event.preventDefault();
+    panel.scrollIntoView({ behavior });
+  });
+
+  const said = report.querySelector<HTMLElement>("[data-said]")!;
+  report.querySelector("[data-print]")!.addEventListener("click", () => window.print());
+  report.querySelector("[data-copy]")!.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(reportText(answers));
+      said.textContent = "Copied.";
+    } catch {
+      said.textContent = "Your browser blocked copying. Save it as a PDF instead.";
+    }
+  });
+
+  setupLeadForm(
+    form,
+    () => {
+      form.hidden = true;
+      report.hidden = false;
+      report.focus({ preventScroll: true });
+      report.scrollIntoView({ behavior });
+    },
+    () => {
+      const r = readScore(answers);
+      return { score: r.score, verdict: r.verdict, risks: r.gaps.slice(0, 3).map((g) => g.title), ...answers };
+    },
+  );
+
+  // Going back to this page can restore ticked answers without an event.
+  for (const input of quiz.querySelectorAll<HTMLInputElement>("input:checked")) input.checked = false;
+</script>

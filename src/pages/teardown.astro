@@ -1,0 +1,172 @@
+---
+/**
+ * /teardown/ : free 5-minute app teardown (magnet "teardown").
+ * The shot list on the right changes with the worry a founder picks. A person
+ * records the video, three a week, so the page promises no date.
+ */
+import LeadShell from "../components/lead/LeadShell.astro";
+import Sent from "../components/lead/Sent.astro";
+import Pause from "../components/lead/Pause.astro";
+import Proof from "../components/lead/Proof.astro";
+import { shotList, worries } from "../lib/shot-list";
+
+const shots = shotList("unsure");
+const faqs = [
+  { q: "What do I get?", a: "A 5-minute screen recording of an engineer using your app for the first time, talking as they go. It ends with the three things to change first." },
+  { q: "How long does it take?", a: "We record three a week, in the order they come in. You get an email with the video when yours is done." },
+  { q: "Do you need my password?", a: "No, and please don't send one. We sign up the way a new customer would. If your app is invite-only, tell us in the form and we'll ask you for an invite." },
+  { q: "Who sees the video?", a: "You do. We send you the link and we don't post it anywhere unless you tell us we can." },
+  { q: "What does it cost if I want help after?", a: "The video is free and stands on its own. If you want the whole app checked, the Production Audit is $499. A production launch, with one core workflow, login and payments, is $3,999." },
+  { q: "How is it different from the verdict?", a: "The teardown is about what your users go through on the screen. The verdict is about the app underneath, and whether to keep it, fix it or rebuild it." },
+];
+---
+
+<LeadShell
+  title="Free 5-Minute App Teardown on Video for Founders | ValidMVPs"
+  description="Send your app link. An engineer uses it like a new customer, records five minutes on video and tells you the three things to change first. Free, three a week."
+  next="verdict"
+  hero={{
+    title: "Watch a stranger use your app",
+    description: "Send your link. An engineer uses your app like a new customer and records it: five minutes, and the three things to change first. Free, three a week.",
+    ctaText: "Send my app",
+    ctaHref: "#teardown",
+  }}
+  faqs={faqs}
+  faqTitle="Questions about the teardown"
+  faqIntro="What's in the video, who sees it, and how long it takes."
+  schema={{ "@type": "Service", name: "Free 5-minute app teardown", serviceType: "Usability review", url: "https://www.validmvps.studio/teardown/", provider: { "@type": "Organization", name: "ValidMVPs", url: "https://www.validmvps.studio/" }, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } }}
+>
+  <section class="site-section bg-black" id="teardown">
+    <div class="site-container">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <h2 class="lp-heading">Tell us where to look hardest</h2>
+        <p class="lp-lead">Pick your biggest worry and that part gets the most time in the video.</p>
+      </div>
+
+      <div class="lp-grid">
+        <form id="teardown-form" class="lp-ask" data-lead-form data-magnet="teardown" novalidate>
+          <div class="lp-trap" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off" /></label></div>
+
+          <div class="lp-questions">
+            <fieldset class="lp-card">
+              <legend class="sr-only">What worries you most?</legend>
+              <div class="lp-card__head" aria-hidden="true"><img src="/images/framer/source/svc-1.svg" alt="" /><b>What worries you most?</b></div>
+              <div class="lp-card__body lp-pick">
+                {Object.entries(worries).map(([id, name]) => (
+                  <label><input type="radio" name="worry" value={id} checked={id === "unsure"} /><span>{name}</span></label>
+                ))}
+              </div>
+            </fieldset>
+            <fieldset class="lp-card">
+              <legend class="sr-only">Do real people use it yet?</legend>
+              <div class="lp-card__head" aria-hidden="true"><img src="/images/framer/source/svc-2.svg" alt="" /><b>Do real people use it yet?</b></div>
+              <div class="lp-card__body lp-pick">
+                <label><input type="radio" name="liveUsers" value="yes" /><span>Yes</span></label>
+                <label><input type="radio" name="liveUsers" value="no" /><span>Not yet</span></label>
+              </div>
+            </fieldset>
+            <a class="lp-peek" href="#shots"><b data-peek>5:00, six parts</b><span>See what we record</span></a>
+          </div>
+
+          <div class="lp-card lp-send" id="send">
+            <div class="lp-card__head"><img src="/images/framer/source/svc-3.svg" alt="" /><b>Send your app<i>The link and your email are enough</i></b></div>
+            <div class="lp-card__body lp-form">
+              <label class="lp-field"><span>Link to your app</span><input name="link" type="text" inputmode="url" autocomplete="url" required maxlength="500" placeholder="yourapp.com" /></label>
+              <label class="lp-field"><span>Built with</span>
+                <select name="builtWith"><option value="lovable">Lovable</option><option value="replit">Replit</option><option value="bolt">Bolt</option><option value="base44">Base44</option><option value="v0">v0</option><option value="cursor-claude-code">Cursor or Claude Code</option><option value="developer">A freelancer or agency</option><option value="other">Something else</option></select></label>
+              <label class="lp-field"><span>Your name</span><input name="name" type="text" autocomplete="name" maxlength="120" /></label>
+              <label class="lp-field"><span>Email</span><input name="email" type="email" required autocomplete="email" maxlength="254" /></label>
+              <label class="lp-field full"><span>Who is it for, and what should they get done? <i>(optional)</i></span>
+                <textarea name="need" maxlength="4000" placeholder="Yoga teachers. They should publish a class and take a booking."></textarea></label>
+              <div class="full lp-submit">
+                <button type="submit" class="btn-solid">Ask for my teardown</button>
+                <p class="lp-error" id="teardown-error" data-form-error role="alert"></p>
+                <Pause what="Send it now to keep your place." />
+                <p class="lp-small">Please don't send passwords. We use this to record your video and reply to you, nothing else. See the <a href="/privacy/">privacy policy</a>.</p>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <Sent id="teardown-sent" what="" title="Got it. You're in line for a teardown.">
+          <p>We record three a week, in the order they come in. The video comes to your inbox when it's done, with the three things to change first.</p>
+        </Sent>
+
+        <aside class="lp-side" id="shots" aria-label="What the video covers">
+          <div class="lp-frame">
+            <img class="lp-organic" src="/images/framer/source/preview-organic.jpg" alt="" />
+            <div class="lp-ui">
+              <div class="lp-bar">
+                <svg viewBox="0 0 18 14" width="18" height="14" aria-hidden="true"><path d="M0 1.5h18M0 7h18M0 12.5h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+                <span>Teardown</span>
+              </div>
+              <p class="lp-crumb">Videos &gt; Your app</p>
+              <div class="lp-lean-row"><p class="lp-lean">5:00</p><span class="lp-status">One take, no script</span></div>
+              <div class="shot-bar" aria-hidden="true">{shots.map((s) => <span class:list={[s.main && "is-main"]} style={`flex-grow:${s.seconds}`}></span>)}</div>
+              <ol class="shot-list">
+                {shots.map((s) => (
+                  <li class:list={[s.main && "is-main"]} data-shot={s.id}><time data-at>{s.at}</time><div><b>{s.name}</b><span data-what>{s.what}</span></div></li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <Proof
+    title="From the team behind these products"
+    intro="We take apps from prototype to real users. These are three of them."
+    items={[
+      { slug: "gotenderly", line: "A tender marketplace in Arabic and English, taken from prototype to working app." },
+      { slug: "pfp-avatars", line: "An AI avatar maker with accounts, saved images and background removal." },
+      { slug: "linked", line: "Our own product. It turns a LinkedIn export into a portfolio site." },
+    ]}
+  />
+</LeadShell>
+
+<style is:global>
+  #teardown { scroll-margin-top: 20px; }
+  .shot-bar { display: flex; gap: 3px; margin: 0 0 14px; }
+  .shot-bar span { flex: 1 1 0; height: 8px; border-radius: 100px; background: rgba(22, 26, 24, 0.14); transition: flex-grow 360ms cubic-bezier(0.16, 1, 0.3, 1), background-color 200ms; }
+  .shot-bar .is-main { background: #161a18; }
+  .shot-list { margin: 0; padding: 0; list-style: none; }
+  .shot-list li { display: grid; grid-template-columns: 44px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(22, 26, 24, 0.1); font-size: 14px; line-height: 1.5; }
+  .shot-list li:last-child { border-bottom: 0; }
+  .shot-list time { color: #5d6555; font-variant-numeric: tabular-nums; }
+  .shot-list b { display: block; font-weight: 600; }
+  .shot-list span { color: #434a3d; }
+  .shot-list .is-main { margin: 0 -10px; padding: 12px 10px; border-radius: 10px; background: #d8ecbf; border-bottom-color: transparent; }
+  @media (prefers-reduced-motion: reduce) { .shot-bar span { transition: none; } }
+</style>
+
+<script>
+  import { shotList, type Worry } from "../lib/shot-list";
+  import { setupLeadForm, showSent } from "../lib/lead-form";
+
+  const form = document.querySelector<HTMLFormElement>("#teardown-form")!;
+  const panel = document.querySelector<HTMLElement>("#shots")!;
+  const bars = [...panel.querySelectorAll<HTMLElement>(".shot-bar span")];
+
+  function render() {
+    shotList((new FormData(form).get("worry") as Worry) || "unsure").forEach((shot, i) => {
+      const row = panel.querySelector<HTMLElement>(`[data-shot="${shot.id}"]`)!;
+      row.classList.toggle("is-main", shot.main);
+      row.querySelector("[data-at]")!.textContent = shot.at;
+      row.querySelector("[data-what]")!.textContent = shot.what;
+      bars[i].classList.toggle("is-main", shot.main);
+      bars[i].style.flexGrow = String(shot.seconds);
+    });
+  }
+  form.addEventListener("change", (event) => {
+    if ((event.target as HTMLInputElement).name === "worry") render();
+  });
+  render();
+
+  document.querySelector(".lp-peek")!.addEventListener("click", (event) => {
+    event.preventDefault();
+    panel.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  });
+  setupLeadForm(form, () => showSent(form, document.querySelector<HTMLElement>("#teardown-sent")!));
+</script>

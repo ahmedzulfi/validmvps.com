@@ -1,0 +1,224 @@
+---
+/**
+ * /verdict/ : keep it, fix it or rebuild it (magnet "free-verdict").
+ * Three answers give a first read on the page. The form sends the app to an
+ * engineer, who answers in 24 hours.
+ */
+import LeadShell from "../components/lead/LeadShell.astro";
+import Sent from "../components/lead/Sent.astro";
+import Pause from "../components/lead/Pause.astro";
+import Proof from "../components/lead/Proof.astro";
+import { brokeOptions, codeOptions, offers, userOptions } from "../lib/first-read";
+
+const questions = [
+  { name: "code", type: "radio", title: "Where is the code today?", note: "", options: codeOptions },
+  { name: "users", type: "radio", title: "Who uses it?", note: "", options: userOptions },
+  { name: "broke", type: "checkbox", title: "What has broken so far?", note: "Pick all that apply", options: brokeOptions },
+];
+const answers = [
+  { title: "Keep it", text: "The app is sound. You get a ranked list of what to check before more people arrive.", offer: offers.audit },
+  { title: "Fix it", text: "The idea works and parts of the code don't. We move it to your own GitHub and repair it there.", offer: offers.move },
+  { title: "Rebuild it", text: "Patching would cost more than starting clean. You keep the design and everything you learned.", offer: offers.launch },
+];
+const faqs = [
+  { q: "What do I get back?", a: "One written answer by email: keep it, fix it or rebuild it. It says why, what to do first, and what that costs with us. You can hand it to any other developer." },
+  { q: "How is it different from the first read on this page?", a: "The first read only knows the boxes you ticked. For the verdict an engineer opens your app, and your code if you share it, and may well disagree with the first read." },
+  { q: "Do I have to share my code?", a: "No. The live link is enough for a useful answer. If you share the repo, the answer is firmer. For a private repo, leave the field empty and we'll tell you how to give read access." },
+  { q: "Is it really free?", a: "Yes. No card and no call needed. If you want us to do the work, the prices are on this page and we agree the scope before anything starts." },
+  { q: "What if the answer is keep it?", a: "Then we tell you that. You don't owe us anything, and you can use the free launch checklist to look after it yourself." },
+  { q: "Which tools do you look at?", a: "Apps built with Lovable, Replit, Bolt, Base44, v0, Cursor or Claude Code, and apps a freelancer or agency left behind." },
+];
+---
+
+<LeadShell
+  title="Keep, Fix or Rebuild Your AI-Built App? Free 24-Hour Verdict | ValidMVPs"
+  description="Send your Lovable, Replit, Bolt or Cursor app. An engineer looks at it and tells you in 24 hours to keep it, fix it or rebuild it, with the reason and the cost. Free."
+  next="score"
+  hero={{
+    title: "Keep it, fix it or rebuild it?",
+    description: "Send us your app. An engineer looks at it and gives you one straight answer in 24 hours, with the reason and what it costs. Free.",
+    ctaText: "Get my verdict",
+    ctaHref: "#verdict",
+  }}
+  faqs={faqs}
+  faqTitle="Questions about the verdict"
+  faqIntro="What you get, what we look at, and what happens after."
+  schema={{ "@type": "Service", name: "Free 24-hour app verdict", serviceType: "Code and product review", url: "https://www.validmvps.studio/verdict/", provider: { "@type": "Organization", name: "ValidMVPs", url: "https://www.validmvps.studio/" }, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } }}
+>
+  <section class="site-section bg-black" id="verdict">
+    <div class="site-container">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <h2 class="lp-heading">Get a first read now</h2>
+        <p class="lp-lead">Three answers show you which way it leans. Then send the app and an engineer gives you the real one.</p>
+      </div>
+
+      <div class="lp-grid">
+        <form id="verdict-form" class="lp-ask" data-lead-form data-magnet="free-verdict" novalidate>
+          <div class="lp-trap" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off" /></label></div>
+
+          <div class="lp-questions">
+            {questions.map((q, i) => (
+              <fieldset class="lp-card">
+                <legend class="sr-only">{`${q.title} ${q.note}`.trim()}</legend>
+                <div class="lp-card__head" aria-hidden="true"><img src={`/images/framer/source/svc-${i + 1}.svg`} alt="" /><b>{q.title}{q.note && <i>{q.note}</i>}</b></div>
+                <div class="lp-card__body lp-pick">
+                  {Object.entries(q.options).map(([id, name]) => (
+                    <label><input type={q.type} name={q.name} value={id} /><span>{name}</span></label>
+                  ))}
+                </div>
+              </fieldset>
+            ))}
+            <a class="lp-peek" href="#read"><b data-peek>3 questions to go</b><span>See your first read</span></a>
+          </div>
+
+          <div class="lp-card lp-send" id="send">
+            <div class="lp-card__head"><img src="/images/framer/source/svc-4.svg" alt="" /><b>Send it to an engineer<i>We open the app and answer by email</i></b></div>
+            <div class="lp-card__body lp-form">
+              <label class="lp-field"><span>Link to your app</span><input name="link" type="text" inputmode="url" autocomplete="url" required maxlength="500" placeholder="yourapp.com" /></label>
+              <label class="lp-field"><span>Built with</span>
+                <select name="builtWith"><option value="lovable">Lovable</option><option value="replit">Replit</option><option value="bolt">Bolt</option><option value="base44">Base44</option><option value="v0">v0</option><option value="cursor-claude-code">Cursor or Claude Code</option><option value="developer">A freelancer or agency</option><option value="other">Something else</option></select></label>
+              <label class="lp-field full"><span>GitHub link <i>(optional, leave empty if it's private)</i></span><input name="repo" type="text" inputmode="url" maxlength="500" /></label>
+              <label class="lp-field full"><span>What's going wrong, in your words? <i>(optional)</i></span>
+                <textarea name="need" maxlength="4000" placeholder="Since last week, new sign-ups see an empty dashboard"></textarea></label>
+              <label class="lp-field"><span>Your name</span><input name="name" type="text" autocomplete="name" maxlength="120" /></label>
+              <label class="lp-field"><span>Email</span><input name="email" type="email" required autocomplete="email" maxlength="254" /></label>
+              <label class="lp-field"><span>Date you need it by <i>(optional)</i></span><input name="deadline" type="text" maxlength="80" placeholder="Launch on 12 March" /></label>
+              <label class="lp-field"><span>Budget</span>
+                <select name="budget"><option value="not-sure">Not sure yet</option><option value="under-1500">Under $1,500</option><option value="1500-4000">$1,500 to $4,000</option><option value="4000-10000">$4,000 to $10,000</option><option value="over-10000">Over $10,000</option></select></label>
+              <div class="full lp-submit">
+                <button type="submit" class="btn-solid">Send me the verdict</button>
+                <p class="lp-error" id="verdict-error" data-form-error role="alert"></p>
+                <Pause hours={24} what="your verdict" />
+                <p class="lp-small">Please don't send passwords. We use this to write your verdict and reply to you, nothing else. See the <a href="/privacy/">privacy policy</a>.</p>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <Sent id="verdict-sent" hours={24} what="Your verdict">
+          <p>An engineer opens your app and writes back with one answer and the reason. If we can't get past the login, we'll ask you one question by email.</p>
+        </Sent>
+
+        <aside class="lp-side" id="read" aria-label="Your first read">
+          <div class="lp-frame">
+            <img class="lp-organic" src="/images/framer/source/preview-organic.jpg" alt="" />
+            <div class="lp-ui">
+              <div class="lp-bar">
+                <svg viewBox="0 0 18 14" width="18" height="14" aria-hidden="true"><path d="M0 1.5h18M0 7h18M0 12.5h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+                <span>Verdict</span>
+              </div>
+              <p class="lp-crumb">Apps &gt; Your app</p>
+              <div class="lp-lean-row" role="status">
+                <p class="lp-lean" data-lean>Keep, fix or rebuild?</p>
+                <span class="lp-status" data-status data-level="mid">3 questions to go</span>
+              </div>
+              <div data-read hidden>
+                <h3 class="score-sub">Why it leans that way</h3>
+                <ol class="score-risks" data-reasons></ol>
+                <h3 class="score-sub">What that costs with us</h3>
+                <dl class="lp-dl read-next"><div><dt data-price></dt><dd><span data-offer></span></dd></div></dl>
+                <h3 class="score-sub">What an engineer will open</h3>
+                <ol class="score-risks" data-checks></ol>
+              </div>
+              <p class="lp-why" data-why>Answer the three questions. This fills in as you go, and no email is needed for it.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="site-section bg-black">
+    <div class="site-container">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <h2 class="lp-heading">What each answer leads to</h2>
+        <p class="lp-lead">The verdict is free. These are the prices if you want us to do the work after it.</p>
+      </div>
+      <ul class="lp-steps">
+        {answers.map((a) => (
+          <li><h3>{a.title}</h3><p>{a.text}</p><p class="price"><b>{a.offer.price}</b><br />{a.offer.name}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Proof
+    title="From the team behind these products"
+    intro="We take apps from prototype to real users. These are three of them."
+    items={[
+      { slug: "gotenderly", line: "A tender marketplace in Arabic and English, taken from prototype to working app." },
+      { slug: "pfp-avatars", line: "An AI avatar maker with accounts, saved images and background removal." },
+      { slug: "linked", line: "Our own product. It turns a LinkedIn export into a portfolio site." },
+    ]}
+  />
+</LeadShell>
+
+<style is:global>
+  #verdict { scroll-margin-top: 20px; }
+  .lp .lp-dl.read-next > div { display: block; padding: 8px 0 4px; font-size: 14px; line-height: 1.5; }
+  .lp .lp-dl.read-next dd { color: #434a3d; }
+  .lp .lp-dl.read-next dt { margin: 0 0 4px; color: #161a18; font-size: 24px; font-weight: 500; letter-spacing: -0.03em; white-space: nowrap; }
+  .lp .score-risks li { font-size: 14px; line-height: 1.5; }
+</style>
+
+<script>
+  import { brokeOptions, firstRead, type Broke, type Code, type Users } from "../lib/first-read";
+  import { setupLeadForm, showSent } from "../lib/lead-form";
+
+  const form = document.querySelector<HTMLFormElement>("#verdict-form")!;
+  const panel = document.querySelector<HTMLElement>("#read")!;
+  const at = (name: string) => panel.querySelector<HTMLElement>(`[data-${name}]`)!;
+  const peek = document.querySelector<HTMLElement>("[data-peek]")!;
+  const picked = (name: string) => new FormData(form).getAll(name).map(String);
+  const rows = (el: HTMLElement, items: string[]) =>
+    el.replaceChildren(...items.map((text) => {
+      const li = document.createElement("li");
+      li.append(Object.assign(document.createElement("span"), { textContent: text }));
+      return li;
+    }));
+
+  function read() {
+    const [code] = picked("code"), [users] = picked("users"), broke = picked("broke");
+    const left = [code, users, broke[0]].filter((x) => !x).length;
+    if (left) return { left, result: null };
+    return { left, result: firstRead({ code: code as Code, users: users as Users, broke: broke as Broke[] }) };
+  }
+  function render() {
+    const { left, result } = read();
+    at("read").hidden = !result;
+    const togo = `${left} question${left === 1 ? "" : "s"} to go`;
+    at("status").textContent = result ? "First read" : togo;
+    at("status").dataset.level = result?.level ?? "mid";
+    at("lean").textContent = result?.lean ?? "Keep, fix or rebuild?";
+    peek.textContent = result ? `Leans to: ${result.lean.toLowerCase()}` : togo;
+    at("why").textContent = result
+      ? "This only knows what you ticked. An engineer who opens the app may see it differently."
+      : "Answer the three questions. This fills in as you go, and no email is needed for it.";
+    if (!result) return;
+    rows(at("reasons"), result.reasons);
+    rows(at("checks"), result.checks);
+    at("price").textContent = result.next.price;
+    at("offer").textContent = `${result.next.name}. ${result.next.text}`;
+  }
+  form.addEventListener("change", (event) => {
+    const input = event.target as HTMLInputElement;
+    // "Nothing yet" and a real problem can't both be true.
+    if (input.name === "broke" && input.checked) {
+      form.querySelectorAll<HTMLInputElement>("[name=broke]").forEach((other) => {
+        if (other !== input && (input.value === "none" || other.value === "none")) other.checked = false;
+      });
+    }
+    if (["code", "users", "broke"].includes(input.name)) render();
+  });
+  render();
+
+  document.querySelector(".lp-peek")!.addEventListener("click", (event) => {
+    event.preventDefault();
+    panel.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  });
+  setupLeadForm(form, () => showSent(form, document.querySelector<HTMLElement>("#verdict-sent")!), () => {
+    const { result } = read();
+    const broke = picked("broke").map((id) => brokeOptions[id as Broke]);
+    return { ...(broke.length ? { broke } : {}), ...(result ? { firstRead: result.lean } : {}) };
+  });
+</script>
