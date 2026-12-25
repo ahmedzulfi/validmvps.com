@@ -3,13 +3,14 @@ import Layout from "../../layouts/Layout.astro";
 import Navbar from "../../components/Navbar.astro";
 import BlogProse from "../../components/BlogProse.astro";
 import Footer from "../../components/Footer.astro";
+import { caseStudies } from "../../data/work";
 
 const author = {
   name: "Ahmed Zulfiqar",
   title: "Founder & Lead Architect at ValidMVPs",
-  bio: "Ahmed Zulfiqar is the founder of ValidMVPs, a studio that turns ideas and Lovable or Replit prototypes into production software founders own. He has shipped 14 products across fintech, SaaS, events, and AI, and focuses on bridging the gap between raw ideas and production-grade execution.",
+  bio: `Ahmed Zulfiqar is the founder of ValidMVPs, a studio that turns ideas and Lovable or Replit prototypes into production software founders own. The studio's work page lists ${caseStudies.length} projects across marketplaces, SaaS, events, and AI, and he focuses on bridging the gap between raw ideas and production-grade execution.`,
   experience: [
-    "Shipped 14 production products for real operators.",
+    `${caseStudies.length} projects on the ValidMVPs work page, client work and our own.`,
     "Specialist in MERN stack and Agentic AI workflows.",
     "Technical consultant for seed-stage startups.",
   ],

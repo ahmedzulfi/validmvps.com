@@ -4,7 +4,7 @@
 
 ## Overview
 
-ValidMVPs is a fast-execution studio for early-stage SaaS founders. Primary work is production-grade software with 100% code ownership (MERN / Next.js + Supabase/PostgreSQL), secure auth, and investor-ready UI. Lovable export is a visible entry offer from $1,499, not the only product. Typical clients: non-technical founders with a Bubble/Replit/Lovable prototype and angel funding; speed-driven AI founders who need LLM, multi-agent, or RAG features; founders exiting AI builders who lack CI/CD, migrations, and auth. Delivery: 4–8 weeks. 14 products shipped. Founder: Ahmed Zulfiqar.
+ValidMVPs is a fast-execution studio for early-stage SaaS founders. Primary work is production-grade software with 100% code ownership (MERN / Next.js + Supabase/PostgreSQL), secure auth, and investor-ready UI. Lovable export is a visible entry offer from $1,499, not the only product. Typical clients: non-technical founders with a Bubble/Replit/Lovable prototype and angel funding; speed-driven AI founders who need LLM, multi-agent, or RAG features; founders exiting AI builders who lack CI/CD, migrations, and auth. Delivery: 4–8 weeks. The work page lists 9 projects, client work and our own. Founder: Ahmed Zulfiqar.
 
 ## Pages
 
@@ -32,8 +32,8 @@ ValidMVPs is a fast-execution studio for early-stage SaaS founders. Primary work
 - [/saudi-arabia/mvp-development/](/saudi-arabia/mvp-development/): MVP development in Saudi Arabia (Vision 2030, SAMA, ZATCA, NTDP MVPLab).
 - [/saudi-arabia/lovable-export/](/saudi-arabia/lovable-export/): Lovable export to production in Saudi Arabia.
 - [/saudi-arabia/replit-to-production/](/saudi-arabia/replit-to-production/): Replit to production in Saudi Arabia.
-- [/work/](/work/): Selected work — case studies including Gotenderly, Nova Pet Festival (Qatar), Syssel, EsGeniusAI, SafetyVoiceAI, Festigra, Festigro, Fluent, PfpAvatars, Linked, Orthodontics Align, and CourierDF.
-- [/work/gotenderly/](/work/gotenderly/): Gotenderly three-sided tender marketplace.
+- [/work/](/work/): Selected work — case studies including Gotenderly, Nova Pet Festival (Qatar), Festigra, Festigro, Fluent, PfpAvatars, Linked, Orthodontics Align, and CourierDF.
+- [/work/gotenderly/](/work/gotenderly/): Gotenderly tender marketplace, built in 2025, no longer online.
 - [/work/nova-pet-festival/](/work/nova-pet-festival/): Qatar Pet Festival bilingual event platform.
 - [/blog/](/blog/): Blog — guides on Lovable, Replit, AI-native development, startup execution, and technical due diligence.
 - [/author/ahmed-zulfiqar/](/author/ahmed-zulfiqar/): Author page for Ahmed Zulfiqar.

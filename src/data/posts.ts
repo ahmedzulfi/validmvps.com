@@ -351,7 +351,7 @@ export const posts = [
   {
     id: "building-in-public-mvp-lessons",
     data: {
-      title: "Building in Public: Lessons from 14 Shipped Products",
+      title: "Building in Public: Lessons from Products We've Built",
       excerpt:
         "The hard-earned patterns that separate winning startups from dreamers in the technical trenches.",
       publishDate: "2026-04-22",

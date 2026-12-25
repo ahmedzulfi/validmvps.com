@@ -7,6 +7,21 @@
       "permanent": true
     },
     {
+      "source": "/work/syssel/",
+      "destination": "/work/",
+      "permanent": true
+    },
+    {
+      "source": "/work/esgenius-ai/",
+      "destination": "/work/",
+      "permanent": true
+    },
+    {
+      "source": "/work/safety-voice-ai/",
+      "destination": "/work/",
+      "permanent": true
+    },
+    {
       "source": "/service/",
       "destination": "/services/",
       "permanent": true

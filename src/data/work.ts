@@ -30,25 +30,26 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "gotenderly",
     title: "Gotenderly",
-    headline: "Three-sided tender marketplace for a Qatar startup",
+    headline: "Tender marketplace for a Qatar startup",
     client: "Gotenderly",
     year: "2025",
+    status: "Now offline",
     category: "Marketplace",
     industry: "Procurement",
-    duration: "8 weeks",
+    duration: "15 weeks",
     location: "Qatar",
     summary:
-      "Built and launched a three-sided marketplace from concept to production, including user onboarding, vendor management, and marketplace operations.",
+      "A tender marketplace for a client in Qatar, with sign-up, posting, bidding, and separate dashboards for individuals and businesses. Built in 2025. No longer online.",
     overview:
-      "Gotenderly is a centralized tender marketplace. Individuals and businesses describe a job once, bidders reply instantly, then the buyer compares, negotiates, and awards. The product ships anonymous-until-award bidding, no listing fees, and a two-minute post flow.",
+      "Gotenderly was a tender marketplace. A person or business described a job once, bidders sent quotes, and the buyer compared them and chose one. It was designed in English and Arabic.",
     challenge:
-      "The core challenge was simplifying a complex, multi-step tendering workflow into a clear system without stripping essential functionality. Buyers were posting the same request across WhatsApp groups and getting noisy, incomparable quotes.",
+      "The core challenge was simplifying a complex, multi-step tendering workflow into a clear system without stripping essential functionality.",
     solution:
-      "We designed a structured, centralized platform with clean UX and modular architecture that streamlined posting, bidding, and award — live as a production product, not a prototype.",
+      "We designed one place to post a job, collect bids and choose one, for both individuals and businesses. The site is no longer online.",
     approach: [
-      "Mapped the three-sided flow: buyers, vendors, and awards",
+      "Mapped the steps from posting a job to choosing a bid",
       "Designed anonymous-until-award bidding to keep quotes honest",
-      "Shipped onboarding, vendor management, and a two-minute post flow",
+      "Built sign-up, a three-step form to post a job, bidding, and a dashboard",
     ],
     services: [
       "Marketplace Development",
@@ -58,22 +59,20 @@ export const caseStudies: CaseStudy[] = [
     highlights: [
       "Post once. Get multiple quotes.",
       "Anonymous until award",
-      "No fees on the core posting flow",
-      "Takes about two minutes to post a tender",
     ],
     images: [
       {
-        src: "/images/work/gotenderly.jpg",
-        alt: "Gotenderly tender marketplace landing page and post-tender flow",
+        src: "/images/v2/gotenderly.jpg",
+        alt: "Gotenderly home page and the first step of posting a tender",
       },
       {
         src: "/images/work/landing-pages.webp",
-        alt: "Gotenderly business dashboard for Desert Star Trading",
+        alt: "Two landing pages: an earlier ValidMVPs site and the Gotenderly home page",
       },
     ],
     seoTitle: "Gotenderly Marketplace Case Study | ValidMVPs",
     seoDescription:
-      "ValidMVPs built Gotenderly, a three-sided tender marketplace with onboarding, vendor management, and award operations.",
+      "Gotenderly was a tender marketplace built for a client in Qatar in 2025, in English and Arabic, with bidding and dashboards. It is no longer online.",
   },
   {
     slug: "nova-pet-festival",
@@ -119,108 +118,6 @@ export const caseStudies: CaseStudy[] = [
     seoTitle: "Nova Pet Festival Qatar Case Study | ValidMVPs",
     seoDescription:
       "Bilingual event platform for Qatar Pet Festival at The Pearl Island: QR tickets, vendors, parking, and 10K+ expected visitors.",
-  },
-  {
-    slug: "syssel",
-    title: "Syssel",
-    headline: "Norway’s all-in-one local services marketplace",
-    client: "Syssel Dev",
-    year: "2025",
-    category: "Marketplace",
-    industry: "Local services",
-    duration: "8 weeks",
-    location: "Norway",
-    summary:
-      "Norway’s first all-in-one platform for local services — a social trade network combining booking, payments, marketing, and community.",
-    overview:
-      "Syssel makes it easy for freelancers and small businesses to start, manage, and grow digitally, while giving customers a trusted way to discover and book local services. It digitalizes the local marketplace: simply, socially, and profitably. The product shipped as a mobile app listed on Google Play.",
-    challenge:
-      "Local service businesses in Norway were split across Instagram, cash, and generic booking tools with no shared community or payments layer.",
-    solution:
-      "We designed and engineered a marketplace MVP spanning booking, payments, marketing, and community, then packaged it for public Android distribution.",
-    services: [
-      "Marketplace Development",
-      "Product Design",
-      "Full-Stack Engineering",
-    ],
-    images: [
-      {
-        src: "/images/work/syssel.webp",
-        alt: "Syssel local services app on Google Play",
-      },
-    ],
-    seoTitle: "Syssel Marketplace App Case Study | ValidMVPs",
-    seoDescription:
-      "ValidMVPs built Syssel, Norway’s all-in-one local services marketplace with booking, payments, and community.",
-  },
-  {
-    slug: "esgenius-ai",
-    title: "EsGeniusAI",
-    headline: "Generative AI for ESG compliance and sustainability reporting",
-    client: "ESGenius.AI",
-    year: "2025",
-    category: "AI SaaS",
-    industry: "Climate tech",
-    duration: "8 weeks",
-    summary:
-      "Automated platform that simplifies Environmental, Social, and Governance (ESG) compliance and sustainability reporting with generative AI.",
-    overview:
-      "ESGenius.AI helps teams collect ESG data, generate reports, and stay on compliance while tracking environmental impact. The product includes demo and trial flows plus an operations dashboard for emissions, reports, and AI insights.",
-    challenge:
-      "Sustainability reporting was slow, manual, and hard to keep current across emissions scopes and regulatory checklists.",
-    solution:
-      "We designed a generative-AI reporting product: data collection, comprehensive reports, compliance status, and a dashboard covering total emissions, reports generated, and emissions-by-scope charts.",
-    services: [
-      "Marketplace Development",
-      "Product Design",
-      "Full-Stack Engineering",
-    ],
-    highlights: [
-      "Headline: Simplifying ESG Compliance with Generative AI",
-      "Dashboard metrics for emissions, reports, compliance, and data freshness",
-      "Request a demo and start free trial conversion paths",
-    ],
-    images: [
-      {
-        src: "/images/work/esgenius-ai.jpg",
-        alt: "ESGenius.AI ESG compliance dashboard and marketing site",
-      },
-    ],
-    seoTitle: "EsGeniusAI ESG Platform Case Study | ValidMVPs",
-    seoDescription:
-      "ValidMVPs built ESGenius.AI, a generative-AI platform for ESG compliance, emissions reporting, and sustainability dashboards.",
-  },
-  {
-    slug: "safety-voice-ai",
-    title: "SafetyVoiceAI",
-    headline: "Voice-first incident reporting for high-risk field teams",
-    client: "Safety Voice AI",
-    year: "2025",
-    category: "AI SaaS",
-    industry: "Industrial safety",
-    duration: "6 weeks",
-    summary:
-      "AI voice platform that improves incident reporting accuracy, field safety, and timely decisions in high-risk sectors.",
-    overview:
-      "SafetyVoiceAI lets field teams report incidents by voice instead of forms. The product is positioned for high-risk sectors where speed and accuracy of reporting change outcomes.",
-    challenge:
-      "Paper and after-the-fact incident forms lose detail and delay decisions when crews are on site.",
-    solution:
-      "We shipped a voice-enabled reporting product with a marketing site, demo funnel, and a narrative built around transforming safety through voice-enabled reporting.",
-    services: [
-      "Marketplace Development",
-      "Product Design",
-      "Full-Stack Engineering",
-    ],
-    images: [
-      {
-        src: "/images/work/safety-voice-ai.webp",
-        alt: "SafetyVoiceAI voice-enabled incident reporting website",
-      },
-    ],
-    seoTitle: "SafetyVoiceAI Case Study | ValidMVPs",
-    seoDescription:
-      "ValidMVPs built SafetyVoiceAI, an AI voice platform for incident reporting in high-risk field environments.",
   },
   {
     slug: "festigra",
