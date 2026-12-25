@@ -1,20 +1,20 @@
 import type { APIRoute } from "astro";
+import { isPrivateHost } from "../../lib/lead-origin";
 import { listLeads } from "../../lib/leads";
 
 /**
  * GET /api/leads?since=<ISO date> — read stored sign-ups.
  *
- * Only answers on *.vercel.app deployment URLs, which Vercel Authentication
- * protects (only Ahmed's Vercel account can open them). On the public domain
- * it returns 404, so nobody else can read leads.
+ * Only answers on the deployment's own generated URLs, which Vercel
+ * Authentication protects. Every other address gets a 404.
  */
 export const prerender = false;
 
 const JSON_HEADERS = { "Content-Type": "application/json", "Cache-Control": "no-store" };
 
 export const GET: APIRoute = async ({ request, url }) => {
-  const host = (request.headers.get("x-forwarded-host") || request.headers.get("host") || url.host).toLowerCase();
-  if (!host.endsWith(".vercel.app")) {
+  const host = request.headers.get("host") || url.host;
+  if (!isPrivateHost(host, process.env)) {
     return new Response("Not found", { status: 404 });
   }
   const sinceParam = url.searchParams.get("since");

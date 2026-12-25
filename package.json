@@ -11,6 +11,7 @@
     "build:dev": "astro build",
     "preview": "node --max-old-space-size=1024 ./node_modules/astro/bin/astro.mjs preview",
     "astro": "astro",
+    "test": "node --test tests/*.test.ts",
     "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {

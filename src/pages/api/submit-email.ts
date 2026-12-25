@@ -1,4 +1,5 @@
 import type { APIRoute } from "astro";
+import { originOf } from "../../lib/lead-origin";
 import { isEmail, saveLead } from "../../lib/leads";
 import { clientIp, isRateLimited } from "../../lib/ratelimit";
 
@@ -35,6 +36,7 @@ export const POST: APIRoute = async ({ request }) => {
     await saveLead({
       source: `Site: ${from || "email"}`,
       email: clean,
+      ...originOf(body),
       country: request.headers.get("x-vercel-ip-country") || undefined,
     });
     return reply(200, { success: true, message: "Email saved successfully" });
