@@ -886,7 +886,7 @@ export const geoLandings: Record<string, GeoLandingContent> = {
       },
       {
         title: "Marketplaces",
-        desc: "Two- and three-sided marketplaces with onboarding, listings, messaging and payouts, like the tender marketplace we built and launched for Gotenderly.",
+        desc: "Two- and three-sided marketplaces with onboarding, listings, messaging and payouts, like the tender marketplace we built for Gotenderly.",
       },
       {
         title: "Fintech and payments",
@@ -1170,7 +1170,7 @@ export const geoLandings: Record<string, GeoLandingContent> = {
       },
       {
         title: "Marketplaces",
-        desc: "Multi-sided marketplaces with bilingual listings, messaging and payouts, like the tender marketplace we built and launched in Qatar for Gotenderly.",
+        desc: "Multi-sided marketplaces with bilingual listings, messaging and payouts, like the tender marketplace we built in Qatar for Gotenderly.",
       },
     ],
     related: [

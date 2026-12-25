@@ -2,7 +2,7 @@
 import { caseStudies } from "../data/work";
 
 const slides = caseStudies
-  .filter((s) => ["gotenderly", "nova-pet-festival", "pfp-avatars", "syssel"].includes(s.slug))
+  .filter((s) => ["gotenderly", "nova-pet-festival", "pfp-avatars"].includes(s.slug))
   .map((study) => {
     const metrics = study.metrics?.slice(0, 2) ?? (
       study.result
@@ -32,8 +32,8 @@ const slides = caseStudies
             <span>Typical delivery for an investor-ready MVP</span>
           </div>
           <div>
-            <strong>14</strong>
-            <span>Production products shipped for real operators</span>
+            <strong>{caseStudies.length}</strong>
+            <span>Projects on our work page, client work and our own</span>
           </div>
         </div>
       </div>

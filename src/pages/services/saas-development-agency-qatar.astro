@@ -2,6 +2,7 @@
 import Layout from "../../layouts/Layout.astro";
 import Navbar from "../../components/Navbar.astro";
 import Footer from "../../components/Footer.astro";
+import { caseStudies } from "../../data/work";
 
 const services = [
   {
@@ -186,8 +187,8 @@ const faqSchema = JSON.stringify({
     <section class="w-full bg-white py-8 border-b border-black/5">
       <div class="w-full max-w-[1540px] px-6 md:px-[50px] mx-auto flex flex-wrap justify-center gap-8 md:gap-16 reveal-on-scroll">
         <div class="text-center">
-          <span class="font-bricolage text-3xl font-bold text-[#0D1B15] block">14</span>
-          <span class="font-inter text-xs text-black/50 uppercase tracking-wider">Products Shipped</span>
+          <span class="font-bricolage text-3xl font-bold text-[#0D1B15] block">{caseStudies.length}</span>
+          <span class="font-inter text-xs text-black/50 uppercase tracking-wider">Projects on our work page</span>
         </div>
         <div class="text-center">
           <span class="font-bricolage text-3xl font-bold text-[#0D1B15] block">4-8</span>

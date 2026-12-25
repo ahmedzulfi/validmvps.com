@@ -6,6 +6,7 @@ import ContentAngles from "../components/ContentAngles.astro";
 import CtaBand from "../components/CtaBand.astro";
 import Footer from "../components/Footer.astro";
 import { faqs } from "../data/faqs";
+import { caseStudies } from "../data/work";
 
 const aboutSchema = JSON.stringify({
   "@context": "https://schema.org",
@@ -145,10 +146,10 @@ const aboutSchema = JSON.stringify({
                 <!-- Stat 1 -->
                 <div class="bg-[#161A18] border border-[#2F3126]/60 rounded-[20px] p-5 sm:p-6 flex flex-col justify-between min-h-[180px] sm:min-h-[190px]">
                   <span class="text-[#F3FFC9] text-[32px] sm:text-[40px] md:text-[44px] font-normal leading-none tracking-tight">
-                    14
+                    {caseStudies.length}
                   </span>
                   <p class="text-[#A9AD9B] text-[13px] sm:text-[14px] leading-tight m-0">
-                    Products<br />shipped
+                    Projects on<br />our work page
                   </p>
                 </div>
 
