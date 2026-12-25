@@ -10,7 +10,7 @@ const lead = {
   email: "dana@example.com",
   name: "Dana\r\nBcc: x@example.com",
   need: "Help with my app",
-  answers: { stage: "lovable", budget: "", unticked: ["a", "b"] },
+  answers: { stage: "lovable", budget: "", unticked: ["a", "b"], builtWith: "replit" },
   page: "/contact/",
 };
 const env = { RESEND_API_KEY: "k", VERCEL_ENV: "production" };
@@ -38,6 +38,9 @@ test("origin keeps known tags and drops the rest", () => {
 test("the email is readable and its subject stays on one line", () => {
   const mail = leadEmail(lead);
   assert.ok(!/[\r\n]/.test(mail.subject));
+  assert.match(mail.subject, /\(project brief\)$/);
+  assert.match(mail.text, /^Form: project brief\n/);
+  assert.match(mail.text, /\nbuilt with: replit\n/);
   assert.match(mail.text, /What they wrote:\nHelp with my app/);
   assert.match(mail.text, /unticked: a, b/);
   assert.ok(!mail.text.includes("budget"));
