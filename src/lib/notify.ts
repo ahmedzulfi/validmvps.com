@@ -35,6 +35,15 @@ export async function notifyOwner(
   env: Record<string, string | undefined> = process.env,
   send: typeof fetch = fetch,
 ): Promise<"sent" | "off" | "failed"> {
+  // TEST BRANCH ONLY, never merge: pretend the email service is broken, chosen by the form's company/need text.
+  const say = `${lead.company || ""} ${lead.need || ""}`;
+  if (env.VERCEL_ENV === "production") return "off";
+  console.log("TEST email\n" + JSON.stringify(leadEmail(lead)));
+  if (say.includes("DOWN-REFUSED")) env = { ...env, RESEND_API_KEY: "not-a-real-key" };
+  if (say.includes("DOWN-SILENT")) {
+    env = { ...env, RESEND_API_KEY: "not-a-real-key" };
+    send = ((_u: string, init: RequestInit) => fetch("https://10.255.255.1/", init)) as typeof fetch;
+  }
   if (!env.RESEND_API_KEY) return "off";
   try {
     const { subject, text } = leadEmail(lead);
