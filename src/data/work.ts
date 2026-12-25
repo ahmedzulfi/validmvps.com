@@ -194,15 +194,15 @@ export const caseStudies: CaseStudy[] = [
     year: "2025",
     category: "AI SaaS",
     industry: "Customer support",
-    duration: "6 weeks",
+    duration: "In progress",
     summary:
-      "AI-powered platform for businesses to create, customize, and deploy intelligent chatbots on their websites.",
+      "AI chatbot builder for business websites. Still being built.",
     overview:
-      "Fluent lets teams train a chatbot on documents, FAQs, and website links, set personality, and embed it with a single line of code. The builder includes agent setup, usage, workspace settings, credits, and billing.",
+      "Fluent is designed to let teams train a chatbot on documents, FAQs, and website links, set personality, and embed it with a single line of code. The builder screens cover agent setup, usage, workspace settings, and credits. It isn't finished yet.",
     challenge:
       "Businesses wanted automated support and on-site Q&A without standing up their own AI stack.",
     solution:
-      "We delivered a chatbot creation platform with AI integrations, customizable workflows, website embedding, an onboarding flow (fetch content from a URL or set up manually), and a credits/usage/billing dashboard.",
+      "We're building a chatbot creation platform with website embedding, an onboarding flow (fetch content from a URL or set up manually), and a credits and usage dashboard.",
     services: [
       "AI Integration",
       "SaaS Development",
@@ -213,7 +213,7 @@ export const caseStudies: CaseStudy[] = [
     highlights: [
       "Add an AI chatbot to a website in minutes",
       "Train on documents, FAQs, and links",
-      "Credits, usage, and projected cost in the billing view",
+      "Credits and usage in one view",
     ],
     images: [
       {
@@ -222,12 +222,12 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         src: "/images/work/fluent-builder.webp",
-        alt: "Fluent agent builder, chat widget, and billing screens",
+        alt: "Fluent agent builder and chat widget screens",
       },
     ],
     seoTitle: "Fluent AI Chatbot Builder Case Study | ValidMVPs",
     seoDescription:
-      "ValidMVPs built Fluent, an AI chatbot builder with document training, embed code, usage metering, and billing.",
+      "Fluent is an AI chatbot builder that ValidMVPs is working on, with document training and an embed code. Not finished yet.",
   },
   {
     slug: "pfp-avatars",
