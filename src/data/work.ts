@@ -246,7 +246,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     images: [
       {
-        src: "/images/work/fluent.jpg",
+        src: "/images/work/fluent.webp",
         alt: "Fluent AI chatbot marketing site and dashboard",
       },
       {
@@ -348,7 +348,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     images: [
       {
-        src: "/images/work/festigra.jpg",
+        src: "/images/work/festigra.webp",
         alt: "Festigra admin dashboard for event ticketing operations",
       },
     ],
