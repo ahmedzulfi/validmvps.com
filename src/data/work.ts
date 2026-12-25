@@ -1,6 +1,23 @@
 export type WorkMetric = { label: string; value: string };
 export type WorkImage = { src: string; alt: string };
 
+/** A small thing visitors can try, drawn by CaseStudyStory.astro. */
+export type StoryTry = "contact-filter" | "hidden-bidder";
+export type StoryStep = { title: string; body: string; image?: WorkImage; tryIt?: StoryTry };
+export type Story = {
+  facts: { label: string; value: string }[];
+  shot: WorkImage & { caption: string };
+  start: { title: string; body: string[] };
+  /** Problems and how each was solved, one card each. */
+  steps?: { title: string; items: StoryStep[] };
+  /** The way through a product, left to right. */
+  path?: { title: string; body: string; stops: { title: string; body: string }[] };
+  partsTitle: string;
+  parts: { title: string; items: string[] }[];
+  note?: string;
+  next: { title: string; body: string; href: string; cta: string };
+};
+
 export type CaseStudy = {
   slug: string;
   title: string;
@@ -22,6 +39,8 @@ export type CaseStudy = {
   result?: WorkMetric;
   highlights?: string[];
   images: WorkImage[];
+  /** When set, the page tells the project as a story instead of the short layout. */
+  story?: Story;
   seoTitle: string;
   seoDescription: string;
 };
@@ -30,204 +49,88 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "gotenderly",
     title: "Gotenderly",
-    headline: "Tender marketplace for a Qatar startup",
+    headline: "From a v0 prototype to a working tender marketplace",
     client: "Gotenderly",
     year: "2025",
-    status: "Now offline",
     category: "Marketplace",
     industry: "Procurement",
-    duration: "15 weeks",
+    duration: "August to November 2025",
     location: "Qatar",
     summary:
-      "A tender marketplace for a client in Qatar, with sign-up, posting, bidding, and separate dashboards for individuals and businesses. Built in 2025. No longer online.",
+      "Post a job once, get quotes from several bidders, pick one. It started as screens made in v0. We built the real web app and the admin panel, in English and Arabic.",
     overview:
-      "Gotenderly was a tender marketplace. A person or business described a job once, bidders sent quotes, and the buyer compared them and chose one. It was designed in English and Arabic.",
+      "Gotenderly was a tender marketplace for Qatar. You described a job once, bidders sent quotes, and you compared them and chose one.",
     challenge:
-      "The core challenge was simplifying a complex, multi-step tendering workflow into a clear system without stripping essential functionality.",
+      "The v0 prototype had every screen and nothing behind them. No accounts, no bids, no payments.",
     solution:
-      "We designed one place to post a job, collect bids and choose one, for both individuals and businesses. The site is no longer online.",
-    approach: [
-      "Mapped the steps from posting a job to choosing a bid",
-      "Designed anonymous-until-award bidding to keep quotes honest",
-      "Built sign-up, a three-step form to post a job, bidding, and a dashboard",
-    ],
-    services: [
-      "Marketplace Development",
-      "Product Design",
-      "Full-Stack Engineering",
-    ],
-    highlights: [
-      "Post once. Get multiple quotes.",
-      "Anonymous until award",
-    ],
-    images: [
-      {
-        src: "/images/v2/gotenderly.jpg",
-        alt: "Gotenderly home page and the first step of posting a tender",
-      },
-      {
-        src: "/images/work/landing-pages.webp",
-        alt: "Two landing pages: an earlier ValidMVPs site and the Gotenderly home page",
-      },
-    ],
-    seoTitle: "Gotenderly Marketplace Case Study | ValidMVPs",
-    seoDescription:
-      "Gotenderly was a tender marketplace built for a client in Qatar in 2025, in English and Arabic, with bidding and dashboards. It is no longer online.",
-  },
-  {
-    slug: "nova-pet-festival",
-    title: "Nova Pet Festival",
-    headline: "Bilingual event platform for Qatar’s first international pet festival",
-    client: "Qatar Pet Festival / Nova Paw Festival",
-    year: "2025",
-    category: "Events",
-    industry: "Events",
-    duration: "6 weeks",
-    location: "The Pearl Island, Qatar",
-    result: { value: "10K+", label: "expected visitors" },
-    summary:
-      "Full-stack event platform for Qatar’s first international pet festival: bilingual support, attendee registration, QR tickets, vendors, parking, and admin tools.",
-    overview:
-      "Nova Paw Festival is an international pet event with championship competitions, fashion shows, grooming battles, adoption zones, vet talks, live entertainment, and family experiences. ValidMVPs developed and deployed the event platform used for registration and operations.",
-    challenge:
-      "A first-edition international festival at The Pearl Island needed one system for tickets, vendors, parking, and staff — in English and Arabic — not a stack of spreadsheets.",
-    solution:
-      "We shipped a bilingual (EN/AR) full-stack platform with attendee registration, QR ticket generation, vendor management, parking management, and administrative tools.",
-    services: [
-      "Marketplace Development",
-      "Product Design",
-      "Full-Stack Engineering",
-    ],
+      "We rebuilt it as a real app: sign-up, posting, bidding, chat, payments and business checks, with a separate admin panel to run it.",
+    services: ["Web app", "Admin panel", "Product design"],
     metrics: [
-      { label: "International competitions", value: "6" },
-      { label: "Expected visitors", value: "10K+" },
-      { label: "Festival days", value: "2" },
-      { label: "Champion cups", value: "48" },
-    ],
-    highlights: [
-      "Arabic / English language toggle",
-      "WKU and WCF international judges",
-      "Hosted at pet park, The Pearl Island, Qatar",
+      { value: "2", label: "apps, one for users and one for the team running it" },
+      { value: "2", label: "languages, English and Arabic" },
     ],
     images: [
       {
-        src: "/images/work/nova-pet-festival.webp",
-        alt: "Nova Paw Festival Qatar bilingual event website",
+        src: "/images/work/gotenderly-dashboard.webp",
+        alt: "Gotenderly business dashboard with bids, tenders and deadlines",
       },
     ],
-    seoTitle: "Nova Pet Festival Qatar Case Study | ValidMVPs",
+    story: {
+      facts: [
+        { label: "Client", value: "Gotenderly, Qatar" },
+        { label: "What we built", value: "Web app and admin panel" },
+        { label: "Built", value: "August to November 2025" },
+        { label: "Languages", value: "English and Arabic" },
+      ],
+      shot: {
+        src: "/images/work/gotenderly-dashboard.webp",
+        alt: "Gotenderly business dashboard with bids, tenders and deadlines",
+        caption: "The business dashboard, filled with sample data.",
+      },
+      start: {
+        title: "It looked finished. Nothing worked yet.",
+        body: [
+          "In July 2025 Gotenderly was a prototype made in v0. It had dashboards, chat screens and tender pages, and all of it ran on made-up data. You could click around, but you couldn't sign up, post a job or place a bid.",
+          "In August we started the real app in a clean project. The prototype stayed useful as a drawing of what the founder wanted.",
+        ],
+      },
+      steps: { title: "Three problems the prototype didn't show", items: [
+        {
+          title: "People won't sign up just to try a form",
+          body: "So the form comes first. You write your tender on the home page in three short steps, and create an account at the end. The tender is saved and moves into your new account.",
+          image: {
+            src: "/images/work/gotenderly-home.webp",
+            alt: "Gotenderly home page with the first step of posting a tender",
+          },
+        },
+        {
+          title: "A marketplace loses the deal when people swap numbers",
+          body: "Before a tender or a question is posted, the app reads it. If it finds a phone number, an email or a link, it stops the post and says why.",
+          tryIt: "contact-filter",
+        },
+        {
+          title: "Buyers go for the name they already know",
+          body: "Bidders can hide their name. The buyer sees the price and the plan first, and the name shows once a bid is accepted.",
+          tryIt: "hidden-bidder",
+        },
+      ] },
+      partsTitle: "The rest of what we built",
+      parts: [
+        { title: "For people posting jobs", items: ["Tenders with a budget, a photo and a deadline", "Questions and answers on each tender", "Live chat with the chosen bidder", "Reviews after the work is done"] },
+        { title: "For businesses bidding", items: ["Company profile and document check", "Browse, save and bid on tenders", "Card payments through Tap", "Bid history and charts"] },
+        { title: "For the team running it", items: ["Users and company documents", "Tenders, bids and categories", "Payments list", "Blog and notifications"] },
+      ],
+      note: "Gotenderly is no longer online, so these screens come from the build. We don't have its usage numbers, so you won't find any here.",
+      next: {
+        title: "Got a prototype from v0, Lovable or Replit?",
+        body: "Send us the link. We'll tell you what to keep, what to fix and what to rebuild.",
+        href: "/verdict/",
+        cta: "Get a free verdict",
+      },
+    },
+    seoTitle: "Gotenderly: v0 Prototype to Working Marketplace | ValidMVPs",
     seoDescription:
-      "Bilingual event platform for Qatar Pet Festival at The Pearl Island: QR tickets, vendors, parking, and 10K+ expected visitors.",
-  },
-  {
-    slug: "festigra",
-    title: "Festigra",
-    headline: "Event ticketing marketplace with an operations control deck",
-    client: "Festigra",
-    year: "2026",
-    category: "Events",
-    industry: "Ticketing",
-    duration: "8 weeks",
-    location: "Lahore, Karachi, Islamabad — Pakistan",
-    summary:
-      "Pakistan-based event ticketing platform for concerts, workshops, conferences, culture, and sports — plus an admin control deck for operations.",
-    overview:
-      "Festigra lets users discover, register, and buy tickets across Pakistani cities. The admin deck covers events, stories, tickets and orders, customers, providers, bookings, calendar, chat, finances, payouts, marketing, WhatsApp, an AI assistant, analytics, and reviews.",
-    challenge:
-      "Event discovery and ticketing in Pakistan were fragmented. Operators needed KYC, payouts, fraud alerts, and support in one place.",
-    solution:
-      "We built a marketplace plus an operations dashboard: users, events, revenue, bookings, pending KYC, payouts, support tickets, and fraud alerts, with role breakdowns for super admin, providers, organizers, and staff.",
-    services: [
-      "Marketplace Development",
-      "Product Design",
-      "Full-Stack Engineering",
-    ],
-    images: [
-      {
-        src: "/images/work/festigra.jpg",
-        alt: "Festigra admin dashboard for event ticketing operations",
-      },
-    ],
-    seoTitle: "Festigra Ticketing Platform Case Study | ValidMVPs",
-    seoDescription:
-      "ValidMVPs built Festigra, a Pakistan event ticketing marketplace with KYC, payouts, WhatsApp, and an AI assistant.",
-  },
-  {
-    slug: "festigro",
-    title: "Festigro",
-    headline: "Festival management SaaS from planning through live operations",
-    client: "Our own project",
-    year: "2026",
-    category: "SaaS",
-    industry: "Events",
-    duration: "Ongoing",
-    summary:
-      "Festival management SaaS for organizers: registrations, QR tickets, vendors, parking, multilingual support, and a centralized operations dashboard.",
-    overview:
-      "Festigro is a platform for creating and running large festivals from planning through execution. It includes attendee registration, QR-code ticketing, vendor and parking management, multilingual support, and admin control.",
-    challenge:
-      "Large festivals were run on spreadsheets and disconnected tools, which created registration bottlenecks and ticket-verification failures.",
-    solution:
-      "We built a complete festival-management SaaS with a monthly planner, KYC-verified profiles, role-based user management, and finance/growth tools (payouts, marketing) in one dashboard.",
-    services: [
-      "AI Integration",
-      "SaaS Development",
-      "UX Optimization",
-      "Full-Stack Engineering",
-      "Technical Architecture",
-    ],
-    images: [
-      {
-        src: "/images/work/festigro.webp",
-        alt: "Festigro festival management calendar, KYC, and user admin",
-      },
-    ],
-    seoTitle: "Festigro Festival SaaS Case Study | ValidMVPs",
-    seoDescription:
-      "ValidMVPs built Festigro, a multilingual festival SaaS with QR tickets, vendors, parking, and a centralized dashboard.",
-  },
-  {
-    slug: "fluent",
-    title: "Fluent",
-    headline: "AI chatbot builder trained on docs, FAQs, and a live site",
-    client: "Anonymous",
-    year: "2025",
-    category: "AI SaaS",
-    industry: "Customer support",
-    duration: "In progress",
-    summary:
-      "AI chatbot builder for business websites. Still being built.",
-    overview:
-      "Fluent is designed to let teams train a chatbot on documents, FAQs, and website links, set personality, and embed it with a single line of code. The builder screens cover agent setup, usage, workspace settings, and credits. It isn't finished yet.",
-    challenge:
-      "Businesses wanted automated support and on-site Q&A without standing up their own AI stack.",
-    solution:
-      "We're building a chatbot creation platform with website embedding, an onboarding flow (fetch content from a URL or set up manually), and a credits and usage dashboard.",
-    services: [
-      "AI Integration",
-      "SaaS Development",
-      "UX Optimization",
-      "Full-Stack Engineering",
-      "Technical Architecture",
-    ],
-    highlights: [
-      "Add an AI chatbot to a website in minutes",
-      "Train on documents, FAQs, and links",
-      "Credits and usage in one view",
-    ],
-    images: [
-      {
-        src: "/images/work/fluent.jpg",
-        alt: "Fluent AI chatbot marketing site and dashboard",
-      },
-      {
-        src: "/images/work/fluent-builder.webp",
-        alt: "Fluent agent builder and chat widget screens",
-      },
-    ],
-    seoTitle: "Fluent AI Chatbot Builder Case Study | ValidMVPs",
-    seoDescription:
-      "Fluent is an AI chatbot builder that ValidMVPs is working on, with document training and an embed code. Not finished yet.",
+      "How ValidMVPs turned a v0 prototype into a tender marketplace for Qatar with bidding, chat, payments and an admin panel, in English and Arabic.",
   },
   {
     slug: "pfp-avatars",
@@ -237,25 +140,20 @@ export const caseStudies: CaseStudy[] = [
     year: "2025",
     category: "AI SaaS",
     industry: "AI",
-    duration: "4 weeks",
+    duration: "May to July 2025",
     location: "Qatar",
-    result: { value: "45%", label: "drop-off reduced in the processing flow" },
     summary:
-      "AI-driven avatar product that turns a photo into a stylized profile picture, taken from an early idea to a production-ready platform.",
+      "Upload one photo and get a profile picture in the style you pick. We built the app and the server behind it.",
     overview:
-      "PfpAvatars lets users generate personalized profile pictures from a single uploaded photo. We audited onboarding, generation behavior, and credit-based conversion, then rebuilt the product around a reliable create flow instead of a demo notebook.",
+      "PfpAvatars makes profile pictures from a single photo. People sign up, pick a style, and their pictures are saved to their account.",
     challenge:
-      "The AI pipeline had inconsistent inference times, credit usage had to stay accurate across services, and drop-off during processing was high.",
+      "AI image models can take a while and sometimes fail. The app had to keep people informed and keep their credits right.",
     solution:
-      "We refined onboarding and style selection, introduced a clear credit model, and optimized the dashboard so generation felt fast and trustworthy even when inference lagged.",
+      "We built sign-up, style selection, credits, saved images and background removal around the image model.",
     approach: [
-      "Designed a conversion-focused avatar generation flow",
+      "Designed the flow from photo to finished picture",
       "Implemented a credit system for usage and monetization",
       "Integrated auth, image storage, and AI generation workflows",
-    ],
-    metrics: [
-      { value: "3.2x", label: "increase in successful avatar generations" },
-      { value: "45%", label: "reduction in drop-off during processing" },
     ],
     services: [
       "Product Development",
@@ -272,7 +170,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     seoTitle: "PfpAvatars AI Case Study | ValidMVPs",
     seoDescription:
-      "ValidMVPs took PfpAvatars from concept to a production AI avatar generator with scalable architecture.",
+      "PfpAvatars turns one photo into a styled profile picture. ValidMVPs built the app and backend in 2025, with accounts, credits and saved images.",
   },
   {
     slug: "linked",
@@ -318,23 +216,65 @@ export const caseStudies: CaseStudy[] = [
       "ValidMVPs built Linked, an AI website builder that converts a LinkedIn export into a live personal site.",
   },
   {
+    slug: "fluent",
+    title: "Fluent",
+    headline: "AI chatbot builder trained on docs, FAQs, and a live site",
+    client: "Anonymous",
+    year: "2025",
+    category: "AI SaaS",
+    industry: "Customer support",
+    duration: "In progress",
+    summary:
+      "AI chatbot builder for business websites. Still being built.",
+    overview:
+      "Fluent is designed to let teams train a chatbot on documents, FAQs, and website links, set personality, and embed it with a single line of code. The builder screens cover agent setup, usage, workspace settings, and credits. It isn't finished yet.",
+    challenge:
+      "Businesses wanted automated support and on-site Q&A without standing up their own AI stack.",
+    solution:
+      "We're building a chatbot creation platform with website embedding, an onboarding flow (fetch content from a URL or set up manually), and a credits and usage dashboard.",
+    services: [
+      "AI Integration",
+      "SaaS Development",
+      "UX Optimization",
+      "Full-Stack Engineering",
+      "Technical Architecture",
+    ],
+    highlights: [
+      "Add an AI chatbot to a website in minutes",
+      "Train on documents, FAQs, and links",
+      "Credits and usage in one view",
+    ],
+    images: [
+      {
+        src: "/images/work/fluent.jpg",
+        alt: "Fluent AI chatbot marketing site and dashboard",
+      },
+      {
+        src: "/images/work/fluent-builder.webp",
+        alt: "Fluent agent builder and chat widget screens",
+      },
+    ],
+    seoTitle: "Fluent AI Chatbot Builder Case Study | ValidMVPs",
+    seoDescription:
+      "Fluent is an AI chatbot builder that ValidMVPs is working on, with document training and an embed code. Not finished yet.",
+  },
+  {
     slug: "orthodontics-align",
     title: "Orthodontics Align",
-    headline: "Clinic booking and aligner manufacturing in one product",
+    headline: "A site for an aligner maker, with booking and an appointments dashboard",
     client: "Orthodontics Align",
     year: "2026",
     status: "In development",
     category: "Healthcare",
     industry: "Orthodontics",
-    duration: "In development",
     summary:
-      "Appointment and clinic platform for orthodontic practices, plus a manufacturing-facing site for premium dental aligners and 3D treatment planning.",
+      "A company site for a maker of dental aligners. Patients can book a visit, and staff see the bookings in a dashboard. Still being built.",
     overview:
-      "A full appointment management system for schedules, patient bookings, consultations, and daily clinic operations. The public site covers high-precision aligner manufacturing, 3D treatment planning, and STL delivery.",
+      "The public site explains aligner making, 3D treatment planning and STL delivery. Behind it, staff get a calendar and a list of booking requests.",
     challenge:
       "The clinic needed to replace manual scheduling, cut appointment conflicts, and let patients book without calling the front desk.",
     solution:
-      "We are building booking flows, clinic workflows, an interactive calendar, recent-requests tables, and a marketing site with Book Now as the primary action.",
+      "We are building the site with Book Now as the main button, and a dashboard with a calendar and recent requests.",
     services: [
       "Product Development",
       "AI Integration",
@@ -350,17 +290,16 @@ export const caseStudies: CaseStudy[] = [
     ],
     seoTitle: "Orthodontics Align Booking Platform | ValidMVPs",
     seoDescription:
-      "ValidMVPs is building Orthodontics Align: clinic booking, 3D treatment planning, and aligner manufacturing workflows.",
+      "ValidMVPs is building a site for a dental aligner maker, with online booking and an appointments dashboard.",
   },
   {
     slug: "courierdf",
     title: "CourierDF",
     headline: "Logistics marketplace for courier jobs, drivers, and companies",
     client: "CourierDF",
-    year: "2025",
+    year: "2026",
     category: "Logistics",
     industry: "Logistics",
-    duration: "6 weeks",
     summary:
       "Logistics marketplace connecting courier jobs, drivers, and companies — plus a booking flow with scheduled pickup and live route preview.",
     overview:
@@ -383,6 +322,73 @@ export const caseStudies: CaseStudy[] = [
     seoTitle: "CourierDF Logistics Marketplace | ValidMVPs",
     seoDescription:
       "ValidMVPs designed CourierDF, a logistics marketplace for courier jobs, drivers, companies, and scheduled bookings.",
+  },
+  {
+    slug: "festigra",
+    title: "Festigra",
+    headline: "Design concept: event tickets for Pakistan, with a dashboard to run it",
+    client: "Our own concept",
+    year: "2026",
+    status: "Design concept",
+    category: "Events",
+    industry: "Ticketing",
+    location: "Lahore, Karachi, Islamabad — Pakistan",
+    summary:
+      "A design for an event ticket app covering concerts, workshops, culture and sports, plus the dashboard a team would need to run it.",
+    overview:
+      "The idea: people find events in their city and buy tickets. The dashboard covers events, orders, organizers, payouts, support and reviews.",
+    challenge:
+      "Event discovery and ticketing in Pakistan were fragmented. Operators needed KYC, payouts, fraud alerts, and support in one place.",
+    solution:
+      "We designed the ticket shop and the dashboard side by side, with separate views for organizers, staff and admins.",
+    services: [
+      "Marketplace Development",
+      "Product Design",
+      "Full-Stack Engineering",
+    ],
+    images: [
+      {
+        src: "/images/work/festigra.jpg",
+        alt: "Festigra admin dashboard for event ticketing operations",
+      },
+    ],
+    seoTitle: "Festigra Ticketing Design Concept | ValidMVPs",
+    seoDescription:
+      "Festigra is a design concept by ValidMVPs for event tickets in Pakistan, with a dashboard for organizers and admins.",
+  },
+  {
+    slug: "festigro",
+    title: "Festigro",
+    headline: "Design concept: one place to plan and run a festival",
+    client: "Our own concept",
+    year: "2026",
+    status: "Design concept",
+    category: "SaaS",
+    industry: "Events",
+    summary:
+      "A design for a tool that helps organizers run a festival: sign-ups, QR tickets, vendors and parking in one dashboard.",
+    overview:
+      "The idea: one dashboard to plan a festival and run it on the day, in more than one language.",
+    challenge:
+      "Large festivals were run on spreadsheets and disconnected tools, which created registration bottlenecks and ticket-verification failures.",
+    solution:
+      "We designed a monthly planner, checked profiles, staff roles and payouts as one product.",
+    services: [
+      "AI Integration",
+      "SaaS Development",
+      "UX Optimization",
+      "Full-Stack Engineering",
+      "Technical Architecture",
+    ],
+    images: [
+      {
+        src: "/images/work/festigro.webp",
+        alt: "Festigro festival management calendar, KYC, and user admin",
+      },
+    ],
+    seoTitle: "Festigro Festival Design Concept | ValidMVPs",
+    seoDescription:
+      "Festigro is a design concept by ValidMVPs for running festivals: sign-ups, QR tickets, vendors and parking in one dashboard.",
   },
 ];
 

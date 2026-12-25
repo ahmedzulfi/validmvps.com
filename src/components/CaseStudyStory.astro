@@ -1,0 +1,231 @@
+---
+/** The body of a case study told as a story. Text lives in src/data/work.ts. */
+import type { Story } from "../data/work";
+interface Props { story: Story; }
+const { story } = Astro.props;
+const bids = [
+  { name: "Northside Cooling", price: "4,200", plan: "Three days, parts included" },
+  { name: "Harbour Air", price: "4,650", plan: "Two days, one year of cover" },
+  { name: "Cedar Services", price: "5,100", plan: "Next day, two technicians" },
+];
+const tries = ["AC unit needs a service in Al Sadd before Friday", "Call me on 5512 3456 for the details", "Photos are on mysite.com"];
+---
+
+<div class="cs">
+  <dl class="cs-wrap cs-facts">
+    {story.facts.map((f) => (<div><dt>{f.label}</dt><dd>{f.value}</dd></div>))}
+  </dl>
+
+  <figure class="cs-wrap cs-shot">
+    <img src={story.shot.src} alt={story.shot.alt} width="2000" height="1116" loading="eager" />
+    <figcaption>{story.shot.caption}</figcaption>
+  </figure>
+
+  <section class="cs-wrap cs-start">
+    <h2>{story.start.title}</h2>
+    <div>{story.start.body.map((p) => (<p>{p}</p>))}</div>
+  </section>
+
+  {story.path && (
+    <section class="cs-wrap cs-path">
+      <h2>{story.path.title}</h2>
+      <p class="cs-lead">{story.path.body}</p>
+      <ol>
+        {story.path.stops.map((s) => (<li><h3>{s.title}</h3><p>{s.body}</p></li>))}
+      </ol>
+    </section>
+  )}
+
+  {story.steps && (
+    <section class="cs-wrap cs-steps">
+      <h2>{story.steps.title}</h2>
+      {story.steps.items.map((s) => (
+        <article>
+          <div class="cs-say">
+            <h3>{s.title}</h3>
+            <p>{s.body}</p>
+          </div>
+          {s.image && (<div class="cs-see"><img src={s.image.src} alt={s.image.alt} width="1023" height="618" loading="lazy" /></div>)}
+          {s.tryIt === "contact-filter" && (
+            <div class="cs-see cs-try" data-filter>
+              <label for="cs-text">Write a tender. Try adding a phone number.</label>
+              <textarea id="cs-text" rows="3" maxlength="240">{tries[1]}</textarea>
+              <p class="cs-out" role="status" data-out></p>
+              <div class="cs-picks">
+                {tries.map((t) => (<button type="button" data-text={t}>{t}</button>))}
+              </div>
+              <p class="cs-small">A small copy of the check, made for this page.</p>
+            </div>
+          )}
+          {s.tryIt === "hidden-bidder" && (
+            <div class="cs-see cs-try" data-bids>
+              <p class="cs-label">Three bids for one AC job. Accept one.</p>
+              <ul>
+                {bids.map((b) => (
+                  <li data-name={b.name}>
+                    <div><b data-who>Name hidden</b><span>{b.plan}</span></div>
+                    <strong>{b.price} QAR</strong>
+                    <button type="button">Accept</button>
+                  </li>
+                ))}
+              </ul>
+              <p class="cs-small">Sample bids and made-up names.</p>
+            </div>
+          )}
+        </article>
+      ))}
+    </section>
+  )}
+
+  <section class="cs-wrap cs-parts">
+    <h2>{story.partsTitle}</h2>
+    <div>
+      {story.parts.map((p) => (
+        <div><h3>{p.title}</h3><ul>{p.items.map((i) => (<li>{i}</li>))}</ul></div>
+      ))}
+    </div>
+    {story.note && (<p class="cs-note">{story.note}</p>)}
+  </section>
+
+  <section class="cs-wrap">
+    <div class="cs-next">
+      <div>
+        <h2>{story.next.title}</h2>
+        <p>{story.next.body}</p>
+      </div>
+      <a href={story.next.href}>{story.next.cta}</a>
+    </div>
+  </section>
+</div>
+
+<style is:global>
+  .cs { background: #000; padding-bottom: 24px; }
+  .cs-wrap { width: 100%; max-width: 1400px; margin: 0 auto; padding: 0 20px; box-sizing: border-box; }
+  .cs h2 { margin: 0; max-width: 15em; color: #f3ffc9; font-size: clamp(30px, 4vw, 54px); font-weight: 500; line-height: 1.1; letter-spacing: -0.03em; text-wrap: balance; }
+  .cs h3 { margin: 0; color: #e0e3e0; font-size: clamp(21px, 2vw, 28px); font-weight: 500; line-height: 1.25; letter-spacing: -0.02em; text-wrap: balance; }
+  .cs p { margin: 0; color: #bbc1a7; font-size: 17px; line-height: 1.6; }
+  .cs .cs-small, .cs-shot figcaption { margin: 0; color: #8f957f; font-size: 14px; line-height: 1.5; }
+
+  .cs-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 20px; margin: 0 auto; padding-top: 36px; padding-bottom: 36px; }
+  .cs-facts dt { color: #8f957f; font-size: 14px; }
+  .cs-facts dd { margin: 4px 0 0; color: #e0e3e0; font-size: 18px; line-height: 1.35; }
+
+  .cs-shot { margin-top: 0; margin-bottom: 0; }
+  .cs-shot img { display: block; width: 100%; height: auto; border-radius: 20px; }
+  .cs-shot figcaption { padding-top: 14px; }
+
+  .cs-start, .cs-steps, .cs-parts, .cs-path { padding-top: 88px !important; }
+  .cs-start { display: grid; gap: 24px; }
+  .cs-start p + p { margin-top: 18px; }
+
+  .cs-steps article { display: grid; gap: 28px; margin-top: 20px; padding: 26px; background: #161a18; border-radius: 26px; }
+  .cs-steps h2 + article { margin-top: 40px; }
+  .cs-say p { margin-top: 14px; max-width: 34em; }
+  .cs-see { min-width: 0; }
+  .cs-see img { display: block; width: 100%; height: auto; border-radius: 14px; }
+
+  .cs-try { display: grid; gap: 14px; align-content: start; padding: 22px; background: #000; border-radius: 16px; }
+  .cs-try label, .cs .cs-label { color: #e0e3e0; font-size: 16px; }
+  .cs-try textarea { width: 100%; padding: 14px; font-size: 17px; line-height: 1.5; resize: vertical; }
+  .cs .cs-out { min-height: 52px; padding: 14px 16px; border-radius: 10px; font-size: 16px; line-height: 1.5; }
+  .cs .cs-out.is-stopped { background: #3a1d14; color: #ffd3c2; }
+  .cs .cs-out.is-ok { background: #f3ffc9; color: #0e1210; }
+  .cs-out mark { padding: 1px 5px; border-radius: 5px; background: #ff9a75; color: #1d0b04; }
+  .cs-picks { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cs-picks button, .cs-try li button { min-height: 44px; padding: 8px 16px; border: 1px solid rgba(187, 193, 167, 0.4); border-radius: 22px; background: none; color: #e0e3e0; font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+  .cs-picks button:hover, .cs-try li button:hover { border-color: #f3ffc9; }
+  .cs-try :focus-visible, .cs-next a:focus-visible { outline: 2px solid #f3ffc9; outline-offset: 3px; }
+  .cs-try ul { margin: 0; padding: 0; list-style: none; }
+  .cs-try li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; align-items: center; padding: 16px 0; border-top: 1px solid rgba(187, 193, 167, 0.2); color: #e0e3e0; }
+  .cs-try li b, .cs-try li span { display: block; }
+  .cs-try li b { font-weight: 500; color: #8f957f; }
+  .cs-try li span { margin-top: 2px; color: #bbc1a7; font-size: 15px; }
+  .cs-try li strong { font-weight: 500; white-space: nowrap; }
+  .cs-try li button { grid-column: 1 / -1; justify-self: start; }
+  .cs-try li.is-won b { color: #f3ffc9; font-size: 19px; }
+  .cs-try li.is-won button { border-color: #f3ffc9; background: #f3ffc9; color: #0e1210; }
+
+  .cs-path .cs-lead { margin-top: 18px; max-width: 38em; }
+  .cs-path ol { display: grid; gap: 0; margin: 40px 0 0; padding: 0; list-style: none; }
+  .cs-path li { position: relative; padding: 0 0 30px 34px; border-left: 2px solid #f3ffc9; }
+  .cs-path li:last-child { border-color: transparent; padding-bottom: 0; }
+  .cs-path li::before { content: ""; position: absolute; left: -9px; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: #f3ffc9; }
+  .cs-path li p { margin-top: 8px; }
+
+  .cs-parts > div { display: grid; gap: 36px; margin-top: 40px; }
+  .cs-parts ul { margin: 16px 0 0; padding: 0; list-style: none; }
+  .cs-parts li { padding: 13px 0; border-top: 1px solid rgba(187, 193, 167, 0.2); color: #bbc1a7; font-size: 16px; line-height: 1.45; }
+  .cs .cs-note { max-width: 44em; margin-top: 36px; font-size: 16px; }
+
+  .cs-next { display: grid; gap: 26px; margin-top: 88px; padding: 34px 26px; border-radius: 26px; background: #f3ffc9; }
+  .cs-next h2 { color: #0e1210; font-size: clamp(28px, 3.2vw, 44px); }
+  .cs .cs-next p { margin-top: 12px; max-width: 34em; color: #2f3126; }
+  .cs-next a { justify-self: start; align-self: end; display: inline-flex; align-items: center; min-height: 50px; padding: 0 28px; border-radius: 100px; background: #0e1210; color: #f3ffc9; font-size: 16px; font-weight: 500; text-decoration: none; }
+
+  .cs-path li:last-child::after { content: ""; position: absolute; left: -2px; top: 0; width: 2px; height: 10px; background: #f3ffc9; }
+  @media (min-width: 900px) {
+    .cs-wrap { padding-inline: 30px; }
+    .cs-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .cs-start, .cs-steps, .cs-parts, .cs-path { padding-top: 130px !important; }
+    .cs-start { grid-template-columns: 1.1fr 0.9fr; gap: 60px; }
+    .cs-start p { font-size: 19px; }
+    .cs-steps article { grid-template-columns: 0.8fr 1.2fr; gap: 50px; padding: 40px; align-items: center; }
+    .cs-try { padding: 30px; }
+    .cs-try li { grid-template-columns: minmax(0, 1fr) auto auto; }
+    .cs-try li button { grid-column: auto; }
+    .cs-path ol { grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 56px; }
+    .cs-path li { padding: 34px 22px 0 0; border-left: 0; border-top: 2px solid #f3ffc9; }
+    .cs-path li:last-child::after { display: none; }
+    .cs-path li:last-child { border-color: transparent; }
+    .cs-path li::before { left: 0; top: -9px; }
+    .cs-path li h3 { font-size: 21px; }
+    .cs-path li p { font-size: 16px; }
+    .cs-parts > div { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+    .cs-next { grid-template-columns: 1fr auto; margin-top: 130px; padding: 48px; }
+  }
+</style>
+
+<script>
+  const FINDS: [string, RegExp][] = [
+    ["an email address", /[\w.+-]+@[\w-]+\.[a-z]{2,}/i],
+    ["a phone number", /\+?\d(?:[\s.-]?\d){6,14}/],
+    ["a link", /\b(?:https?:\/\/|www\.)\S+|\b[a-z0-9-]+\.(?:com|net|org|qa|co|io|me)\b\S*/i],
+  ];
+
+  function startFilter(box: HTMLElement) {
+    const area = box.querySelector("textarea")!;
+    const out = box.querySelector<HTMLElement>("[data-out]")!;
+    const check = () => {
+      const text = area.value.trim();
+      const hit = FINDS.map(([what, re]) => ({ what, found: text.match(re)?.[0] })).find((x) => x.found);
+      out.replaceChildren();
+      out.className = "cs-out " + (hit ? "is-stopped" : text ? "is-ok" : "");
+      if (hit) {
+        const mark = document.createElement("mark");
+        mark.textContent = hit.found!;
+        out.append(`Not posted. We found ${hit.what}: `, mark);
+      } else {
+        out.textContent = text ? "Posted. Bidders can see it now." : "Write something first.";
+      }
+    };
+    area.addEventListener("input", check);
+    box.querySelectorAll<HTMLButtonElement>("[data-text]").forEach((b) =>
+      b.addEventListener("click", () => { area.value = b.dataset.text!; check(); }));
+    check();
+  }
+
+  function startBids(box: HTMLElement) {
+    const rows = [...box.querySelectorAll<HTMLElement>("li")];
+    rows.forEach((row) => row.querySelector("button")!.addEventListener("click", () => {
+      rows.forEach((r) => {
+        const won = r === row;
+        r.classList.toggle("is-won", won);
+        r.querySelector("[data-who]")!.textContent = won ? r.dataset.name! : "Name hidden";
+        r.querySelector("button")!.textContent = won ? "Accepted" : "Accept";
+      });
+    }));
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-filter]").forEach(startFilter);
+  document.querySelectorAll<HTMLElement>("[data-bids]").forEach(startBids);
+</script>

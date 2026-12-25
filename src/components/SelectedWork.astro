@@ -2,16 +2,14 @@
 import { caseStudies } from "../data/work";
 
 const slides = caseStudies
-  .filter((s) => ["gotenderly", "nova-pet-festival", "pfp-avatars"].includes(s.slug))
+  .filter((s) => ["gotenderly", "pfp-avatars", "linked"].includes(s.slug))
   .map((study) => {
-    const metrics = study.metrics?.slice(0, 2) ?? (
-      study.result
-        ? [study.result, { value: study.duration ?? study.year, label: study.duration ? "build time" : "year" }]
-        : [
-            { value: study.duration ?? "4–8 wks", label: "delivery" },
-            { value: study.location ?? study.year, label: study.location ? "market" : "year" },
-          ]
-    );
+    const metrics = study.metrics?.slice(0, 2) ?? [
+      { value: study.year, label: "year built" },
+      study.location
+        ? { value: study.location, label: "market" }
+        : { value: study.industry ?? study.category, label: "industry" },
+    ];
     return { study, metrics };
   });
 
@@ -25,7 +23,7 @@ const slides = caseStudies
       </div>
       <div class="work-intro__copy">
         <h2>Fast execution, production-ready outcomes</h2>
-        <p>Our work is built around speed, clarity, and technical depth. These numbers reflect focused MVP execution for founders who need more than a prototype.</p>
+        <p>Our work is built around speed, clarity, and technical depth. Every project here has its own page that says what we built.</p>
         <div class="work-stats">
           <div>
             <strong>4–8 wks</strong>

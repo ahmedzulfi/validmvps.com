@@ -29,14 +29,16 @@ const displayTitle = study.headline ?? study.title;
       loading={variant === "featured" ? "eager" : "lazy"}
     />
     <span class="work-card__chip">{study.category}</span>
-    <img
-      class="work-card__avatar"
-      src={`/images/work/avatars/${study.slug}.jpg`}
-      alt=""
-      width="96"
-      height="96"
-      loading="lazy"
-    />
+    {!study.story && (
+      <img
+        class="work-card__avatar"
+        src={`/images/work/avatars/${study.slug}.jpg`}
+        alt=""
+        width="96"
+        height="96"
+        loading="lazy"
+      />
+    )}
   </div>
 
   <div class="work-card__body">

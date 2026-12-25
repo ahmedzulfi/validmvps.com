@@ -4,6 +4,7 @@ import Navbar from "./Navbar.astro";
 import CtaBand from "./CtaBand.astro";
 import Footer from "./Footer.astro";
 import WorkCard from "./WorkCard.astro";
+import CaseStudyStory from "./CaseStudyStory.astro";
 import { caseStudies, type CaseStudy } from "../data/work";
 
 interface Props {
@@ -56,13 +57,15 @@ const schema = JSON.stringify({
           {study.category}{study.status ? ` · ${study.status}` : ""}
         </p>
         <div class="flex items-start gap-5 mb-8">
-          <img
-            src={`/images/work/avatars/${study.slug}.jpg`}
-            alt=""
-            width="88"
-            height="88"
-            class="w-16 h-16 md:w-[88px] md:h-[88px] rounded-full object-cover border-2 border-white/20 shrink-0"
-          />
+          {!study.story && (
+            <img
+              src={`/images/work/avatars/${study.slug}.jpg`}
+              alt=""
+              width="88"
+              height="88"
+              class="w-16 h-16 md:w-[88px] md:h-[88px] rounded-full object-cover border-2 border-white/20 shrink-0"
+            />
+          )}
           <h1 class="m-0 font-bricolage text-[40px] md:text-[68px] font-medium tracking-tight max-w-[1100px]">
             {displayTitle}
           </h1>
@@ -74,6 +77,8 @@ const schema = JSON.stringify({
       </div>
     </section>
 
+    {study.story ? <CaseStudyStory story={study.story} /> : (
+    <Fragment>
     <section class="w-full bg-white py-8 md:py-10 border-b border-black/5">
       <div class="w-full max-w-[1440px] px-6 md:px-[50px] mx-auto grid grid-cols-2 md:grid-cols-5 gap-6 md:gap-8">
         {meta.map((item) => (
@@ -187,6 +192,8 @@ const schema = JSON.stringify({
           ))}
         </div>
       </section>
+    )}
+    </Fragment>
     )}
 
     <section class="w-full bg-white py-16 md:py-24">

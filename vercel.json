@@ -17,6 +17,11 @@
       "permanent": true
     },
     {
+      "source": "/work/nova-pet-festival/",
+      "destination": "/work/",
+      "permanent": true
+    },
+    {
       "source": "/work/safety-voice-ai/",
       "destination": "/work/",
       "permanent": true
