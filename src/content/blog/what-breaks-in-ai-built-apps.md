@@ -57,7 +57,7 @@ If you sell to companies, somebody on their side may need these two pages before
 
 ## Leftovers from the builder
 
-At least 20 apps still showed the customer something from the building stage. We saw login boxes marked "Development mode", old prototypes still open on a builder address with an older offer on them, builder badges on the page of a paid product, a login page carrying the builder's own logo and account name, and a demo button that said demos were coming soon. One shop had the AI's own reply pasted above its product descriptions.
+At least 20 apps still showed the customer something from the building stage. We saw login boxes marked "Development mode", old prototypes still open with an older offer on them, builder badges on the page of a paid product, and a login page carrying the builder's own logo and account name. One shop had the AI's own reply pasted above its product descriptions.
 
 "Development mode" is worth fixing the day you see it. It usually means the login service was never switched to its live setup, and test setups have limits. Clerk's, for example, [stops at 100 users by default](https://clerk.com/docs/guides/development/managing-environments).
 
@@ -67,11 +67,11 @@ Look for your old prototype too. It can stay online after the real domain goes l
 
 ## Buttons that go nowhere
 
-At least 15 apps had an important button or link that failed. A login button pointed at an address that doesn't exist. "Contact us" did nothing in both places it appeared. A WhatsApp button was missing two digits of the phone number. On one app every inner page showed "Not found" if you refreshed it.
+At least 15 apps had an important button or link that failed. A login button pointed at an address that doesn't exist. "Contact us" did nothing in both places it appeared. A WhatsApp button was missing two digits of the phone number.
 
 On at least six more, a main page or button worked and led to something you couldn't use yet: a catalogue with no results, a booking page with nothing to book, an offer on a product that wasn't on sale.
 
-**To check it:** press every button in the header, the footer and the pricing table once a month. Refresh an inner page too, because that breaks separately from the links.
+**To check it:** press every button in the header, the footer and the pricing table once a month. Refresh a few inner pages too, because on some setups that gives an error even when the links work.
 
 ## Phones and slow pages
 

@@ -80,7 +80,7 @@ If none of those is you, a fixed-price project will most likely be cheaper and e
 
 ## How we do it
 
-ValidMVPs is a technical team for founders and startups, and our engineers work this way. We're based in Karachi and work with companies in the US, the UK and the Gulf. This kind of work is priced on a call, because it depends on how many people you need and for how long. For anything with a clear finish line we'd rather give you a [fixed price](/pricing/).
+ValidMVPs is a technical team for founders and startups, and our engineers work this way. We're based in Karachi and work with companies in the US, the UK and the Gulf. We quote this kind of work after a call, because it depends on how many people you need and for how long, and you get the price before anything starts. For anything with a clear finish line we'd rather give you a [fixed price](/pricing/).
 
 If you're not sure which one you need, [send us the plan](/plan/) or [book a call](https://cal.boardy.ai/eea8db4139fb).
 
