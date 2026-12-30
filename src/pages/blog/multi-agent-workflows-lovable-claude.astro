@@ -71,7 +71,7 @@ const post = {
         <div class="w-full">
 
           <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
-            <strong>The "One-Prompt" MVP era is maturing.</strong> In 2026, the most successful startups aren't just building static dashboards; they are building <em>agentic systems</em>. These products don't wait for user input for every stepthey reason, execute, and refine autonomously. By combining <strong>Lovable's</strong> rapid UI generation with <strong>Claude's</strong> modular reasoning logic, founders can now deploy a "Digital Staff" of specialized agents that run their business logic.
+            <strong>The "One-Prompt" MVP era is maturing.</strong> In 2026, the most successful startups aren't just building static dashboards; they are building <em>agentic systems</em>. These products don't wait for user input for every step. They reason, execute, and refine autonomously. By combining <strong>Lovable's</strong> rapid UI generation with <strong>Claude's</strong> modular reasoning logic, founders can now deploy a "Digital Staff" of specialized agents that run their business logic.
           </p>
 
           <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-8">
@@ -87,7 +87,7 @@ const post = {
           <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-4 font-inter">
             To build these systems at production scale, we use a tiered stack that separates the user interface from the reasoning engine:
           </p>
-          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-2 font-inter"><strong>1. Frontend (Lovable):</strong> We use Lovable to build the "Command Center"the UI where users interact with and monitor the agents. Lovable excels at creating the React components and Supabase tables required to track agent states.</p>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-2 font-inter"><strong>1. Frontend (Lovable):</strong> We use Lovable to build the "Command Center", the UI where users interact with and monitor the agents. Lovable excels at creating the React components and Supabase tables required to track agent states.</p>
           <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-2 font-inter"><strong>2. Orchestration (Mastra / LangGraph):</strong> These frameworks act as the "Manager." They define the state machine, the handoff logic between agents, and the human-in-the-loop triggers.</p>
           <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter"><strong>3. Execution (Claude Code):</strong> We use Claude Code's agentic CLI capabilities to build and debug the actual logic within the local environment. Claude's ability to reason across multiple files makes it the perfect engine for cross-functional agentic tasks.</p>
 
@@ -95,7 +95,7 @@ const post = {
             Key Pattern: The "Plan-then-Execute" Agent Team
           </h2>
           <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
-            The most reliable pattern for founders is the <strong>Supervisor-Worker</strong> model. A Supervisor agent (Claude 3.5 Sonnet) receives the high-level intent, creates a multi-step task list, and then spawns specialized Sub-Agents (Claude 3.5 Haiku for speed, Sonnet for complexity) to execute each step. This is exactly how we recommend structureing the <a href="/blog/ai-native-mvp-development-guide-2026/" class="underline">Vibe-to-Venture migration</a>: use a planning agent to audit the Replit code, and an execution agent to apply the fixes.
+            The most reliable pattern for founders is the <strong>Supervisor-Worker</strong> model. A Supervisor agent (a stronger Claude model) receives the high-level intent, creates a multi-step task list, and then spawns specialized Sub-Agents (a smaller, faster model for simple steps and the stronger one for hard ones) to execute each step. This is exactly how we recommend structuring the <a href="/blog/ai-native-mvp-development-guide-2026/" class="underline">Vibe-to-Venture migration</a>: use a planning agent to audit the Replit code, and an execution agent to apply the fixes.
           </p>
 
           <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
@@ -119,7 +119,7 @@ const post = {
             Conclusion: Hire Your First AI Employee
           </h2>
           <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-12 font-inter">
-            Don't build a tool; build a workforce. By integrating Claude's advanced reasoning into a Lovable UI, you're not just giving users a dashboardyou're giving them an autonomous team that works for them 24/7. If you're ready to architect a custom agentic system for your SaaS, <a href="https://cal.boardy.ai/eea8db4139fb" class="font-bold underline" target="_blank" rel="noopener" data-booking-link>book a strategy session with our AI architects today</a>.
+            Don't build a tool; build a workforce. By integrating Claude's advanced reasoning into a Lovable UI, you're not just giving users a dashboard, you're giving them an autonomous team that works for them 24/7. If you're ready to architect a custom agentic system for your SaaS, <a href="https://cal.boardy.ai/eea8db4139fb" class="font-bold underline" target="_blank" rel="noopener" data-booking-link>book a strategy session with our AI architects today</a>.
           </p>
 
         </div>

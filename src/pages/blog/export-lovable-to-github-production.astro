@@ -127,7 +127,7 @@ VITE_SUPABASE_ANON_KEY=your-anon-key</code></pre>
             Step 4: Harden Supabase Row Level Security
           </h2>
           <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-4 font-inter">
-            This is the non-negotiable step. In the Lovable prototypes we have hardened, Lovable's default Supabase tables are usually created without RLS policies, meaning any authenticated user can read or modify any row.
+            This is the non-negotiable step. Open every table and check whether Row Level Security is on. If it's off, anyone with your public key, which ships inside the app, may be able to read or change every row.
           </p>
           <pre class="bg-[#1C1C1C] text-white p-6 rounded-xl mb-8 overflow-x-auto text-sm md:text-base font-mono"><code>-- 1. Enable RLS on your table
 ALTER TABLE profiles ENABLE ROW LEVEL SECURITY;
@@ -179,7 +179,7 @@ CREATE POLICY "Users can update own profile" ON profiles
           <ul class="list-disc pl-6 mb-8 text-lg md:text-[22px] leading-relaxed font-inter space-y-2">
             <li><strong>Blank pages on refresh:</strong> configure a rewrite rule (e.g. Netlify's <code>_redirects</code>) pointing all paths to <code>index.html</code>.</li>
             <li><strong>CORS errors:</strong> add your new custom domain to the allowed CORS/redirect URLs in your Supabase dashboard.</li>
-            <li><strong>SEO:</strong> Lovable generates client-side rendered apps. Update metadata in <code>index.html</code> and consider pre-rendering static content for crawlability.</li>
+            <li><strong>SEO:</strong> older Lovable projects are client-side rendered, newer ones send real HTML. View the page source of your exported build to see which you have. If the page is empty, update metadata in <code>index.html</code> and consider pre-rendering static content for crawlability.</li>
           </ul>
 
           <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">

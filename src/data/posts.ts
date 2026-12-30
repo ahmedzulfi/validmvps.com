@@ -1,5 +1,47 @@
 export const posts = [
   {
+    id: "what-breaks-in-ai-built-apps",
+    data: {
+      title: "We Tried 102 Live AI-Built Apps as a First-Time Customer. Here's What Broke",
+      excerpt:
+        "102 live apps built with Lovable, Replit and similar tools, opened like a first-time customer in December 2026. What went wrong, how often, and what it costs to fix.",
+      publishDate: "2026-12-31",
+      image: "/images/blog/developer-laptop.jpg",
+      author: {
+        name: "Ahmed Zulfiqar",
+        image: "/images/avatar-ahmed.jpg",
+      },
+    },
+  },
+  {
+    id: "forward-deployed-engineer-cost-for-startups",
+    data: {
+      title: "Forward Deployed Engineer Cost for Startups: Real Prices, and When a Freelancer Is Enough",
+      excerpt:
+        "What a forward deployed engineer costs a startup, from published prices checked in December 2026, and how to tell if you need one, an agency, a freelancer or a part-time CTO.",
+      publishDate: "2026-12-31",
+      image: "/images/blog/agent-integration.png",
+      author: {
+        name: "Ahmed Zulfiqar",
+        image: "/images/avatar-ahmed.jpg",
+      },
+    },
+  },
+  {
+    id: "hand-over-ai-built-app-to-developer",
+    data: {
+      title: "How to Hand Over Your AI-Built App to a Developer Without Losing Control of It",
+      excerpt:
+        "Which accounts to own, which role to give a developer in Lovable, Supabase, Vercel and Stripe, and a one-page handover sheet you can copy.",
+      publishDate: "2026-12-31",
+      image: "/images/blog/developer-work.jpg",
+      author: {
+        name: "Ahmed Zulfiqar",
+        image: "/images/avatar-ahmed.jpg",
+      },
+    },
+  },
+  {
     id: "technical-security-framework-vibe-coding",
     data: {
       title: "A Technical Security Framework and Prompt-Based Audit Guide for Low-Code and Vibe-Coded Applications",
@@ -199,7 +241,7 @@ export const posts = [
     data: {
       title: "The 2026 Guide to AI-Native MVP Development: Build with Lovable & Claude",
       excerpt:
-        "Over 75% of new apps in 2026 are built with AI-native tools. Your complete framework for going from vibe-coded prototype to investor-ready product.",
+        "Your complete framework for going from vibe-coded prototype to investor-ready product.",
       publishDate: "2026-04-25",
       image: "/images/blog/team-collaboration.jpg",
       author: {
@@ -241,7 +283,7 @@ export const posts = [
     data: {
       title: "The 2026 Vibe Coding Stack: Building Scalable SaaS at the Speed of Thought",
       excerpt:
-        "Vibe coding is the standard for elite teams in 2026. This is the definitive stack React, Supabase, Claude Code, and Cursor that allows a single founder to ship production-ready SaaS in days.",
+        "React, Supabase, Claude Code and Cursor: what each tool does in the stack, and what to check before real users arrive.",
       publishDate: "2026-04-25",
       image: "/images/blog/code-screen.jpg",
       author: {
@@ -325,7 +367,7 @@ export const posts = [
     data: {
       title: "AI-Native: The Rise of Agentic Workflows",
       excerpt:
-        "Why your 2026 application needs to be more than a chatbot it needs to be a collaborator.",
+        "Why your 2026 application needs to be more than a chatbot.",
       publishDate: "2026-04-22",
       image: "/images/blog/developer-coding.jpg",
       author: {
@@ -351,7 +393,7 @@ export const posts = [
   {
     id: "building-in-public-mvp-lessons",
     data: {
-      title: "Building in Public: Lessons from Products We've Built",
+      title: "Building in Public: A Practical Guide for Founders",
       excerpt:
         "The hard-earned patterns that separate winning startups from dreamers in the technical trenches.",
       publishDate: "2026-04-22",
@@ -477,7 +519,7 @@ export const posts = [
   {
     id: "lovable-ai-power-user-guide",
     data: {
-      title: "The Lovable AI Power-User Guide: 10X Your MVP Velocity",
+      title: "The Lovable AI Power-User Guide: Connectors, State and Security",
       excerpt: "Master the advanced workflows that separate casual vibe-coders from power users. From custom connectors to state management, this is your definitive guide.",
       publishDate: "2026-05-12",
       image: "/images/blog/team-collaboration.jpg",
@@ -494,84 +536,6 @@ export const posts = [
       excerpt: "Struggling with Meta Ads connection errors? This guide breaks down the most common auth pitfalls and how to resolve them for a seamless integration.",
       publishDate: "2026-05-13",
       image: "/images/blog/developer-laptop.webp",
-      author: {
-        name: "Ahmed Zulfiqar",
-        image: "/images/avatar-ahmed.jpg",
-      },
-    },
-  },
-  {
-    id: "publishing-lovable-apps-mobile-stores",
-    data: {
-      title: "Publishing Lovable Apps to Mobile Stores: The 2026 Blueprint",
-      excerpt: "Turn your web app into a native mobile experience. A comprehensive guide to publishing Lovable apps to the Apple App Store and Google Play Store.",
-      publishDate: "2026-05-15",
-      image: "/images/blog/developer-coding.jpg",
-      author: {
-        name: "Ahmed Zulfiqar",
-        image: "/images/avatar-ahmed.jpg",
-      },
-    },
-  },
-  {
-    id: "wrapping-lovable-capacitor-guide",
-    data: {
-      title: "Wrapping Lovable with Capacitor: A Step-by-Step Tutorial",
-      excerpt: "Learn how to take your Lovable web app and turn it into a native iOS and Android application using Capacitor.",
-      publishDate: "2026-05-16",
-      image: "/images/blog/developer-work.jpg",
-      author: {
-        name: "Ahmed Zulfiqar",
-        image: "/images/avatar-ahmed.jpg",
-      },
-    },
-  },
-  {
-    id: "internal-business-apps-lovable-mobile",
-    data: {
-      title: "Internal Business Apps: Mobile Distribution Without App Store Submission",
-      excerpt: "Building internal tools? Learn how to deploy your Lovable apps to your team's mobile devices without going through the public App Store.",
-      publishDate: "2026-05-17",
-      image: "/images/blog/team-meeting.webp",
-      author: {
-        name: "Ahmed Zulfiqar",
-        image: "/images/avatar-ahmed.jpg",
-      },
-    },
-  },
-  {
-    id: "cost-of-building-with-ai-lovable-cloud",
-    data: {
-      title: "The Cost of Building with AI: Decoding Lovable Cloud Pricing",
-      excerpt: "Building with AI is faster, but is it cheaper? We break down the real-world costs of Lovable Cloud and how to budget for your next build sprint.",
-      publishDate: "2026-05-18",
-      image: "/images/blog/business-meeting.webp",
-      author: {
-        name: "Ahmed Zulfiqar",
-        image: "/images/avatar-ahmed.jpg",
-      },
-    },
-  },
-  {
-    id: "managing-lovable-compute-costs",
-    data: {
-      title: "Managing Lovable Compute Costs: A Usage-Based Survival Guide",
-      excerpt: "Unexpected charges on your Lovable bill? Learn how to audit your usage, optimize your prompts, and keep your compute costs under control.",
-      publishDate: "2026-05-19",
-      image: "/images/blog/office-work.webp",
-      author: {
-        name: "Ahmed Zulfiqar",
-        image: "/images/avatar-ahmed.jpg",
-      },
-    },
-  },
-  {
-    id: "first-10-customers-pricing-psychology-ai-mvp",
-    data: {
-      title: "First 10 Customers: Pricing Psychology for AI-First Startups",
-      excerpt: "Should you give early adopters a discount? How do you price an AI-built MVP? We explore the psychology of early customer acquisition in the age of AI.",
-      publishDate: "2026-05-20",
-      image: "/images/blog/pricing-strategy.webp",
       author: {
         name: "Ahmed Zulfiqar",
         image: "/images/avatar-ahmed.jpg",
@@ -673,7 +637,7 @@ export const posts = [
     id: "lovable-ai-search-visibility-chatgpt-perplexity",
     data: {
       title: "AI Search Visibility: Making Your Lovable App Citable by ChatGPT and Perplexity",
-      excerpt: "AI answer engines are the new front page. Learn how Lovable's SEO features make your app citable by ChatGPT, Claude, and Perplexity   and what extra steps you should take.",
+      excerpt: "AI answer engines are the new front page. Learn how Lovable's SEO features make your app citable by ChatGPT, Claude, and Perplexity, and what extra steps you should take.",
       publishDate: "2026-05-18",
       image: "/images/blog/ai-tech.jpg",
       author: {
@@ -686,7 +650,7 @@ export const posts = [
     id: "lovable-vs-replit-pricing-2026",
     data: {
       title: "Lovable vs Replit Pricing in 2026: Which Costs Less for a Real MVP?",
-      excerpt: "A line-by-line breakdown of Lovable vs Replit pricing in 2026   plans, credits, included features, and the real monthly cost of shipping an MVP on each.",
+      excerpt: "A line-by-line breakdown of Lovable vs Replit pricing in 2026, plans, credits, included features, and the real monthly cost of shipping an MVP on each.",
       publishDate: "2026-05-19",
       image: "/images/blog/business-meeting.webp",
       author: {

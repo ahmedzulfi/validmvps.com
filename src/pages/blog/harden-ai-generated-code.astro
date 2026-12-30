@@ -90,7 +90,7 @@ const post = {
           <div class="bg-[#161a18] p-6 rounded-[20px] border border-[#BBC1A7]/15 mb-8">
             <h3 class="font-normal text-2xl font-medium mb-4 text-[#BBC1A7]">Essential Hardening Steps:</h3>
             <ul class="space-y-3 text-lg font-inter text-[#BBC1A7]">
-              <li><strong>Dependency Audit:</strong> Run security scans (e.g. `npm audit`) to detect and remove hallucinated libraries or outdated, vulnerable packages.</li>
+              <li><strong>Dependency Audit:</strong> Run security scans (e.g. <code>npm audit</code>) to detect and remove hallucinated libraries or outdated, vulnerable packages.</li>
               <li><strong>Database Protection:</strong> Implement strict PostgreSQL or <a href="/blog/export-lovable-to-github-production/" class="underline">Supabase RLS policies</a> to prevent users from querying unauthorized tables.</li>
               <li><strong>Abstract Secrets:</strong> Scan the code for hardcoded API keys, test database passwords, or development endpoints and replace them with server-side environment variables.</li>
               <li><strong>Refactor Complex Components:</strong> Break down large, AI-generated files (which can grow to thousands of lines) into clean, modular, and reusable sub-components.</li>
@@ -101,7 +101,7 @@ const post = {
             Cleaning AI Hallucinations and Ghost Packages
           </h2>
           <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
-            <strong>Ghost imports occur when an LLM invents an NPM package that fits a specific utility need.</strong> If your build command succeeds, it might still load slow client-side fallbacks. You must review your `package.json` file line-by-line, verify the reputation of every installed dependency, and replace hallucinated libraries with standard, actively maintained frameworks (like Lodash, Date-fns, or TanStack Query).
+            <strong>Ghost imports occur when an LLM invents an NPM package that fits a specific utility need.</strong> If your build command succeeds, it might still load slow client-side fallbacks. You must review your <code>package.json</code> file line-by-line, verify the reputation of every installed dependency, and replace hallucinated libraries with standard, actively maintained frameworks (like Lodash, Date-fns, or TanStack Query).
           </p>
 
           <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">

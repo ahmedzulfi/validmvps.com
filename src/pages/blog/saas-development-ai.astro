@@ -59,7 +59,7 @@ const faqSchema = JSON.stringify({
       "name": "Which AI models are best for SaaS integration?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The choice depends on the task. OpenAI's GPT-4o offers high general capability, Anthropic's Claude 3.5 Sonnet excels at coding and detailed reasoning, and open-source models like Llama 3 or DeepSeek-V3 provide cost-efficient, self-hosted alternatives for high-volume data pipelines."
+        "text": "It depends on the task. Try two or three current models from different providers on your own examples, and compare quality, speed and cost per request. Models and prices change often, so check each provider's pricing page before you choose."
       }
     },
     {
@@ -128,33 +128,28 @@ const faqSchema = JSON.stringify({
                 <tr class="bg-[#0D1B15] text-white">
                   <th class="p-5 font-normal text-lg font-medium uppercase tracking-wider">AI Model</th>
                   <th class="p-5 font-normal text-lg font-medium uppercase tracking-wider">Primary Strength</th>
-                  <th class="p-5 font-normal text-lg font-medium uppercase tracking-wider">Cost / 1M Tokens</th>
                   <th class="p-5 font-normal text-lg font-medium uppercase tracking-wider">SaaS Use Case</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-black/5 text-[#BBC1A7] font-inter">
                 <tr class="hover:bg-black/[0.01] transition-colors">
-                  <td class="p-5 font-bold">1. Claude 3.5 Sonnet</td>
+                  <td class="p-5 font-bold">Claude (Anthropic)</td>
                   <td class="p-5">Logical reasoning, structured code generation, UI wireframing.</td>
-                  <td class="p-5">Input: $3.00 | Output: $15.00</td>
                   <td class="p-5 text-sm">Complex programming agents, mathematical analysis, document auditing.</td>
                 </tr>
                 <tr class="hover:bg-black/[0.01] transition-colors">
-                  <td class="p-5 font-bold">2. GPT-4o</td>
+                  <td class="p-5 font-bold">GPT (OpenAI)</td>
                   <td class="p-5">General conversation, high availability, fast JSON mode.</td>
-                  <td class="p-5">Input: $2.50 | Output: $10.00</td>
                   <td class="p-5 text-sm">Customer service agents, chat interfaces, dynamic data classification.</td>
                 </tr>
                 <tr class="hover:bg-black/[0.01] transition-colors">
-                  <td class="p-5 font-bold">3. DeepSeek-V3</td>
+                  <td class="p-5 font-bold">DeepSeek</td>
                   <td class="p-5">Extremely low-cost reasoning, math capabilities.</td>
-                  <td class="p-5">Input: $0.14 | Output: $0.28</td>
                   <td class="p-5 text-sm">High-volume data processing, sorting, batch text classification.</td>
                 </tr>
                 <tr class="hover:bg-black/[0.01] transition-colors">
-                  <td class="p-5 font-bold">4. Llama 3 (Self-hosted)</td>
+                  <td class="p-5 font-bold">Llama (self-hosted)</td>
                   <td class="p-5">Complete privacy control, customizable fine-tuning.</td>
-                  <td class="p-5">Varies (Compute/GPU based)</td>
                   <td class="p-5 text-sm">On-premise deployments, highly regulated medical/legal SaaS platforms.</td>
                 </tr>
               </tbody>

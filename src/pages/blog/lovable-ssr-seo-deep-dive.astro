@@ -69,7 +69,7 @@ const post = {
       <div slot="summary" class="bg-[var(--color-spring-green-8)]/5 border-l-4 border-[var(--color-spring-green-8)] p-8 rounded-r-2xl mb-12">
         <h2 class="text-xl font-bold mb-2">Executive Summary</h2>
         <p class="text-lg leading-relaxed opacity-80 italic">
-          Lovable's 2026 template ships with native Server-Side Rendering on Cloudflare Workers. Every page is rendered to HTML before reaching the browser, which means Google, ChatGPT, and Perplexity see your content instantly   no JavaScript execution required. This single change is the difference between "published but invisible" and "ranking in week one."
+          Lovable's 2026 template ships with native Server-Side Rendering on Cloudflare Workers. Every page is rendered to HTML before reaching the browser, which means Google, ChatGPT, and Perplexity see your content instantly, no JavaScript execution required. That makes your pages easier to crawl. It doesn’t guarantee a ranking.
         </p>
       </div>
 
@@ -94,35 +94,35 @@ const post = {
             What This Means for Your head() Function
           </h2>
           <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
-            Per-route metadata is no longer optional polish   it's the primary SEO surface. Every route file should export a head() with a unique title, description, og:title, og:description, og:url, and a canonical link. Generic site-wide meta in __root.tsx is for fallbacks only; leaf routes must override.
+            Per-route metadata is no longer optional polish, it's the primary SEO surface. Every route file should export a head() with a unique title, description, og:title, og:description, og:url, and a canonical link. Generic site-wide meta in __root.tsx is for fallbacks only; leaf routes must override.
           </p>
 
           <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
             Verifying SSR Is Actually Working
           </h2>
           <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
-            Open your published URL, view source (not "inspect"), and search for your H1 text. If it's in the raw HTML, SSR is working. If you only see &lt;div id="root"&gt;&lt;/div&gt;, something is misconfigured   most often a route component that imports a browser-only module at module scope.
+            Open your published URL, view source (not "inspect"), and search for your H1 text. If it's in the raw HTML, SSR is working. If you only see &lt;div id="root"&gt;&lt;/div&gt;, something is misconfigured, most often a route component that imports a browser-only module at module scope.
           </p>
 
           <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
             Common SSR Crashes and How to Fix Them
           </h2>
           <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
-            "window is not defined" during build: move browser-only imports inside useEffect or a client-only function. "Document is not defined": same fix. "Cannot read properties of undefined" during prerender: a loader is reading data that doesn't exist at build time   guard with a fallback or skip prerendering for that route.
+            "window is not defined" during build: move browser-only imports inside useEffect or a client-only function. "Document is not defined": same fix. "Cannot read properties of undefined" during prerender: a loader is reading data that doesn't exist at build time, guard with a fallback or skip prerendering for that route.
           </p>
 
           <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
             Loaders, Server Functions, and SSR Data
           </h2>
           <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
-            Use route loaders for data the page needs before paint. Use createServerFn (with the right middleware) for data the user fetches after paint. Never put an auth-protected server function in a public route's loader   prerender has no session and the build will fail.
+            Use route loaders for data the page needs before paint. Use createServerFn (with the right middleware) for data the user fetches after paint. Never put an auth-protected server function in a public route's loader, prerender has no session and the build will fail.
           </p>
 
           <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
             SSR + AI Search Engines
           </h2>
           <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
-            ChatGPT and Perplexity treat your published HTML as the source of truth. Real H1s, descriptive meta tags, semantic &lt;article&gt; and &lt;section&gt; wrappers, and JSON-LD schema make your content far more likely to be cited as an answer source. SSR is the prerequisite   none of this works without it.
+            ChatGPT and Perplexity treat your published HTML as the source of truth. Real H1s, descriptive meta tags, semantic &lt;article&gt; and &lt;section&gt; wrappers, and JSON-LD schema make your content far more likely to be cited as an answer source. SSR is the prerequisite, none of this works without it.
           </p>
 
           <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">

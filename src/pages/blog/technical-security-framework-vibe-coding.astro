@@ -54,7 +54,7 @@ const faqSchema = JSON.stringify({
       "name": "What security vulnerabilities are common in vibe-coded applications?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Empirical analyses show common vulnerabilities such as missing Row Level Security (RLS) in 89% of deployed apps, service role key exposure in 34%, direct user table queries in 41%, exposed secrets in client variables in 27%, and missing input validation in 73%."
+        "text": "The five to check first are missing Row Level Security (RLS), an exposed service role key, queries that hit user tables directly from the browser, secrets bundled into client variables, and missing input validation."
       }
     },
     {
@@ -62,7 +62,7 @@ const faqSchema = JSON.stringify({
       "name": "What is CVE-2025-48757 and how does it affect Lovable apps?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "CVE-2025-48757 is a critical vulnerability identified in early 2025 that affected over 170 live Lovable applications. It exposed user databases, leaking sensitive personal data, administrative credentials, API tokens, and financial records to the public internet due to missing Row Level Security policies on dynamic tables."
+        "text": "CVE-2025-48757 covers weak Row Level Security in sites built with Lovable up to April 2025. The researcher who reported it scanned 1,645 projects and found 303 open endpoints across 170 of them, with data such as names, phone numbers, payment details and API keys. Lovable disputes the CVE and says each customer is responsible for protecting their own app's data."
       }
     },
     {
@@ -182,7 +182,7 @@ Explain in plain, non-technical English what you found, what files you sanitized
       </p>
 
       <p>
-        A notable illustration of this systemic risk is <strong>CVE-2025-48757</strong>, a critical security vulnerability identified in early 2025 that affected over 170 live Lovable applications. This vulnerability exposed user databases, leaking sensitive personal data, administrative credentials, API tokens, and financial records to the public internet. Because AI-generated applications share predictable design patterns, automated scanning tools can quickly discover and exploit these flaws shortly after deployment.
+        The best-known example is <a href="https://www.tenable.com/cve/CVE-2025-48757" target="_blank" rel="noopener"><strong>CVE-2025-48757</strong></a>. The <a href="https://mattpalmer.io/posts/statement-on-CVE-2025-48757/" target="_blank" rel="noopener">researcher who reported it</a> scanned 1,645 Lovable projects in March 2025 and found 303 open endpoints across 170 of them, with data such as names, phone numbers, payment details and API keys. Lovable disputes the CVE and says each customer is responsible for protecting their own app's data. Because AI-generated applications share predictable design patterns, automated scanning tools can quickly discover and exploit these flaws shortly after deployment.
       </p>
 
       <h2>Vulnerability Typologies in Lovable and Supabase Environments</h2>
@@ -197,7 +197,6 @@ Explain in plain, non-technical English what you found, what files you sanitized
           <thead>
             <tr class="border-b border-[#2F3126] text-[#F3FFC9] bg-black/40">
               <th class="p-4 font-medium">Vulnerability Category</th>
-              <th class="p-4 font-medium">Prevalence</th>
               <th class="p-4 font-medium">Severity</th>
               <th class="p-4 font-medium">Core Technical Hazard</th>
             </tr>
@@ -205,31 +204,26 @@ Explain in plain, non-technical English what you found, what files you sanitized
           <tbody class="divide-y divide-[#2F3126]/60 text-[#BBC1A7]">
             <tr>
               <td class="p-4 font-medium text-[#E0E3E0]">Missing RLS</td>
-              <td class="p-4 text-[#F3FFC9] font-mono font-medium">89%</td>
               <td class="p-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-500/10 text-red-400 border border-red-500/20">Critical</span></td>
               <td class="p-4">Public keys executing unrestricted queries without user checks.</td>
             </tr>
             <tr>
               <td class="p-4 font-medium text-[#E0E3E0]">Service Role Key Exposure</td>
-              <td class="p-4 text-[#F3FFC9] font-mono font-medium">34%</td>
               <td class="p-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-500/10 text-red-400 border border-red-500/20">Critical</span></td>
               <td class="p-4">Frontend exposing administrative keys that bypass database rules.</td>
             </tr>
             <tr>
               <td class="p-4 font-medium text-[#E0E3E0]">Direct User Table Queries</td>
-              <td class="p-4 text-[#F3FFC9] font-mono font-medium">41%</td>
               <td class="p-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-300 border border-amber-500/20">High</span></td>
               <td class="p-4">Exposing private authentication profiles and emails directly client-side.</td>
             </tr>
             <tr>
               <td class="p-4 font-medium text-[#E0E3E0]">Secrets in Client Vars</td>
-              <td class="p-4 text-[#F3FFC9] font-mono font-medium">27%</td>
               <td class="p-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-300 border border-amber-500/20">High</span></td>
               <td class="p-4">VITE_ prefix bundling third-party API tokens into browser bundles.</td>
             </tr>
             <tr>
               <td class="p-4 font-medium text-[#E0E3E0]">Absent Input Validation</td>
-              <td class="p-4 text-[#F3FFC9] font-mono font-medium">73%</td>
               <td class="p-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-yellow-500/10 text-yellow-300 border border-yellow-500/20">Medium</span></td>
               <td class="p-4">Script injection and database corruption via unvalidated form inputs.</td>
             </tr>
@@ -296,7 +290,7 @@ Explain in plain, non-technical English what you found, what files you sanitized
       <!-- Mega Prompt Console Section -->
       <h2>The Vibe Coding Security Mega-Prompts</h2>
       <p>
-        Copy the appropriate audit mega-prompt below and paste it directly into your AI chat window to audit, find, and automatically repair all vulnerabilities in one run.
+        Copy the appropriate audit mega-prompt below and paste it directly into your AI chat window to look for the common problems. Review every change it makes, because it won’t catch everything.
       </p>
 
       <div class="w-full bg-[#161A18] border border-[#2F3126] rounded-[20px] overflow-hidden my-8 shadow-xl">
@@ -489,11 +483,11 @@ Explain in plain, non-technical English what you found, what files you sanitized
         scoreText.className = "text-amber-300 font-bold";
         complianceBadge.className = "text-xs font-semibold text-amber-300 uppercase tracking-wider transition-colors";
       } else if (percentage < 100) {
-        complianceBadge.textContent = "Status: Hardened Staging Environment";
+        complianceBadge.textContent = "Status: Some checks left";
         scoreText.className = "text-[#BBC1A7] font-bold";
         complianceBadge.className = "text-xs font-semibold text-[#BBC1A7] uppercase tracking-wider transition-colors";
       } else {
-        complianceBadge.textContent = "Status: Production Audited & Hardened";
+        complianceBadge.textContent = "Status: All checks ticked";
         scoreText.className = "text-[#F3FFC9] font-bold";
         complianceBadge.className = "text-xs font-semibold text-[#F3FFC9] uppercase tracking-wider transition-colors";
       }

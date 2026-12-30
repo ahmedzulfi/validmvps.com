@@ -80,39 +80,39 @@ const post = {
             Why Move from Replit to Lovable?
           </h2>
           <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
-            Replit shines for live collaboration and quick scripts, but its agent works best inside the Replit IDE. Lovable separates "prompt your agent" from "manage your infra"   you get a live preview, integrated Postgres, auth, storage, and edge functions through Lovable Cloud, plus a polished publishing flow. Founders who graduate from prototype to MVP usually need exactly that.
+            Replit shines for live collaboration and quick scripts, but its agent works best inside the Replit IDE. Lovable separates "prompt your agent" from "manage your infra", you get a live preview, integrated Postgres, auth, storage, and edge functions through Lovable Cloud, plus a polished publishing flow. Founders who graduate from prototype to MVP usually need exactly that.
           </p>
 
           <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
-            Step 1   Export Your Replit Project to GitHub
+            Step 1: Export Your Replit Project to GitHub
           </h2>
           <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
-            In Replit, open the Git pane, create a new GitHub repo, and push. If your Replit project is a Node script or Python notebook, you'll need to scaffold a React/Vite frontend first   Lovable does not run arbitrary Python or long-running Node servers as the primary stack.
+            In Replit, open the Git pane, create a new GitHub repo, and push. If your Replit project is a Node script or Python notebook, you'll need to scaffold a React/Vite frontend first: Lovable does not run arbitrary Python or long-running Node servers as the primary stack.
           </p>
 
           <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
-            Step 2   Clean Up Replit-Specific Files
+            Step 2: Clean Up Replit-Specific Files
           </h2>
           <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
             Delete .replit, replit.nix, and any reference to Replit Secrets in code. Replace process.env reads from Replit Secrets with reads that work both locally (.env.local) and in Lovable Cloud (managed secrets). Make sure package.json scripts use standard names: dev, build, preview.
           </p>
 
           <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
-            Step 3   Import the Repo into Lovable
+            Step 3: Import the Repo into Lovable
           </h2>
           <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
-            In Lovable, choose "New Project" → "Import from GitHub" and select your freshly-pushed repo. The agent will install dependencies and boot a preview. If you used Replit's built-in database, you'll need to migrate the schema to Lovable Cloud (Postgres) before any data queries will work.
+            In Lovable, use Import project and pick Replit. The agent will install dependencies and boot a preview. If you used Replit's built-in database, you'll need to migrate the schema to Lovable Cloud (Postgres) before any data queries will work.
           </p>
 
           <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
-            Step 4   Migrate the Database
+            Step 4: Migrate the Database
           </h2>
           <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
             Export your Replit DB as SQL (or JSON if it's the key-value store). In Lovable Cloud, create the equivalent tables, apply RLS policies, and import the data. The Lovable agent can write the SQL migration for you if you paste your old schema into the chat.
           </p>
 
           <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
-            Step 5   Update External Integrations
+            Step 5: Update External Integrations
           </h2>
           <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
             Any webhooks pointing at your Replit URL need to be repointed at your new Lovable preview or published URL. The published URL (project--&#123;id&#125;.lovable.app) is stable, so use that for production webhooks. Use the preview URL only for testing.

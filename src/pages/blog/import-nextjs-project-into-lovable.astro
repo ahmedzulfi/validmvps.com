@@ -80,42 +80,42 @@ const post = {
             The Honest Truth: There's No "Click Import"
           </h2>
           <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
-            Lovable does not currently support a direct Next.js import. Next.js's App Router conventions, server components, and Vercel-specific deployment assumptions don't map onto the TanStack Start runtime. What you can do is structured migration   port your code into a fresh Lovable project, route by route.
+            Lovable does not currently support a direct Next.js import. Next.js's App Router conventions, server components, and Vercel-specific deployment assumptions don't map onto the TanStack Start runtime. What you can do is structured migration, port your code into a fresh Lovable project, route by route.
           </p>
 
           <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
-            Step 1   Scope the Migration
+            Step 1: Scope the Migration
           </h2>
           <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
             Audit your Next.js app: how many pages, how many API routes, how much server-component-only code, which third-party packages assume Node.js, and which depend on Vercel's Edge Runtime. Apps under ~50 routes with mostly client components migrate in days. App Router apps with heavy server-component nesting take weeks.
           </p>
 
           <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
-            Step 2   Create a Fresh Lovable Project
+            Step 2: Create a Fresh Lovable Project
           </h2>
           <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
             Start a new Lovable project (TanStack Start template). Don't try to drop your old next.config.js into it. Instead, copy components, hooks, and utilities incrementally as you wire up routes. The agent can help refactor "use client" components into standard React components.
           </p>
 
           <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
-            Step 3   Convert Routes
+            Step 3: Convert Routes
           </h2>
           <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
             pages/index.tsx → src/routes/index.tsx. pages/blog/[slug].tsx → src/routes/blog.$slug.tsx. app/dashboard/page.tsx → src/routes/dashboard.tsx with createFileRoute. Replace next/link with @tanstack/react-router's Link and next/navigation hooks with useNavigate, useLocation.
           </p>
 
           <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
-            Step 4   Convert API Routes and Server Actions
+            Step 4: Convert API Routes and Server Actions
           </h2>
           <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
             Next.js API routes become TanStack Start server routes under src/routes/api/. Server actions become createServerFn definitions in *.functions.ts files. Auth-protected routes get the requireSupabaseAuth middleware. Database access moves from your existing ORM to Lovable Cloud (Postgres + Supabase client).
           </p>
 
           <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">
-            Step 5   Migrate next/image and next/font
+            Step 5: Migrate next/image and next/font
           </h2>
           <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter">
-            Replace next/image with standard &lt;img&gt; tags + explicit width/height + loading="lazy". For fonts, use a &lt;link&gt; in your root layout or @fontsource packages. Lovable's build pipeline handles image optimization differently from Next.js   large hero images should be pre-resized.
+            Replace next/image with standard &lt;img&gt; tags + explicit width/height + loading="lazy". For fonts, use a &lt;link&gt; in your root layout or @fontsource packages. Lovable's build pipeline handles image optimization differently from Next.js, large hero images should be pre-resized.
           </p>
 
           <h2 class="font-normal font-medium text-3xl md:text-[48px] tracking-[-1px] md:tracking-[-3px] leading-[1.2] mb-4 mt-12">

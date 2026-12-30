@@ -79,15 +79,15 @@ const post = {
           <div class="my-8 p-6 bg-[#0D1B15] text-[#FFFFFF] rounded-2xl shadow-lg border-l-4 border-[#F3FFC9]/30">
             <h3 class="text-xl font-bold text-[#D1FC71] mb-2">⚡ Quick Answer (For People in a Hurry)</h3>
             <p class="text-lg leading-relaxed mb-4">
-              <strong>How do you connect Claude to GoHighLevel?</strong> You connect Claude to GoHighLevel using something called <strong>MCP (Model Context Protocol)</strong>   a technology that lets Claude talk directly to your GoHighLevel account. Once connected, you can type plain English sentences and Claude will manage your contacts, move deals in your pipeline, send messages, book appointments, and build AI workflows   all without you touching the GoHighLevel dashboard.
+              <strong>How do you connect Claude to GoHighLevel?</strong> You connect Claude to GoHighLevel using something called <strong>MCP (Model Context Protocol)</strong>, a technology that lets Claude talk directly to your GoHighLevel account. Once connected, you can type plain English sentences and Claude will manage your contacts, move deals in your pipeline, send messages, book appointments, and build AI workflows, all without you touching the GoHighLevel dashboard.
             </p>
             <p class="text-lg leading-relaxed font-bold">
               Setup takes 10-15 minutes. No coding required. The three things you need:
             </p>
             <ul class="list-decimal pl-6 mt-2 space-y-1 text-base opacity-90">
-              <li>A GoHighLevel account (any plan works   even the $97/month Starter)</li>
+              <li>A GoHighLevel account (any plan works, even the $97/month Starter)</li>
               <li>Claude Code or Claude Desktop installed on your computer</li>
-              <li>A "Private Integration Token" from GoHighLevel (this guide shows you exactly how to get it)</li>
+              <li>A HighLevel login that is allowed to connect apps to the sub-account</li>
             </ul>
           </div>
 
@@ -102,21 +102,21 @@ const post = {
               <li><a href="#6-setup-guide" class="hover:text-[#D1FC71] hover:underline">6. Step-by-Step Setup Guide</a></li>
               <li><a href="#7-testing" class="hover:text-[#D1FC71] hover:underline">7. How to Test Your Connection</a></li>
               <li><a href="#8-troubleshooting" class="hover:text-[#D1FC71] hover:underline">8. Troubleshooting Common Errors</a></li>
-              <li><a href="#9-prompts" class="hover:text-[#D1FC71] hover:underline">9. 25 Ready-to-Use CRM Prompts</a></li>
+              <li><a href="#9-prompts" class="hover:text-[#D1FC71] hover:underline">9. 20 Ready-to-Use CRM Prompts</a></li>
               <li><a href="#10-websites" class="hover:text-[#D1FC71] hover:underline">10. How to Build Websites with Claude + GHL</a></li>
               <li><a href="#11-automations" class="hover:text-[#D1FC71] hover:underline">11. How to Build Automations with Claude + GHL</a></li>
               <li><a href="#12-ai-workflows" class="hover:text-[#D1FC71] hover:underline">12. How to Build AI Workflows with Claude + GHL</a></li>
               <li><a href="#13-comparison" class="hover:text-[#D1FC71] hover:underline">13. Claude MCP vs Zapier vs Make vs n8n</a></li>
               <li><a href="#14-official-vs-community" class="hover:text-[#D1FC71] hover:underline">14. Official MCP Server vs Community Servers</a></li>
               <li><a href="#15-security" class="hover:text-[#D1FC71] hover:underline">15. Security: Keeping Your GHL Account Safe</a></li>
-              <li><a href="#16-faq" class="hover:text-[#D1FC71] hover:underline">16. FAQ   Every Question Answered</a></li>
+              <li><a href="#16-faq" class="hover:text-[#D1FC71] hover:underline">16. FAQ: Every Question Answered</a></li>
               <li><a href="#17-summary" class="hover:text-[#D1FC71] hover:underline">17. Summary & Next Steps</a></li>
             </ul>
           </div>
 
           <!-- SECTION 1 -->
           <h2 id="1-what-is-ghl" class="font-normal font-medium text-3xl md:text-[40px] tracking-[-1px] md:tracking-[-2px] leading-[1.2] mb-4 mt-12">
-            1. What Is GoHighLevel   And Why Would You Connect AI to It?
+            1. What Is GoHighLevel, And Why Would You Connect AI to It?
           </h2>
           <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter opacity-90">
             GoHighLevel (also called GHL or HighLevel) is an all-in-one marketing and CRM platform built specifically for agencies and service businesses. Think of it as your entire business back-end in one place.
@@ -130,7 +130,7 @@ const post = {
             <li><strong>Email & SMS Marketing:</strong> Send bulk campaigns or automated follow-up sequences.</li>
             <li><strong>Funnel & Website Builder:</strong> Build landing pages, full websites, and sales funnels with a drag-and-drop editor.</li>
             <li><strong>Calendar & Appointment Booking:</strong> Let leads book calls directly on your calendar.</li>
-            <li><strong>Automation Workflows:</strong> Build "if this, then that" rules   for example, "if someone fills out my form, send them an email, then text them 1 hour later".</li>
+            <li><strong>Automation Workflows:</strong> Build "if this, then that" rules, for example, "if someone fills out my form, send them an email, then text them 1 hour later".</li>
             <li><strong>Reputation Management:</strong> Request and manage Google reviews.</li>
             <li><strong>Reporting & Analytics:</strong> See how your campaigns and pipelines are performing.</li>
           </ul>
@@ -144,7 +144,7 @@ const post = {
 
           <!-- SECTION 2 -->
           <h2 id="2-what-is-claude" class="font-normal font-medium text-3xl md:text-[40px] tracking-[-1px] md:tracking-[-2px] leading-[1.2] mb-4 mt-12">
-            2. What Is Claude   And What Makes It Different From ChatGPT?
+            2. What Is Claude, And What Makes It Different From ChatGPT?
           </h2>
           <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter opacity-90">
             Claude is an AI assistant made by Anthropic, an AI safety company founded in 2021. Like ChatGPT (made by OpenAI), Claude can understand and generate text, answer questions, write content, analyze data, and help with complex tasks.
@@ -157,14 +157,14 @@ const post = {
             <div class="p-6 bg-[#161a18] border border-[#0D1B15]/10 rounded-2xl">
               <h3 class="text-xl font-bold mb-2">🖥️ Claude Desktop</h3>
               <p class="text-base opacity-90 mb-4">
-                This is the downloadable app version of Claude that runs on your Mac or Windows computer. It lets you chat with Claude just like you would on the Claude.ai website   but because it's installed locally, it can connect to external tools through MCP.
+                This is the downloadable app version of Claude that runs on your Mac or Windows computer. It lets you chat with Claude just like you would on the Claude.ai website, but because it's installed locally, it can connect to external tools through MCP.
               </p>
               <span class="inline-block px-3 py-1 bg-[#161a18] text-[#BBC1A7] font-bold text-sm rounded-full">Best for: Non-technical users</span>
             </div>
             <div class="p-6 bg-[#161a18] border border-[#0D1B15]/10 rounded-2xl">
               <h4 class="text-xl font-bold mb-2">💻 Claude Code</h4>
               <p class="text-base opacity-90 mb-4">
-                This is a more powerful, developer-oriented version of Claude that runs in your computer's terminal (the text-based command interface). Claude Code is specifically designed for agentic tasks   meaning it can take multi-step actions on your behalf, not just answer questions.
+                This is a more powerful, developer-oriented version of Claude that runs in your computer's terminal (the text-based command interface). Claude Code is specifically designed for agentic tasks, meaning it can take multi-step actions on your behalf, not just answer questions.
               </p>
               <span class="inline-block px-3 py-1 bg-[#0D1B15] text-[#FFFFFF] font-bold text-sm rounded-full">Best for: Power users & developers</span>
             </div>
@@ -175,7 +175,7 @@ const post = {
             3. What Is MCP? (Plain English Explanation)
           </h2>
           <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter opacity-90">
-            This is probably the most important concept to understand before you start the setup. Don't skip it   once you get what MCP is, everything else clicks.
+            This is probably the most important concept to understand before you start the setup. Don't skip it, once you get what MCP is, everything else clicks.
           </p>
           <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter opacity-90">
             <strong>The Problem MCP Solves:</strong> Imagine you want Claude to look at your GoHighLevel contacts and write personalized emails for each one. Before MCP existed, you'd have to export contacts as a CSV file, upload it manually to Claude, wait for it to write, and then copy each email back to GHL one by one.
@@ -187,7 +187,7 @@ const post = {
           <div class="my-8 p-6 bg-[#161a18] rounded-2xl border border-[#F3FFC9]/30">
             <h3 class="text-lg font-bold mb-2">🔌 The USB Analogy</h3>
             <p class="text-base opacity-95">
-              MCP is to AI agents what USB was to hardware. Before USB, every device needed its own special cable and adapter. USB created one universal standard that worked for everything. MCP does the same thing for AI   it's a universal standard that lets Claude "plug in" to any tool that supports it.
+              MCP is to AI agents what USB was to hardware. Before USB, every device needed its own special cable and adapter. USB created one universal standard that worked for everything. MCP does the same thing for AI, it's a universal standard that lets Claude "plug in" to any tool that supports it.
             </p>
           </div>
 
@@ -196,7 +196,7 @@ const post = {
             4. What Claude Can Do Inside GoHighLevel (Full Capability List)
           </h2>
           <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter opacity-90">
-            Once Claude is connected to GoHighLevel via MCP, here is a comprehensive list of what it can actually do. This is based on GoHighLevel's official MCP server (which currently has 21 core tools) and community-extended MCP servers (which offer 460+ tools).
+            Once Claude is connected to GoHighLevel via MCP, here is a comprehensive list of what it can actually do. It works through GoHighLevel's official MCP server, which finds and runs the actions your account and permissions allow. Community-made servers can offer more.
           </p>
 
           <div class="overflow-x-auto my-8 border border-[#0D1B15]/10 rounded-2xl">
@@ -246,8 +246,8 @@ const post = {
             Before diving into the setup, make sure you have everything on this list. Taking 5 minutes here will save you 30 minutes of troubleshooting later.
           </p>
           <ul class="list-disc pl-6 text-lg md:text-[20px] leading-relaxed mb-8 font-inter space-y-2 opacity-90">
-            <li><strong>A GoHighLevel Account:</strong> Any plan works   Starter ($97/mo), Unlimited ($297/mo), or SaaS Mode.</li>
-            <li><strong>Admin Access:</strong> You need permissions to access Sub-account Settings &rarr; Private Integrations.</li>
+            <li><strong>A GoHighLevel Account:</strong> Any plan works: Starter ($97/mo), Unlimited ($297/mo), or SaaS Mode.</li>
+            <li><strong>Admin Access:</strong> You need to be able to approve app connections for the sub-account.</li>
             <li><strong>A Computer (Mac or Windows):</strong> This setup doesn't work on mobile devices.</li>
             <li><strong>Claude Desktop or Claude Code installed:</strong> Install the native Claude application or CLI tool.</li>
             <li><strong>A Claude Pro Account:</strong> Recommended for heavy CRM usage.</li>
@@ -259,81 +259,37 @@ const post = {
           </h2>
           
           <h3 class="font-normal font-medium text-2xl md:text-[30px] tracking-[-0.5px] leading-[1.2] mb-4 mt-8">
-            PART A: Get Your Credentials from GoHighLevel
+            Path 1: Claude.ai (no terminal)
           </h3>
           <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-4 font-inter opacity-90">
-            <strong>Step 1: Log Into Your GoHighLevel Sub-Account.</strong> Go to app.gohighlevel.com and make sure you are in the correct sub-account dashboard, not the Agency View.
+            This follows <a href="https://help.gohighlevel.com/support/solutions/articles/155000005741-how-to-use-the-highlevel-mcp-server" target="_blank" rel="noopener">HighLevel's own guide</a>, checked on 30 December 2026. You sign in through the browser, so there is no token to create or copy.
           </p>
           <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-4 font-inter opacity-90">
-            <strong>Step 2: Navigate to Private Integrations.</strong> Click the Settings gear icon in the bottom-left sidebar, then click "Private Integrations" in the settings list.
+            <strong>Step 1:</strong> In Claude, open Settings, then Connectors, then Add custom connector.
           </p>
           <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-4 font-inter opacity-90">
-            <strong>Step 3: Create a New Integration.</strong> Click the blue "+ New Integration" button. Name it "Claude AI Integration" and save.
+            <strong>Step 2:</strong> Paste this server address: <code>https://services.leadconnectorhq.com/mcp/anthropic/v2</code>
           </p>
           <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-4 font-inter opacity-90">
-            <strong>Step 4: Select Your Permissions.</strong> Check only what you need. View Contacts, Edit Contacts, View Pipelines, and Edit Opportunities are safe. <em>Avoid checking billing or user management permissions.</em>
+            <strong>Step 3:</strong> Click Connect and sign in to HighLevel when the window opens.
           </p>
           <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-4 font-inter opacity-90">
-            <strong>Step 5: Copy Your Private Integration Token (PIT).</strong> GHL will show you a very long token string. Copy it immediately and save it in a password manager; GHL will only show it once.
+            <strong>Step 4:</strong> Pick the sub-account you want Claude to work in and approve. Choose one client account to start with, not all of them.
           </p>
           <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-4 font-inter opacity-90">
-            <strong>Step 6: Copy Your Location ID.</strong> Go to Settings &rarr; Business Profile and copy your Location ID (a 20-character alphanumeric string).
+            <strong>Step 5:</strong> Start a new chat so the tools load.
           </p>
 
           <h3 class="font-normal font-medium text-2xl md:text-[30px] tracking-[-0.5px] leading-[1.2] mb-4 mt-8">
-            PART B: Configure Claude
+            Path 2: Claude Code
           </h3>
-
-          <div class="p-6 bg-[#161a18] border border-[#0D1B15]/10 rounded-2xl my-8">
-            <h4 class="text-xl font-bold mb-4">Path 1: Setting up Claude Desktop (No Terminal Needed)</h4>
-            <p class="text-base mb-4 opacity-90">
-              Open your Claude Desktop configuration file (<code>claude_desktop_config.json</code>). You can find it by pressing <code>Win + R</code> and pasting <code>%APPDATA%\Claude\</code> on Windows, or <code>Cmd + Space</code> and searching <code>~/Library/Application Support/Claude/</code> on macOS.
-            </p>
-            <p class="text-base mb-4 opacity-90">
-              Paste the following configuration into the file:
-            </p>
-            <pre class="bg-gray-900 text-gray-100 p-6 rounded-xl overflow-x-auto mb-4 text-xs font-mono"><code>&#123;
-  "mcpServers": &#123;
-    "gohighlevel": &#123;
-      "command": "http",
-      "url": "https://services.leadconnectorhq.com/mcp/",
-      "headers": &#123;
-        "Authorization": "Bearer YOUR_PRIVATE_INTEGRATION_TOKEN_HERE",
-        "x-location-id": "YOUR_LOCATION_ID_HERE"
-      &#125;
-    &#125;
-  &#125;
-&#125;</code></pre>
-            <p class="text-base opacity-90">
-              Replace the placeholder tokens with your actual GHL credentials, save the file, and completely restart the Claude Desktop application.
-            </p>
-          </div>
-
-          <div class="p-6 bg-[#161a18] border border-[#0D1B15]/10 rounded-2xl my-8">
-            <h4 class="text-xl font-bold mb-4">Path 2: Setting up Claude Code (For Command-Line Users)</h4>
-            <p class="text-base mb-4 opacity-90">
-              Make sure you have Node.js installed, then run the CLI installer:
-            </p>
-            <pre class="bg-gray-900 text-gray-100 p-4 rounded-xl overflow-x-auto mb-4 text-xs font-mono"><code>npm install -g @anthropic-ai/claude-code</code></pre>
-            <p class="text-base mb-4 opacity-90">
-              In your project folder, create a hidden directory <code>.claude/</code> and within it, create `config.json`.
-            </p>
-            <pre class="bg-gray-900 text-gray-100 p-4 rounded-xl overflow-x-auto mb-4 text-xs font-mono"><code>&#123;
-  "mcpServers": &#123;
-    "gohighlevel": &#123;
-      "command": "http",
-      "url": "https://services.leadconnectorhq.com/mcp/",
-      "headers": &#123;
-        "Authorization": "Bearer YOUR_PRIVATE_INTEGRATION_TOKEN_HERE",
-        "x-location-id": "YOUR_LOCATION_ID_HERE"
-      &#125;
-    &#125;
-  &#125;
-&#125;</code></pre>
-            <p class="text-base opacity-90">
-              Save the file, run <code>claude</code> in your terminal, and you are ready to command GHL!
-            </p>
-          </div>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-4 font-inter opacity-90">
+            Run this in your terminal:
+          </p>
+          <pre class="bg-gray-900 text-gray-100 p-6 rounded-xl overflow-x-auto mb-4 text-xs font-mono"><code>claude mcp add --transport http leadconnector https://services.leadconnectorhq.com/mcp/anthropic/v2</code></pre>
+          <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-4 font-inter opacity-90">
+            The first time you use it, Claude Code opens a browser window to sign in and approve. Run <code>claude mcp list</code> to check that it connected.
+          </p>
 
           <!-- SECTION 7 -->
           <h2 id="7-testing" class="font-normal font-medium text-3xl md:text-[40px] tracking-[-1px] md:tracking-[-2px] leading-[1.2] mb-4 mt-12">
@@ -356,15 +312,15 @@ const post = {
             Here are the most common integration errors and how to resolve them immediately:
           </p>
           <ul class="list-disc pl-6 text-lg md:text-[20px] leading-relaxed mb-8 font-inter space-y-4 opacity-90">
-            <li><strong>Error: "401 Unauthorized"</strong><br/>Your Private Integration Token is incorrect, has spaces, or has expired. Make sure there is a single space between "Bearer" and your token.</li>
-            <li><strong>Error: "403 Forbidden"</strong><br/>You are trying to perform an action Claude doesn't have permissions for. Go back to your GHL Settings &rarr; Private Integrations and check the missing permissions box.</li>
-            <li><strong>Error: "Rate Limit Exceeded"</strong><br/>Claude sent too many discovery requests at once. Close and restart Claude completely to reset the API limits.</li>
-            <li><strong>Claude says "I don't have access to GoHighLevel"</strong><br/>Your JSON configuration has a typo (missing quote or comma). Validate your JSON structure using <code>jsonlint.com</code>.</li>
+            <li><strong>Error: "401 Unauthorized"</strong><br/>The sign-in has expired or was not finished. Disconnect HighLevel in Claude, connect again and approve.</li>
+            <li><strong>Error: "403 Forbidden"</strong><br/>You are trying to perform an action Claude doesn't have permissions for. Reconnect and check which sub-account and permissions you approved.</li>
+            <li><strong>Error: "Rate Limit Exceeded"</strong><br/>Claude sent too many discovery requests at once. Wait a few minutes and ask for smaller batches.</li>
+            <li><strong>Claude says "I don't have access to GoHighLevel"</strong><br/>The connector is not switched on in this chat, or you started the chat before connecting. Check it under Connectors, then start a new chat.</li>
           </ul>
 
           <!-- SECTION 9 -->
           <h2 id="9-prompts" class="font-normal font-medium text-3xl md:text-[40px] tracking-[-1px] md:tracking-[-2px] leading-[1.2] mb-4 mt-12">
-            9. 25 Ready-to-Use CRM Prompts
+            9. 20 Ready-to-Use CRM Prompts
           </h2>
           <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter opacity-90">
             Copy and paste these commands straight into Claude to control your CRM. Adjust the names to match your GHL account:
@@ -475,7 +431,7 @@ const post = {
 
           <!-- SECTION 13 -->
           <h2 id="13-comparison" class="font-normal font-medium text-3xl md:text-[40px] tracking-[-1px] md:tracking-[-2px] leading-[1.2] mb-4 mt-12">
-            13. Claude MCP vs Zapier vs Make vs n8n   Full Comparison
+            13. Claude MCP vs Zapier vs Make vs n8n: Full Comparison
           </h2>
           <p class="text-lg md:text-[22px] leading-relaxed md:leading-[1.6em] mb-8 font-inter opacity-90">
             Why use Claude MCP instead of classic integration platforms? Here's the difference:
@@ -500,21 +456,21 @@ const post = {
                 </tr>
                 <tr class="bg-black text-[#E0E3E0]/50">
                   <td class="p-4 border-b border-[#0D1B15]/10 font-bold">Understands natural language</td>
-                  <td class="p-4 border-b border-[#0D1B15]/10">Yes   native capability</td>
-                  <td class="p-4 border-b border-[#0D1B15]/10">No   strictly logic-based</td>
+                  <td class="p-4 border-b border-[#0D1B15]/10">Yes, native capability</td>
+                  <td class="p-4 border-b border-[#0D1B15]/10">No, strictly logic-based</td>
                   <td class="p-4 border-b border-[#0D1B15]/10">Limited (unless AI nodes used)</td>
                 </tr>
                 <tr>
                   <td class="p-4 border-b border-[#0D1B15]/10 font-bold">Multi-step reasoning</td>
-                  <td class="p-4 border-b border-[#0D1B15]/10">Yes   analyzes and decides</td>
-                  <td class="p-4 border-b border-[#0D1B15]/10">No   executes predefined rules</td>
-                  <td class="p-4 border-b border-[#0D1B15]/10">No   executes static pipelines</td>
+                  <td class="p-4 border-b border-[#0D1B15]/10">Yes, analyzes and decides</td>
+                  <td class="p-4 border-b border-[#0D1B15]/10">No, executes predefined rules</td>
+                  <td class="p-4 border-b border-[#0D1B15]/10">No, executes static pipelines</td>
                 </tr>
                 <tr class="bg-black text-[#E0E3E0]/50">
                   <td class="p-4 border-b border-[#0D1B15]/10 font-bold">Middleware required</td>
-                  <td class="p-4 border-b border-[#0D1B15]/10">None   direct secure connection</td>
-                  <td class="p-4 border-b border-[#0D1B15]/10">Yes   requires separate account</td>
-                  <td class="p-4 border-b border-[#0D1B15]/10">Yes   requires hosting/setup</td>
+                  <td class="p-4 border-b border-[#0D1B15]/10">None, direct secure connection</td>
+                  <td class="p-4 border-b border-[#0D1B15]/10">Yes, requires separate account</td>
+                  <td class="p-4 border-b border-[#0D1B15]/10">Yes, requires hosting/setup</td>
                 </tr>
               </tbody>
             </table>
@@ -528,8 +484,8 @@ const post = {
             When connecting Claude to your GHL account, you have two server options:
           </p>
           <ul class="list-disc pl-6 text-lg md:text-[20px] leading-relaxed mb-8 font-inter space-y-4 opacity-90">
-            <li><strong>Official GoHighLevel MCP Server:</strong> Maintained directly by HighLevel. Offers 21 core tools covering contacts, pipelines, calendars, conversations, and tags. Extremely secure and reliable. Recommended for 90% of business users.</li>
-            <li><strong>Community-Created MCP Servers:</strong> Maintained by independent open-source developers. Exposes up to 520+ tools across the entire GHL API, covering invoicing, e-commerce, proposals, media libraries, and the social planner. Requires self-hosting and carries potential security risks.</li>
+            <li><strong>Official GoHighLevel MCP Server:</strong> Maintained directly by HighLevel. It has four tools that look up your sub-accounts, search what HighLevel can do, and run it. Start here.</li>
+            <li><strong>Community-Created MCP Servers:</strong> Maintained by independent open-source developers. Some cover more of the GHL API, such as invoicing, e-commerce, proposals, media libraries, and the social planner. Requires self-hosting and carries potential security risks.</li>
           </ul>
 
           <!-- SECTION 15 -->
@@ -541,20 +497,19 @@ const post = {
           </p>
           <ul class="list-decimal pl-6 text-lg md:text-[20px] leading-relaxed mb-8 font-inter space-y-4 opacity-90">
             <li><strong>Use minimum permissions:</strong> Start with "View Only" permissions. Once you are confident Claude understands your account correctly, add "Edit" permissions. Never give Claude admin permissions (like delete contacts or manage team members).</li>
-            <li><strong>Treat your PIT like a password:</strong> Your Private Integration Token is a skeleton key for your CRM. Store it in encrypted password managers like Bitwarden or Keychain. Never post it in Slack, share it in Loom videos, or leave it in plain text files.</li>
-            <li><strong>Rotate your token every 90 days:</strong> Go to GHL settings and select "Rotate and expire later" to smoothly transition to a new key without breaking your live connection.</li>
+            <li><strong>Know how to switch it off:</strong> You can disconnect HighLevel under Connectors in Claude at any time. Do it when someone leaves or a test is over.</li>
             <li><strong>Always add an "Ask First" rule:</strong> In your Claude instructions, include: <em>"Confirm with me in plain English before making any bulk edits or pipeline moves."</em></li>
           </ul>
 
           <!-- SECTION 16 -->
           <h2 id="16-faq" class="font-normal font-medium text-3xl md:text-[40px] tracking-[-1px] md:tracking-[-2px] leading-[1.2] mb-4 mt-12">
-            16. FAQ   Every Question Answered
+            16. FAQ: Every Question Answered
           </h2>
           <div class="space-y-6 my-8">
             <div class="p-6 bg-[#161a18] border border-[#0D1B15]/10 rounded-2xl">
               <h3 class="font-bold text-lg mb-2">Q: Do I need to know how to code to connect Claude to GoHighLevel?</h3>
               <p class="text-base opacity-90">
-                No. The setup requires editing a configuration file (which is just a text file with specific formatting), but this guide walks you through every character. Thousands of non-technical agency owners and consultants are using this integration successfully.
+                No. You paste one address into Claude, sign in to HighLevel and approve.
               </p>
             </div>
             <div class="p-6 bg-[#161a18] border border-[#0D1B15]/10 rounded-2xl">
@@ -566,7 +521,7 @@ const post = {
             <div class="p-6 bg-[#161a18] border border-[#0D1B15]/10 rounded-2xl">
               <h5 class="font-bold text-lg mb-2">Q: Can I connect Claude to multiple sub-accounts?</h5>
               <p class="text-base opacity-90">
-                Yes. For Claude Code, create a separate project directory for each client sub-account, each with its own configuration and unique PIT. For Claude Desktop, you'll need to manually swap out the location headers in the config file.
+                Yes. When you connect, HighLevel asks which sub-accounts to approve. For client work, approve one, check that Claude is working in the right place, and add the next one after that.
               </p>
             </div>
             <div class="p-6 bg-[#161a18] border border-[#0D1B15]/10 rounded-2xl">
@@ -590,7 +545,7 @@ const post = {
               <div>
                 <h4 class="font-bold mb-2">👉 Day 1 Tasks</h4>
                 <ul class="space-y-1 opacity-90 list-disc pl-4 text-sm">
-                  <li>Get PIT and Location ID from GHL</li>
+                  <li>Connect HighLevel to Claude and approve one sub-account</li>
                   <li>Install Claude Desktop</li>
                   <li>Add GHL server to config</li>
                   <li>Run the 3 connection tests</li>
@@ -617,10 +572,7 @@ const post = {
 
           <div class="my-12 p-8 bg-[#0D1B15] text-[#FFFFFF] rounded-2xl border-l-4 border-[#F3FFC9]/30 font-mono text-xs overflow-x-auto">
             <h4 class="text-base font-bold text-[#D1FC71] mb-2 font-normal">📋 Quick Reference Card</h4>
-            <p class="mb-2"><strong>GHL MCP Server URL:</strong> https://services.leadconnectorhq.com/mcp/</p>
-            <p class="mb-2"><strong>Claude Desktop Config Path (macOS):</strong> ~/Library/Application Support/Claude/claude_desktop_config.json</p>
-            <p class="mb-4"><strong>Claude Desktop Config Path (Windows):</strong> %APPDATA%\Claude\claude_desktop_config.json</p>
-            <p class="mb-1"><strong>Required Token Format:</strong> "Bearer eyJhbGciOi..."</p>
+            <p class="mb-2"><strong>GHL MCP Server URL:</strong> https://services.leadconnectorhq.com/mcp/anthropic/v2</p>
           </div>
 
           <div class="my-16 p-10 bg-[#2F3126] rounded-[40px] text-[#BBC1A7]">

@@ -13,9 +13,9 @@ The transition from a proof-of-concept to a production-ready application is the 
 
 ## Why Do Standard Prototypes Fail in Production?
 
-According to a study by the Standish Group, 64% of features built in initial software prototypes are rarely or never used, while the remaining 36% frequently crash under early traffic spikes. A prototype is designed to demonstrate feasibility, not to handle concurrent queries, protect customer PII, or remain highly available during server migrations.
+A prototype is designed to demonstrate feasibility, not to handle concurrent queries, protect customer PII, or remain highly available during server migrations.
 
-When early prototypes are exposed to real-world traffic, they encounter issues that local environments rarely exhibit. These range from database connection pools choking under fifty concurrent users to API timeouts caused by long-running background tasks. For a startup looking to maintain customer trust, upgrading this foundation is not optional.
+When early prototypes are exposed to real-world traffic, they encounter issues that local environments rarely exhibit. Two common ones are the database running out of connections and requests timing out behind a slow background task. For a startup looking to maintain customer trust, upgrading this foundation is not optional.
 
 ### Common Bottlenecks in MVP Prototypes
 
@@ -23,23 +23,15 @@ Most early-stage MVPs rely on monolithic architectures, local storage databases,
 
 1.  **SQLite Connection Locking**: Standard SQLite setups lock the entire database file during write operations, causing `SQLITE_BUSY` errors when multiple users sign up simultaneously.
 2.  **Synchronous API Blocking**: Processing heavy tasks (like image resizing or LLM calls) inside the main request-response cycle blocks the single-threaded Node.js event loop, delaying responses for all other visitors.
-3.  **Environment Variable Leakage**: Storing sensitive API keys in `.env` files committed to repository history increases security vulnerability risks by over 80%.
+3.  **Environment Variable Leakage**: Storing sensitive API keys in `.env` files committed to repository history means anyone who can read the repository can use them.
 
 ---
 
 ## Step 1: Migrate from File-Based Databases to Cloud SQL
 
-A study by IBM Security indicates that database misconfigurations and local storage vulnerabilities account for 45% of early-stage data breaches. Transitioning your MVP to a managed database instance is the absolute first step in establishing a production-ready infrastructure.
+Moving your MVP to a managed database is a sensible first step, because backups, updates and access rules stop being something you do by hand.
 
 Managed databases like Google Cloud SQL or AWS RDS automate daily backups, vertical and horizontal scaling, and secure access controls. Rather than managing Postgres or MySQL connections manually, a production-ready MVP leverages built-in connection pooling and read replicas.
-
-```mermaid
-graph TD
-    A[Prototype Database: SQLite] -->|Migration Sprint| B(Managed Database: Cloud SQL Postgres)
-    B --> C[Automatic Backups]
-    B --> D[Connection Pooling]
-    B --> E[IAM Authentication]
-```
 
 ### Transitioning with Zero Downtime
 
@@ -51,76 +43,9 @@ First, configure your application to support dual-writing if live user data is a
 
 ## Step 2: Implement Dockerization and Cloud Run Orchestration
 
-Research by Gartner shows that organizations using containerized microservices reduce deployment-related downtime by 70% compared to traditional VM setups. Dockerizing your MVP containerizes your application code, dependencies, and environment, ensuring it runs identically in staging and production.
+Dockerizing your MVP containerizes your application code, dependencies, and environment, ensuring it runs identically in staging and production.
 
 By deploying Docker containers to a serverless platform like Google Cloud Run, your startup gains auto-scaling capabilities. The platform automatically scales from zero to hundreds of active container instances in response to incoming HTTP traffic, saving cloud hosting budget during quiet hours.
-
-<figure style="margin: 2.5rem 0; text-align: center; padding: 1.5rem; border-radius: 12px; background: transparent;">
-  <svg
-    viewBox="0 0 560 380"
-    style="max-width: 100%; height: auto; font-family: 'Inter', system-ui, sans-serif;"
-    role="img"
-    aria-label="Performance comparison of MVP prototype vs. production-hardened MVP"
-  >
-    <title>Performance and Security: Prototype vs. Production-Hardened MVP</title>
-    <desc>A grouped bar chart comparing prototype performance (red/orange) against production-hardened metrics (green/blue). Showing API response latency, uptime reliability, and vulnerability scan scores.</desc>
-    
-    <!-- Y-Axis Grid Lines -->
-    <line x1="80" y1="60" x2="500" y2="60" stroke="currentColor" opacity="0.08" />
-    <line x1="80" y1="120" x2="500" y2="120" stroke="currentColor" opacity="0.08" />
-    <line x1="80" y1="180" x2="500" y2="180" stroke="currentColor" opacity="0.08" />
-    <line x1="80" y1="240" x2="500" y2="240" stroke="currentColor" opacity="0.08" />
-    <line x1="80" y1="300" x2="500" y2="300" stroke="currentColor" opacity="0.08" />
-    
-    <!-- API Latency Comparison (100px base) -->
-    <!-- Prototype: 2400ms (Normalized to 240px height) -->
-    <rect x="120" y="80" width="35" height="220" fill="#f97316" rx="4" />
-    <text x="137.5" y="75" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">2,400ms</text>
-    
-    <!-- Production: 150ms (Normalized to 15px height) -->
-    <rect x="160" y="285" width="35" height="15" fill="#22c55e" rx="4" />
-    <text x="177.5" y="278" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">150ms</text>
-    
-    <!-- Uptime Comparison -->
-    <!-- Prototype: 94.2% (Normalized to 188px height) -->
-    <rect x="250" y="112" width="35" height="188" fill="#f97316" rx="4" />
-    <text x="267.5" y="107" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">94.2%</text>
-    
-    <!-- Production: 99.99% (Normalized to 200px height) -->
-    <rect x="290" y="100" width="35" height="200" fill="#22c55e" rx="4" />
-    <text x="307.5" y="95" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">99.99%</text>
-    
-    <!-- Security Score Comparison -->
-    <!-- Prototype: 34/100 (Normalized to 68px height) -->
-    <rect x="380" y="232" width="35" height="68" fill="#f97316" rx="4" />
-    <text x="397.5" y="227" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">34/100</text>
-    
-    <!-- Production: 98/100 (Normalized to 196px height) -->
-    <rect x="420" y="104" width="35" height="196" fill="#22c55e" rx="4" />
-    <text x="437.5" y="99" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">98/100</text>
-
-    <!-- X-Axis Labels -->
-    <text x="157.5" y="325" text-anchor="middle" font-size="12" fill="currentColor" font-weight="500">API Response Latency</text>
-    <text x="287.5" y="325" text-anchor="middle" font-size="12" fill="currentColor" font-weight="500">Uptime Reliability</text>
-    <text x="417.5" y="325" text-anchor="middle" font-size="12" fill="currentColor" font-weight="500">Security Score</text>
-    
-    <!-- Legend -->
-    <circle cx="180" cy="25" r="6" fill="#f97316" />
-    <text x="192" y="29" font-size="11" fill="currentColor">Prototype MVP</text>
-    
-    <circle cx="300" cy="25" r="6" fill="#22c55e" />
-    <text x="312" y="29" font-size="11" fill="currentColor">Production-Ready MVP</text>
-
-    <!-- Baseline Axis -->
-    <line x1="80" y1="300" x2="500" y2="300" stroke="currentColor" stroke-width="1.5" />
-    
-    <!-- Source attribution -->
-    <text x="280" y="360" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.45">
-      Source: ValidMVPs Technical Audits (2026)
-    </text>
-  </svg>
-  <figcaption style="font-size: 13px; color: currentColor; opacity: 0.6; margin-top: 8px;">Figure 1: Benchmark improvements comparing prototype environments to production-hardened infrastructures.</figcaption>
-</figure>
 
 ### Best Practices for Writing Production Dockerfiles
 
@@ -132,7 +57,7 @@ Always run your application as a non-root user within the container. Create a cu
 
 ## Step 3: Establish a Continuous Integration & Deployment (CI/CD) Pipeline
 
-According to DORA metrics, high-performing engineering teams deploy code 208 times more frequently and have a 7-times lower change failure rate. Setting up an automated deployment pipeline ensures that every feature is tested, verified, and deployed without manual intervention.
+Setting up an automated deployment pipeline ensures that every feature is tested, verified, and deployed without manual intervention.
 
 Using platforms like GitHub Actions or GitLab CI, we configure automated testing suites to run on every pull request. If tests pass, the code is containerized, scanned for vulnerable NPM or Python dependencies, and pushed to your cloud registry before starting a rolling update.
 
@@ -144,20 +69,20 @@ Using platforms like GitHub Actions or GitLab CI, we configure automated testing
 
 A rolling update replaces old container instances with the new build sequentially, ensuring some containers are always serving user traffic.
 
-During this process, health check probes monitor the new containers. If a new container fails to boot or returns HTTP 500 errors, the deployment automatically halts and rolls back to the previous stable version. This ensures your users never experience a "502 Bad Gateway" page during database or backend updates.
+During this process, health check probes monitor the new containers. If a new container fails to boot or returns HTTP 500 errors, the deployment automatically halts and rolls back to the previous stable version. That makes it much less likely that users see an error page during an update.
 
 ---
 
 ## Frequently Asked Questions
 
 ### How long does it take to migrate an MVP to production?
-According to data compiled from our engineering sprints at ValidMVPs, a typical migration from a prototype host to a hardened Google Cloud Run environment takes exactly 48 hours. This includes setting up database pooling, configuring IAM credentials, and integrating GitHub Actions.
+A clean export and deploy of a small app usually takes from two days to a week. Moving a live database, adding tests or changing how sign-in works adds to that.
 
 ### What is the cost difference between prototype hosts and Cloud Run?
-Our internal billing data shows that startups moving to an auto-scaling Google Cloud Run setup save an average of 34% on monthly server costs. Because serverless containers scale down to zero when inactive, you only pay for resources when users are actively browsing your website.
+It depends on your traffic. Cloud Run can scale to zero, so a quiet app costs little, while a busy one can cost more than a flat plan. Put your own numbers into the provider’s calculator before you move.
 
 ### Is migrating from SQLite to Postgres database necessary?
-Yes, SQLite is limited to single-write locks. In production, concurrency limits cause database locks once traffic exceeds 10 concurrent requests per second (under standard SQLite configurations). Postgres scales to handle thousands of concurrent queries without locking your user session data.
+Often. SQLite allows one write at a time. If several people write to the database at once, they queue. For an app with sign-ups, orders or messages, Postgres is the safer choice. For a small, mostly read-only site, SQLite can be fine.
 
 ---
 
