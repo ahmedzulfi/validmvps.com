@@ -20,7 +20,7 @@ export const posts = [
       excerpt:
         "What a forward deployed engineer costs a startup, from published prices checked in December 2026, and how to tell if you need one, an agency, a freelancer or a part-time CTO.",
       publishDate: "2026-12-31",
-      image: "/images/blog/agent-integration.png",
+      image: "/images/blog/developer-focus.jpg",
       author: {
         name: "Ahmed Zulfiqar",
         image: "/images/avatar-ahmed.jpg",

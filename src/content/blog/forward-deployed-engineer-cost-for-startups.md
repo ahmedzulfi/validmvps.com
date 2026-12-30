@@ -3,7 +3,7 @@ title: "Forward Deployed Engineer Cost for Startups: Real Prices, and When a Fre
 seoTitle: "Forward Deployed Engineer Cost for Startups (2026)"
 excerpt: "What a forward deployed engineer costs a startup, from published prices checked in December 2026, and how to tell if you need one, an agency, a freelancer or a part-time CTO."
 publishDate: "2026-12-31"
-image: "/images/blog/agent-integration.png"
+image: "/images/blog/developer-focus.jpg"
 category: "Founder Resources"
 author:
   name: "Ahmed Zulfiqar"
