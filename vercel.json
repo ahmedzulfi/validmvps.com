@@ -160,6 +160,36 @@
       "source": "/blog/supabase-rls-lovable-hardening/",
       "destination": "/blog/export-lovable-to-github-production/",
       "permanent": true
+    },
+    {
+      "source": "/team/",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/founder/",
+      "destination": "/about-founder/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us/",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us/",
+      "destination": "/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/search/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/vibe-coding-security-audit-guide/",
+      "destination": "/blog/technical-security-framework-vibe-coding/",
+      "permanent": true
     }
   ],
   "headers": [
